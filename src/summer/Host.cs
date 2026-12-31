@@ -231,7 +231,11 @@ partial class MainWindow:Form {
  public MainWindow(MainWindow controller=null){
   console=controller;
 
-  LoadClips();Text="风铃岛桌面   ·   时光";BackColor=Color.FromArgb(22,24,36);StartPosition=FormStartPosition.CenterScreen;
+  LoadClips();
+#if PACKAGED
+   if(console==null)WallInit();
+#endif
+   Text="风铃岛桌面   ·   时光";BackColor=Color.FromArgb(22,24,36);StartPosition=FormStartPosition.CenterScreen;
   Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
   if(Entry.Test){StartPosition=FormStartPosition.Manual;Location=new Point(-26000,-21000);ShowInTaskbar=false;ClientSize=new Size(1440,900);}
   else {Size=new Size(1350,875);WindowState=FormWindowState.Maximized;}
@@ -248,6 +252,9 @@ partial class MainWindow:Form {
    var env=await CoreWebView2Environment.CreateAsync(null,profile,new CoreWebView2EnvironmentOptions("--disable-background-networking --disable-sync --disable-extensions --no-first-run"));
    await view.EnsureCoreWebView2Async(env);
    core=view.CoreWebView2;
+#if PACKAGED
+   StartEconomy();
+#endif
    var settings=core.Settings;
    settings.AreDefaultContextMenusEnabled=false;settings.AreDevToolsEnabled=false;
    settings.AreHostObjectsAllowed=false;settings.IsWebMessageEnabled=true;settings.IsZoomControlEnabled=false;
@@ -256,7 +263,22 @@ partial class MainWindow:Form {
    core.WebResourceRequested+=(s,a)=>{
     string allowedPath;
     if(a.Request.Uri==Home&&a.ResourceContext==CoreWebView2WebResourceContext.Document)
-     a.Response=env.CreateWebResourceResponse(Assembly.GetExecutingAssembly().GetManifestResourceStream("index"),200,"OK","Content-Type: text/html; charset=utf-8\r\nCache-Control: no-store\r\nContent-Security-Policy: default-src 'none'; img-src data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'");
+     a.Response=env.CreateWebResourceResponse(Assembly.GetExecutingAssembly().GetManifestResourceStream("index"),200,"OK","Content-Type: text/html; charset=utf-8\r\nCache-Control: no-store\r\nContent-Security-Policy: default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'");
+    else if(a.Request.Method=="GET"&&a.Request.Uri.StartsWith(Home+"pictures/",StringComparison.Ordinal)){
+     string id=a.Request.Uri.Substring(Home.Length+9);
+     var image=System.Text.RegularExpressions.Regex.IsMatch(id,@"^[a-f0-9]{64}\.(png|jpeg|webp)$")?
+      Assembly.GetExecutingAssembly().GetManifestResourceStream("picture."+id):null;
+     a.Response=image==null?env.CreateWebResourceResponse(null,404,"Missing",""):
+      env.CreateWebResourceResponse(image,200,"OK","Content-Type: image/"+Path.GetExtension(id).Substring(1)+"\r\nCache-Control: private, max-age=86400, immutable\r\nX-Content-Type-Options: nosniff");
+    }
+#if PACKAGED
+    else if(a.Request.Method=="GET"&&WallPath(a.Request.Uri,out allowedPath)){
+     if(allowedPath.EndsWith(".mp4",StringComparison.OrdinalIgnoreCase))a.Response=OriginalLoop(env,a.Request,allowedPath);
+     else try{
+      a.Response=env.CreateWebResourceResponse(File.OpenRead(allowedPath),200,"OK","Content-Type: image/webp\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff");
+     }catch(IOException){a.Response=env.CreateWebResourceResponse(null,404,"Missing","");}
+    }
+#endif
     else if(a.Request.Method=="GET"&&films.TryGetValue(a.Request.Uri,out allowedPath))a.Response=OriginalLoop(env,a.Request,allowedPath);
     else a.Response=env.CreateWebResourceResponse(null,403,"Forbidden","");
    };
@@ -303,6 +325,10 @@ partial class MainWindow:Form {
    string m=e.TryGetWebMessageAsString();if(m==null)return;
    if(m.StartsWith("xw:",StringComparison.Ordinal)){if(m.Length<=17000)await RequestWidget(m.Substring(3));return;}
 
+#if PACKAGED
+   if(m.StartsWith("wall:",StringComparison.Ordinal)){WallOwner.WallRequest(m);return;}
+   if(m=="ready")WallHello();
+#endif
    if(m.Length>40)return;
    if(m=="ready"){
     Send(new{kind="hello",available=apps.targets.Keys.ToArray()});stats.Get();

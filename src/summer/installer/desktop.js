@@ -1,6 +1,20 @@
 // Each WebView owns one playback surface. Share just the selected theme and
 // pinned choices through the origin's existing local preferences.
 const binding={applied:false,layer:false,input:false};
+const powerKey=prefKey+'.performance';
+let idleTimer=0,lastInput=-2000;
+function wakeDesk(){
+ const now=performance.now();
+ if(!deskPower.idle&&now-lastInput<750)return;
+ lastInput=now;clearTimeout(idleTimer);
+ if(deskPower.idle){deskPower.idle=false;liveSync()}
+ idleTimer=setTimeout(()=>{deskPower.idle=true;liveSync()},20000);
+}
+function performanceMode(mode){
+ deskPower.mode=['smart','quality','eco'].includes(mode)?mode:'smart';
+ const choice=box('#qPower');if(choice)choice.value=deskPower.mode;
+ wakeDesk();liveSync();
+}
 function updateBinding(){
  const on=binding.applied,layer=binding.layer;
  const row=box('.q-binding');
@@ -49,12 +63,22 @@ function mountDesktopAction(quickBar){
  const row=document.createElement('div');
  row.className='q-binding';
  row.innerHTML='<span></span><button id="qRestore">恢复系统桌面</button><button id="qApply"></button>';
+ const select=document.createElement('select');
+ select.id='qPower';select.setAttribute('aria-label','性能模式');
+ select.title='智能：空闲时降低绘制帧率，电池供电时进一步节能。画质：保持原帧率。省电：桌面无操作约 20 秒后暂停动态壁纸。所有模式在桌面被遮挡至少 99%时暂停。';
+ select.innerHTML='<option value="smart">智能模式</option><option value="quality">画质优先</option><option value="eco">省电模式</option>';
+ select.value=deskPower.mode;
+ select.onchange=()=>{performanceMode(select.value);try{localStorage.setItem(powerKey,select.value)}catch{note('性能模式仅本次生效')}};
+ row.querySelector('#qRestore').before(select);
  quickBar.querySelector('.q-actions').before(row);
  row.querySelector('#qApply').onclick=()=>{closeLayers();post('desktop:apply')};
  row.querySelector('#qRestore').onclick=()=>{closeLayers();post('desktop:restore')};
  updateBinding();
 }
 if(nativeMode){
+ for(const event of ['pointermove','pointerdown','keydown','wheel'])document.addEventListener(event,wakeDesk,{capture:true,passive:true});
+ window.addEventListener('storage',e=>{if(e.key===powerKey)performanceMode(e.newValue)});
+ try{performanceMode(localStorage.getItem(powerKey))}catch{performanceMode('smart')}
  updateBinding();
  window.addEventListener('storage',receiveSelection);
  document.addEventListener('contextmenu',e=>{
@@ -75,6 +99,13 @@ if(nativeMode){
  },true);
  window.chrome.webview.addEventListener('message',e=>{
    const d=e.data;
+   if(d.kind==='economy'){
+     const resume=deskPower.covered&&!d.covered;
+     deskPower.covered=!!d.covered;deskPower.battery=!!d.battery;
+     document.documentElement.toggleAttribute('data-obscured',deskPower.covered);
+     if(resume)wakeDesk();
+     liveSync();return;
+   }
    if(d.kind==='binding'){
      Object.assign(binding,d);
      document.body.toggleAttribute('data-wall-layer',!!binding.layer);

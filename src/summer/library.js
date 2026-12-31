@@ -37,7 +37,7 @@ function heart(id){
  if(favorites.has(id))favorites.delete(id);else favorites.add(id);
  savePrefs();
 }
-function libArt(i){return `<img alt="" src="${tiny[remembered[i]]}">${layers[i]?'<img alt="" class="overlayUI" src="'+layers[i]+'">':''}`}
+function libArt(i){return `<img loading="lazy" decoding="async" alt="" src="${tiny[remembered[i]]}">${layers[i]?'<img loading="lazy" decoding="async" alt="" class="overlayUI" src="'+layers[i]+'">':''}`}
 function library(fav=false,category=themePage(current)){
  closeLayers();menu.className='gallery';menu.hidden=false;setLock(true);
  menu.innerHTML=`<header class="ga-head"><div>${mark(44,'#cdbeff')}<b>风铃岛桌面</b></div>

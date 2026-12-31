@@ -96,6 +96,8 @@ function closeLayers(){
  releasePreview();
  if(typeof hideWidgets==="function")hideWidgets();
  menu.hidden=guide.hidden=quick.hidden=true;menu.onclick=menu.onwheel=menu.oncontextmenu=null;
+ if(menu.childElementCount)menu.replaceChildren();
+ if(quick.childElementCount){quick.onclick=null;quick.replaceChildren()}
  home.setAttribute('aria-expanded','false');
  if(scene)setLock(false)
 }
@@ -168,7 +170,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!locked&&scene?.tide?.dismiss()){e.preventDefault();return}
  if(e.key==='Escape'&&nativeMode&&device.fullscreen&&!locked){fullscreen();return}
  if(e.key==='Escape'&&locked){if(!menu.hidden&&menu.querySelector('#paperZoom:not([hidden])'))deckKey(e);else closeLayers();e.preventDefault();return}
- if(/input|textarea/i.test(e.target.tagName)||e.target.isContentEditable)return;
+ if(/input|textarea|select/i.test(e.target.tagName)||e.target.isContentEditable)return;
  if(!locked&&current>=31&&e.key.toLowerCase()==='c'){e.preventDefault();bareWallpaper(true);return}
  if(!locked&&current>=31&&e.key.toLowerCase()==='d'){e.preventDefault();scene.tide?.dockMode();return}
  if(document.body.classList.contains('compact'))return;

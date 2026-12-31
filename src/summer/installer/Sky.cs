@@ -21,7 +21,7 @@ internal static class Sky {
    if(ServicePointManager.SecurityProtocol!=0)ServicePointManager.SecurityProtocol|=SecurityProtocolType.Tls12;
    var req=(HttpWebRequest)WebRequest.Create(url);
    req.Timeout=11500;req.ReadWriteTimeout=11500;req.AllowAutoRedirect=false;
-   req.UserAgent="WindbellDesktop/1.5.1";req.AutomaticDecompression=DecompressionMethods.GZip;
+   req.UserAgent="WindbellDesktop/1.6.0";req.AutomaticDecompression=DecompressionMethods.GZip;
    using(var r=req.GetResponse())using(var s=new StreamReader(r.GetResponseStream(),Encoding.UTF8)){
     var b=new char[65000];int n=s.ReadBlock(b,0,b.Length);
     if(n==b.Length)throw new IOException();

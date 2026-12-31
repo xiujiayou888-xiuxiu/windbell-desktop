@@ -129,3 +129,12 @@ body:not(.compact) #desk[data-theme="28"]:is([data-wall="58"],[data-wall="60"]).
 #paperZoom>div{position:absolute;left:50%;transform:translateX(-50%);bottom:30px;height:60px;border-radius:33px;gap:24px;padding:7px 8px 7px 26px;background:#10192d99;backdrop-filter:blur(22px);z-index:2}
 #paperZoom b{font-size:18px;font-weight:550}
 #zoomApply{background:#fff;border-radius:25px;padding:12px 25px;color:#151b2a;font-size:17px}
+
+#onDevice{margin-left:auto;background:#ffffff12;color:#e3eaf5;padding:9px 18px;border-radius:24px;font-size:16px}
+#onDevice[aria-pressed=true]{background:#c7f0dd;color:#102923}
+#onDevice+#wallRandom{margin-left:12px}
+#palette .paper[data-badge]:not([data-badge=""])::after{content:attr(data-badge);position:absolute;top:6px;left:6px;background:#0c1529c9;color:white;font-size:13px;font-weight:600;line-height:21px;height:21px;min-width:21px;padding:0 4px;box-sizing:border-box;border-radius:9px}
+#palette .paper[data-badge]:not([data-badge=""]).tile-live::before{display:none}
+#tryNow,#zoomApply{white-space:nowrap;font-variant-numeric:tabular-nums}
+.wm-caption>div:first-child{min-width:0}
+#wm-tag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:330px}

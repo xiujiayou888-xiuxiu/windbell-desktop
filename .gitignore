@@ -10,6 +10,7 @@ qa/
 !/docs/showcase/themes.mp4
 !/docs/showcase/wallpapers.mp4
 *.webp
+!/src/summer/wallpapers/*.webp
 *.lnk
 *.pass
 .env*

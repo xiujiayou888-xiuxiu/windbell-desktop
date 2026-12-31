@@ -75,7 +75,7 @@ partial class MainWindow {
    }
    // A saved music tile can straddle either edge. Simulate those positions
    // in the private profile and hit-test the real icons under the pointer.
-   await core.ExecuteScriptAsync("wClear();wPut('music');changeTheme(1,1);used()");
+   await core.ExecuteScriptAsync("wClear();wPut('music');changeTheme(1,86);used()");
    await RequirePage("current===1&&deskMovie?.position>.2&&deskMovie.running&&!locked","抽屉测试壁纸没有播放",12000);
    await Task.Delay(500);
    foreach(var side in new[]{"aurL","aurR"}){

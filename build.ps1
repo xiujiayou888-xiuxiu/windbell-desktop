@@ -15,7 +15,7 @@ if(!$sdk){
 }
 if(!$sdk){throw 'Install the Windows SDK or pass -WindowsMetadata <Windows.winmd>'}
 $app=Join-Path $PSScriptRootSource 'build\App'
-$index=Join-Path $PSScriptRootSource 'build\app.html'
+$index=Join-Path $PSScriptRootSource 'build\native.html'
 $output=Join-Path $app '风铃岛桌面.exe'
 New-Item -ItemType Directory -Force -Path $app | Out-Null
 if(!$WebViewPackage){
@@ -41,7 +41,9 @@ if($LASTEXITCODE){throw 'UI build failed'}
 $towns=@()
 if(Test-Path -LiteralPath '../../../assets/towns.tsv'){$towns=@('/resource:..\..\..\assets\towns.tsv,towns')}
 
-& "$base\csc.exe" /nologo /target:winexe /platform:x64 /define:PACKAGED /langversion:5 /optimize+ /codepage:65001 "/out:$output" "/win32manifest:..\..\native\app.manifest" "/win32icon:build\Windbell.ico" "/r:$app\Microsoft.Web.WebView2.Core.dll" "/r:$app\Microsoft.Web.WebView2.WinForms.dll" "/r:$sdk" "/r:$base\System.Runtime.dll" "/r:$base\System.Runtime.WindowsRuntime.dll" /r:System.Web.Extensions.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:Microsoft.CSharp.dll /r:Accessibility.dll @towns "/resource:$index,index" "/resource:build\manifest.json,reels" "/resource:build\links.json,apps" "..\Host.cs" "Installed.cs" "DesktopHost.cs" "Resident.cs" "DesktopCheck.cs" "PluginCheck.cs" "Proof.cs" "MusicBar.cs" "MediaBridge.cs" "Cover.cs" "LocalLyrics.cs" "LocalActions.cs" "AppWindows.cs" "Notifications.cs" "AppBridge.cs" "Sky.cs" "AudioLevel.cs" "DeskFeeds.cs" "WidgetProof.cs" "branding.cs"
+node ./pack-art.cjs
+if($LASTEXITCODE){throw 'Embedded image build failed'}
+& "$base\csc.exe" /nologo /target:winexe /platform:x64 /define:PACKAGED /langversion:5 /optimize+ /codepage:65001 "/out:$output" "/win32manifest:..\..\native\app.manifest" "/win32icon:build\Windbell.ico" "/r:$app\Microsoft.Web.WebView2.Core.dll" "/r:$app\Microsoft.Web.WebView2.WinForms.dll" "/r:$sdk" "/r:$base\System.Runtime.dll" "/r:$base\System.Runtime.WindowsRuntime.dll" /r:System.Web.Extensions.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:Microsoft.CSharp.dll /r:Accessibility.dll @towns "/resource:$index,index" '@build\pictures.rsp' "/resource:build\manifest.json,reels" "/resource:build\links.json,apps" "..\Host.cs" "Installed.cs" "DesktopHost.cs" "Resident.cs" "WallStore.cs" "/resource:..\wallpapers\catalog.json,walls" "Economy.cs" "DesktopCheck.cs" "PluginCheck.cs" "Proof.cs" "MusicBar.cs" "MediaBridge.cs" "Cover.cs" "LocalLyrics.cs" "LocalActions.cs" "AppWindows.cs" "Notifications.cs" "AppBridge.cs" "Sky.cs" "AudioLevel.cs" "DeskFeeds.cs" "WidgetProof.cs" "branding.cs"
 if($LASTEXITCODE){throw '应用编译失败'}
 Copy-Item -LiteralPath 'App.config' -Destination "$output.config" -Force
 

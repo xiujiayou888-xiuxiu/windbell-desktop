@@ -1,5 +1,5 @@
 #define Name "风铃岛桌面 · 社区版"
-#define Version "1.5.1"
+#define Version "1.6.0"
 #define Program "风铃岛桌面.exe"
 #define Stage "..\src\summer\installer\build"
 #define App Stage + "\App"
@@ -50,7 +50,7 @@ Name: "zhcn"; MessagesFile: "{#ChineseMessages}"
 
 [Messages]
 WelcomeLabel1=安装风铃岛桌面
-WelcomeLabel2=社区版 {#Version}　·　Windows x64%n%n内含 90 套桌面布局和 33 类组件，预设山景与光点背景。演示中的自选壁纸和第三方应用图标不随软件安装。%n%n打开软件后将自动应用到桌面。右键任务栏托盘的风铃图标，选择「恢复系统桌面」即可还原。%n%n仅为当前用户安装。
+WelcomeLabel2=社区版 {#Version}　·　Windows x64%n%n内含 90 套桌面布局和 33 类组件，内置 3 张精选动态壁纸。按 B 离线预览全部 145 张，喜欢再从 GitHub 下载。%n%n打开软件后将自动应用到桌面。右键任务栏托盘的风铃图标，选择「恢复系统桌面」即可还原。%n%n仅为当前用户安装。
 FinishedHeadingLabel=风铃岛桌面已安装
 FinishedLabel=按 Q 切换主题，按 G 管理应用分类。要退出，请右键任务栏托盘里的风铃图标，选择「退出风铃岛桌面」。
 SelectTasksLabel2=开始菜单会自动添加风铃岛桌面。你也可以把它放在桌面上。
@@ -68,6 +68,10 @@ Source: "{#App}\WebView2-LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#App}\WebView2-NOTICE.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
 Source: "community.id"; DestDir: "{app}"; Flags: ignoreversion
+
+Source: "{#App}\Gallery\wall-086.mp4"; DestDir: "{app}\Gallery"; Flags: ignoreversion nocompression
+Source: "{#App}\Gallery\wall-097.mp4"; DestDir: "{app}\Gallery"; Flags: ignoreversion nocompression
+Source: "{#App}\Gallery\wall-130.mp4"; DestDir: "{app}\Gallery"; Flags: ignoreversion nocompression
 
 [Icons]
 Name: "{userprograms}\风铃岛桌面（社区版）"; Filename: "{app}\{#Program}"; WorkingDir: "{app}"; Check: not WizardNoIcons

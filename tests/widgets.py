@@ -32,7 +32,7 @@ with sync_playwright() as pl:
     def init():
         page.goto(test.as_uri()+'#7',wait_until='domcontentloaded',timeout=58000)
         page.wait_for_function("typeof scene!=='undefined'&&!!scene&&current===7&&!locked",timeout=15000)
-        ev("""()=>{motionActive=true;liveSync();used();home.classList.remove('first');sendBind([0,0,0,0]);send({kind:'hello',available:widgetMap.map(String)});send({kind:'music',status:'idle'})}""")
+        ev("""()=>{motionActive=true;liveSync();used();home.classList.remove('first');sendBind([0,0,0,0]);send({kind:'walls',items:[{id:7,state:'local'}]});send({kind:'hello',available:widgetMap.map(String)});send({kind:'music',status:'idle'})}""")
         wait(330)
     def menu():
         if ev('wg.hidden'): click('#widgetKey')
@@ -55,6 +55,55 @@ with sync_playwright() as pl:
         return [(a,b) for i,a in enumerate(pos) for b in pos[i+1:] if a[1]<b[1]+b[3] and b[1]<a[1]+a[3] and a[2]<b[2]+b[4] and b[2]<a[2]+a[4]]
     try:
         init()
+        check('[data-system=pc]','open:pc')
+        check('[data-system=bin]','open:bin')
+        ev("send({kind:'economy',covered:true,battery:true})")
+        wait(115)
+        assert ev("motionActive&&!deskMovie.running&&deskPower.battery&&nativeCalls.includes('feeds:0')"),ev("nativeCalls.slice(-6)")
+        ev("send({kind:'economy',covered:false,battery:false})")
+        wait(95)
+        assert ev("motionActive&&deskMovie.running")
+        ev("()=>{flipMotion();send({kind:'economy',covered:true});send({kind:'economy',covered:false})}")
+        assert ev("!motionActive&&!deskMovie.running")
+        ev("flipMotion()")
+        ev("quickSet()")
+        page.select_option('#qPower','eco')
+        assert ev("deskPower.mode==='eco'&&localStorage.getItem(powerKey)==='eco'")
+        ev("()=>{deskPower.idle=true;liveSync()}")
+        assert ev("!deskMovie.running&&motionActive")
+        page.mouse.move(120,130)
+        wait(100)
+        assert ev("deskMovie.running")
+        page.select_option('#qPower','quality')
+        assert ev("frameBudget(7)===15")
+        page.select_option('#qPower','smart')
+        ev("()=>{closeLayers();library();closeLayers()}")
+        assert ev("!menu.childElementCount&&!quick.childElementCount")
+        print('system links / auto pause / manual pause OK',flush=True)
+        ev("""()=>{send({kind:'walls',items:wallList.filter(x=>x.baked).map(x=>({id:x.id,state:'built'}))});mix()}""")
+        wait(300)
+        assert ev("!nativeCalls.some(x=>x.startsWith('wall:'))&&wallList.length===145")
+        click('#onDevice')
+        assert ev("menu.querySelectorAll('[data-paper]').length===4")
+        click('[data-pack="6"]')
+        click('[data-paper="119"]')
+        assert ev("!previewMovie&&box('#tryNow').textContent.startsWith('下载')")
+        capture('wall-preview')
+        click('#tryNow')
+        assert ev("nativeCalls.at(-1)==='wall:119'")
+        ev("send({kind:'walls',items:[{id:119,state:'fetching',progress:56}]})")
+        assert ev("box('#tryNow').textContent.includes('56%')")
+        click('#tryNow')
+        assert ev("nativeCalls.at(-1)==='wall:-119'")
+        ev("send({kind:'walls',items:[{id:119,state:'invalid'}]})")
+        assert ev("box('#tryNow').textContent==='重新下载'")
+        click('[data-paper="118"]')
+        ev("send({kind:'walls',items:[{id:119,state:'saved'}]})")
+        assert ev("!previewMovie&&box('[data-paper=\\\"118\\\"]').getAttribute('aria-pressed')==='true'")
+        click('[data-paper="119"]')
+        assert ev("previewMovie?.id===119&&box('#tryNow').textContent==='应用搭配'")
+        ev("closeLayers()")
+        print('PASS offline previews, local filter, progress, cancel, retry, late completion',flush=True)
         ev("""()=>{window.track=(title,player,running,t,meta=true)=>send({kind:'music',status:'ready',title,artist:'测试艺术家',player,transport:true,playing:running,play:true,prev:true,next:true,fraction:t/100,position:meta?t:null,duration:meta?100:0,nativeWords:player==='11',wordsVisible:false});track('状态校验 A','11',true,17)}""")
         island=page.locator('#wb-island')
         wi=lambda s:island.locator(s)
@@ -139,8 +188,13 @@ with sync_playwright() as pl:
             ev("n=>{closeLayers();changeTheme(n);used()}",n)
             page.wait_for_function("n => current===n&&!locked&&scene.isConnected&&!box('#ds-layer').hidden",arg=n,timeout=6500)
             wait(118)
+            check('[data-system=pc]','open:pc')
+            check('[data-system=bin]','open:bin')
             result=ev("""()=>{
               const player=box('#ds-layer [data-kind=music]'),track=player.querySelector('.ds-track'),island=box('#wb-island');
+              const sys=box('#system-pair').getBoundingClientRect();
+              const near=Array.from(document.querySelectorAll('#scene button,#scene [data-slot],.ds-card,#desk-time,#wb-island')).filter(b=>{const r=b.getBoundingClientRect();return r.width>5&&r.height>5&&r.left<sys.right&&r.right>sys.left&&r.top<sys.bottom&&r.bottom>sys.top&&b.checkVisibility({opacityProperty:true,visibilityProperty:true})}).map(b=>b.id||b.className);
+              if(near.length)throw Error(JSON.stringify({current,near}));
               track.click();
               const panel=player.querySelector('.lp-inner'),r=panel.getBoundingClientRect(),w=island.getBoundingClientRect();
               const open=panel.offsetHeight>0&&r.bottom<=1002&&!panel.querySelector('.lp-row,.lp-sync,[data-listen=import],input[type=file]')&&!/导入|开桌面歌词|收起/.test(panel.innerText);

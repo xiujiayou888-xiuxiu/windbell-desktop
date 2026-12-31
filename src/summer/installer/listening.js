@@ -49,6 +49,7 @@ function listeningPanel({message,layout,go,find,nodes,icon,name,target,glyph}){
    layout();
  }
  function refresh(){
+   if(document.documentElement.hasAttribute('data-obscured')){clearTimeout(tick);return}
    const m=device.music,ready=m.status==='ready',official=ready&&!!m.nativeWords,vis=official&&m.wordsVisible;
    const unit=nodes.get('music'),next=ready?(m.player+' / '+m.title+' / '+m.artist):'';
    if(key!==next){clear();key=next}

@@ -30,7 +30,7 @@ partial class MainWindow {
   var area=new Rectangle(-1920,0,1920,1080);
   var l=new Point(-1920,424);var r=new Point(-1,460);
   Verify(EdgeDwell.Side(area,l,true,false)==-1&&EdgeDwell.Side(area,r,true,false)==1&&EdgeDwell.Side(area,r,false,false)==0&&EdgeDwell.Side(area,r,true,true)==0&&EdgeDwell.Side(area,new Point(-1,0),true,false)==0&&EdgeDwell.Side(area,new Point(0,300),true,false)==0,"edge limits and exclusion");
-  await core.ExecuteScriptAsync("closeLayers();motionActive=true;remembered[61]=116;changeTheme(61);used()");
+  await core.ExecuteScriptAsync("closeLayers();motionActive=true;remembered[61]=86;changeTheme(61);used()");
   await RequirePage("current===61&&deskMovie.position>.2&&deskMovie.running","动态背景计时");
   ((ToolStripMenuItem)trayList.Items[1]).PerformClick();
   await RequirePage("!quick.hidden&&quick.querySelectorAll('[data-pick]').length===15&&!!box('#qDesktop')","托盘快切");
@@ -88,12 +88,16 @@ partial class MainWindow {
   }
   await RequirePage("!document.documentElement.hasAttribute('data-parked')&&deskMovie.running&&wg.hidden&&!device.compact","重复启动恢复");
   Verify(Visible&&activateCount==before+1&&!edgeMode,"single instance activation");
-  await core.ExecuteScriptAsync("remembered[1]=1;changeTheme(1);used()");
-  await RequirePage("picture===1&&current===1&&deskMovie.running","第一套布局与动态背景");
+  await core.ExecuteScriptAsync("remembered[1]=97;changeTheme(1);used()");
+  await RequirePage("picture===97&&current===1&&deskMovie.running","第一套布局与动态背景");
   await core.ExecuteScriptAsync("flipMotion()");
   await RequirePage("!deskMovie.running","暂停动态背景");
   await core.ExecuteScriptAsync("flipMotion();remembered[7]=7;changeTheme(7);used()");
-  await RequirePage("deskMovie.running&&deskMovie.position>.36&&scene.querySelectorAll('video').length===0","切换到画布背景");
+  await RequirePage("picture===7&&!locked&&scene.querySelectorAll('video').length===0&&(wallPlayable(7)?deskMovie.running&&!wallStore.get(7).name.endsWith('.mp4'):!deskMovie)","离线预览与已缓存背景");
+  await core.ExecuteScriptAsync("mix();box('[data-paper=\\\"119\\\"]').click()");
+  await RequirePage("box('.dk-bg').naturalWidth>0&&box('#tryNow').textContent===wallAction(119)&&(wallPlayable(119)||(!previewMovie&&box('#tryNow').textContent.startsWith('下载')))","内嵌预览图和按需下载按钮");
+  await core.ExecuteScriptAsync("closeLayers();changeTheme(31,86);used()");
+  await RequirePage("current===31&&!locked&&deskMovie?.running&&deskMovie.node.videoWidth>0","内置海边列车");
   await CheckAppLibrary();
   Entry.Trace("INSTALLED SHELL OK");
  }

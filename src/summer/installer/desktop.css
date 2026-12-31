@@ -43,3 +43,7 @@ body[data-edge] #widgets .wg-title strong,body[data-edge] #widgets .wg-title but
 
 
 #desk #compass :is(#label,#rails),#desk #compass:hover:before{display:none}
+
+#quick #qPower{color-scheme:dark;background:#33354c;color:#f6f6ff;font:600 15px "Microsoft YaHei UI",sans-serif;min-width:112px;height:39px;border:1px solid #ffffff2e;border-radius:11px;padding:0 9px;cursor:pointer}
+#quick #qPower:focus-visible{outline:2px solid #ffda91}
+html[data-obscured] #desk *,html[data-obscured] #desk *::before,html[data-obscured] #desk *::after{animation-play-state:paused!important}

@@ -2,11 +2,18 @@ const tideIDs=tideCatalog.map(t=>t.id), tideMap=Object.fromEntries(tideCatalog.m
 const closePortraits=[57,1,58,59,31,55,56,85,...tideCatalog.filter(t=>t.kind==='人物').map(t=>t.id)];
 const liveChoices=[...tideIDs.slice(30),...tideIDs.slice(0,30),...closePortraits.filter(n=>!tideMap[n]),60,61,62,63,64,65,66,28,32,33,34,35,36,...Array.from({length:18},(_,i)=>37+i),7];
 const isLive=n=>liveChoices.includes(n);
+const deskPower={mode:'smart',covered:false,battery:false,idle:false};
+function frameBudget(id){
+ const base=id===7?15:31;
+ if(deskPower.mode==='quality')return base;
+ if(deskPower.mode==='eco'||deskPower.battery)return 64;
+ return deskPower.idle?48:base;
+}
 let deskMovie=null,previewMovie=null,motionActive=true,previewAbort=null;
 const darkWallpaper=n=>tideMap[n]?.tone==='dark'||studioWallpapers[n-55]?.tone.includes('dark')||[1,3,5,8,9,10,11,13,15,20,21,22,23,27,31,33,44,48,50,53].includes(n);
 // A/B playback of an unmodified local recording. Two standard media elements
 // take turns so a seek never exposes a black frame or a partially loaded image.
-const localPlaybackRanges={};
+const localPlaybackRanges={1:[184/60,422/60]};
 function boundedPlayback(primary,bounds){
  const [start,finish]=bounds,fade=.24,standby=primary.cloneNode(false);
  const elements=[primary,standby];
@@ -216,7 +223,7 @@ function gaplessLocalVideo(primary,allowed){
  };
 }
 function motionTrack(host,id,small){
- const video=movieIds.includes(id),node=document.createElement(video?'video':'canvas');
+ const video=nativeMode&&movieIds.includes(id),node=document.createElement(video?'video':'canvas');
  node.className='live-art';node.dataset.paperId=id;node.setAttribute('aria-hidden','true');
  if(small)host.appendChild(node);else host.prepend(node);
  let guard=null,pair=null,disposed=false,retired=false,active=false,phase=0,now=0,last=-1,request=null,ctx,visible=true;
@@ -232,7 +239,7 @@ function motionTrack(host,id,small){
  }
  function tick(ms){
    if(!active||disposed)return;
-   if(last<0||ms-last>=(id===7?15:31)){
+   if(last<0||ms-last>=frameBudget(id)){
      const elapsed=Math.min(Math.max(0,ms-now),180);
      phase=(phase+elapsed/1000)%12;now=ms;last=ms;
      ctx.save();
@@ -255,7 +262,8 @@ function motionTrack(host,id,small){
  }
  function sync(){
   const visibleHost=!retired&&visible&&!document.hidden&&!document.body.classList.contains('compact')&&!document.documentElement.hasAttribute('data-parked')&&(small?!menu.hidden:menu.hidden);
-  show(motionActive&&visibleHost);
+  const rest=!small&&deskPower.idle&&deskPower.mode==='eco';
+  show(motionActive&&visibleHost&&!deskPower.covered&&!rest);
  }
  if(video){
   node.defaultMuted=true;node.muted=true;node.loop=true;node.playsInline=true;node.controls=false;
@@ -310,13 +318,13 @@ function wallpaperLayer(root,n){
    const backing=document.createElement('div');
    backing.className='wall-base';backing.setAttribute('aria-hidden','true');root.append(backing);
  }
- if(isLive(n))deskMovie=motionTrack(root,n,false);
+ if(isLive(n)&&wallPlayable(n))deskMovie=motionTrack(root,n,false);
 }
 function releasePreview(){
  previewMovie?.dispose();previewMovie=null;
 }
 function previewLive(holder,n){
- if(!isLive(n)){releasePreview();return}
+ if(!isLive(n)||!wallPlayable(n)){releasePreview();return}
  if(previewMovie?.id===n){
    if(previewMovie.node.parentNode!==holder)holder.append(previewMovie.node);
    previewMovie.sync();return;

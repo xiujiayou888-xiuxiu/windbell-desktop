@@ -5,6 +5,7 @@ const out=p.resolve(__dirname,'installer/build');
 fs.mkdirSync(out,{recursive:true});
 const assets=p.resolve(__dirname,'../../assets');
 const studio=require('./studio.json'),tides=[...require('./tides/catalog.json'),...require('./prism/catalog.json')];
+const library=require('./wallpapers/catalog.json');
 const movies=Object.fromEntries(tides.map(t=>[t.id,t.file]));
 fs.writeFileSync(p.join(out,'manifest.json'),JSON.stringify(movies));
 const movieIds=[],customIds=[],lib={},layers=[''],art=[''],tiny=[''];
@@ -41,6 +42,12 @@ for(let i=1;i<=145;i++){
  const image=p.join(assets,i+'.webp'),video=p.join(assets,i+'.mp4');
  if(fs.existsSync(image))customIds.push(i);
  art[i]=fs.existsSync(image)?'data:image/webp;base64,'+fs.readFileSync(image).toString('base64'):landscape(i);
+ const preview=p.join(__dirname,'wallpapers',i+'.webp');
+ const item=library.find(row=>row.id===i);
+ if(!item||!fs.existsSync(preview))throw Error('Missing wallpaper '+i);
+ if(!fs.existsSync(image))art[i]='data:image/webp;base64,'+fs.readFileSync(preview).toString('base64');
+ if(!customIds.includes(i))customIds.push(i);
+ if(item.name.endsWith('.mp4')&&!fs.existsSync(video))movieIds.push(i);
  tiny[i]=art[i];
  if(i<=90)layers[i]=scene('');
  if(fs.existsSync(video)){
@@ -118,6 +125,7 @@ js=js.replace("folder:'素材库'","folder:'图片'");
  js+='\n;'+get('../summer/installer/studio.js')+'\n;'+get('../summer/installer/cards.js');
  css+='\n'+get('../summer/installer/cards.css')+'\n'+get('../summer/installer/listening.css')+'\n'+get('../summer/installer/phone.css')+'\n'+get('../summer/installer/adaptive.css')+'\n'+get('../summer/installer/studio.css')+'\n'+get('../summer/installer/inline.css')+'\n'+get('../summer/installer/player.css')+'\n'+get('../summer/installer/agenda.css');
 }
+js+='\n;const wallList='+JSON.stringify(require('./wallpapers/catalog.json'))+';\n'+get('../summer/installer/wall-store.js')+'\n;connectWalls();';
 js+='\n;'+get('../summer/prism/start.js');
 js=js.replaceAll('山海','风铃岛').replaceAll('山形','风铃');
 if(!js.includes('href="${lib.windbell}"'))throw Error('Missing windbell mark');

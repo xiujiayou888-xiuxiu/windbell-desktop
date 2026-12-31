@@ -71,6 +71,19 @@ function mountDesktopCards(){
  stamp.onclick=stamp.oncontextmenu=timeSettings;
  stamp.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')timeSettings(e)};
  const pop=document.createElement('div');pop.id='ds-pop';pop.hidden=true;
+ const systems=document.createElement('div');
+ systems.id='system-pair';systems.setAttribute('role','group');systems.setAttribute('aria-label','系统位置');
+ for(const [id,label,path] of [
+   ['pc','此电脑','M4 3.5h16a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2ZM12 17v4m-4 0h8'],
+   ['bin','回收站','M3.5 6h17M9 6V3h6v3M5.5 6l1 13a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2l1-13M10 10v7m4-7v7']
+ ]){
+   const b=document.createElement('button');b.type='button';b.dataset.system=id;
+   b.title=id==='pc'?'打开此电脑（我的电脑）':'打开回收站';
+   b.innerHTML=glyph(path,21)+label;
+   b.onclick=e=>{e.stopPropagation();openLocal(id)};
+   systems.append(b);
+ }
+ layer.append(systems);
  shell.append(layer,pop);
  let config,audio=0,raf=0,clockHandle=null,gesture=null,ignoreClick=null,editing='',editTarget='',volumes=null,recents=null,initial=true;
  const find=id=>config.items.find(c=>c.id===id),panel=wq('.wg-page>div');
@@ -102,13 +115,14 @@ function mountDesktopCards(){
  }
  function toggleFeeds(){
    const on=!config.hidden&&safe()&&!scenery&&!shell.classList.contains('covered');
-   layer.hidden=!on;studio.toggle(on);
+   const active=on&&!document.documentElement.hasAttribute('data-obscured');
+   layer.hidden=!on;studio.toggle(active);
    layer.inert=locked;
    if(!on||locked){hideMenu();island.close()}if(on&&!locked)queueLayout();
-   const mask=on?config.items.reduce((m,x)=>m|(types[x.kind].feed||0),(island.music()?1:0)|phone.feeds(on,config.items)):phone.feeds(false,[]);
+   const mask=active?config.items.reduce((m,x)=>m|(types[x.kind].feed||0),(island.music()?1:0)|phone.feeds(on,config.items)):phone.feeds(false,[]);
    if(mask!==audio){audio=mask;post('feeds:'+mask);if(!(mask&8))recents=null}
    clearInterval(clockHandle);clockHandle=null;
-   if(on){drawTime();clockHandle=setInterval(drawTime,1000)}
+   if(active){drawTime();if(listening.isOpen())listening.refresh();clockHandle=setInterval(drawTime,1000)}
  }
  function switchInfo(){
    const btn=wq('#wg-add');
@@ -329,6 +343,20 @@ function mountDesktopCards(){
      const cost=([x,y])=>out.reduce((sum,b)=>sum+overlap(rect(x,y,w,h),b),0);
      const [x,y]=points.sort((a,b)=>cost(a)-cost(b))[0];move(stamp,x,y);out.push(rect(x,y,w,h))
    }
+   // Reserve a compact shared tray before fitting cards. Respect hand-placed cards.
+   const slots=[],bounds=out.slice();
+   for(const c of config.items)if(c.x!=null&&(!c.home||c.home===current)&&nodes.has(c.id))bounds.push(rect(c.x,c.y,...boxSize(c)));
+   for(const y of [30,896,145,810,220,720,310,615,400,500]){
+     for(const x of [38,1356,270,1124]){
+       const slot=rect(x,y,206,48);
+       const score=bounds.reduce((sum,b)=>sum+overlap(slot,b),0);
+       slots.push({slot,score});
+       if(!score)break;
+     }
+     if(!slots[slots.length-1].score)break;
+   }
+   const {slot}=slots.sort((a,b)=>a.score-b.score)[0];
+   move(systems,slot.x,slot.y);out.push(slot);
    return out;
  }
  // A pair is laid out as one obstacle. Keep the same links while either
@@ -847,7 +875,7 @@ function mountDesktopCards(){
  });
  document.addEventListener('visibilitychange',()=>{toggleFeeds();if(!document.hidden)queueLayout()});
  window.addEventListener('resize',queueLayout);
- new MutationObserver(()=>{toggleFeeds();queueLayout()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-parked']});
+ new MutationObserver(()=>{toggleFeeds();queueLayout()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-parked','data-obscured']});
  if(nativeMode)window.chrome.webview.addEventListener('message',e=>{
     const v=e.data;if(v.kind==='island'){island.receive(v);return}phone.receive(v);if(v.kind==='sky')studio.receive(v);
     if(v.kind==='hello'){media();if(pageW.dataset.route==='apps'&&!pageW.hidden)chooseApp(editTarget)}

@@ -106,6 +106,8 @@ partial class MainWindow {
   trayList.Items.Add(new ToolStripSeparator());
   AddLiveMenu();
   trayEdge=AddMenu("桌面触边模式",()=>{if(edgeMode)OpenMain("show");else Park();});
+  AddMenu("此电脑",()=>apps.Launch("pc"));
+  AddMenu("回收站",()=>apps.Launch("bin"));
   AddMenu("使用说明",()=>OpenMain("help"));
   trayList.Items.Add(new ToolStripSeparator());
   AddMenu("退出风铃岛桌面",()=>{wantExit=true;Close();});

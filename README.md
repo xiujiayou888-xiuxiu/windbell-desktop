@@ -12,7 +12,19 @@ Windows 上的交互桌面。用蜂窝、像素背包或风筝线切换应用组
 
 下载后双击安装，无需编译。支持 Windows 10（1809 及以上）和 Windows 11 x64。安装程序会检查 .NET Framework 4.8 和 WebView2。安装包尚未签名，Windows 可能会提示发布者未知。
 
-社区版提供 90 套布局和 33 类组件，默认使用山景背景和文字图标。下方实录中的个人壁纸包和第三方图标未随包分发。右键托盘里的风铃图标可恢复系统桌面。
+**90 套桌面布局 · 145 张壁纸 · 33 类组件**。1.6.0 安装包约 62.5 MiB，内置《夏海慢车》《一起看流星》《蚀海金泪》三张动态壁纸。右键托盘里的风铃图标可恢复系统桌面。
+
+## 离线挑选，按需下载
+
+1. 按 **B** 打开壁纸库。点缩略图看静帧，点大图放大，也可以先收藏。切换主题不会自动下载原片。
+2. 选中喜欢的壁纸，点 **下载**。按钮标有大小，下载中再次点击可以取消。完成校验后可预览原图或播放动态效果。
+3. 点 **应用搭配**。点 **本机可用** 可以筛选内置和已经下载的壁纸，断网也能使用。按 **Q** 切换布局或调整性能模式。
+
+![壁纸库中的预览、下载大小和本机筛选](docs/wall-library.png)
+
+[查看完整壁纸资源库](https://github.com/xiujiayou888-xiuxiu/windbell-desktop/releases/tag/walls-v1) · [文件大小和校验值](src/summer/wallpapers/catalog.json)
+
+原片由 GitHub Releases 提供。下载文件保存在 `%LOCALAPPDATA%\WindbellDesktop\Wallpapers\v1`，文件名为 SHA-256。网络不可用时可稍后重试。关闭软件后可删除该目录中不需要的缓存和对应的 `.verified` 文件。
 
 ## 安装后先试这几项
 
@@ -46,7 +58,7 @@ https://github.com/user-attachments/assets/356aea07-ab98-4c04-8a65-2d3068141752
 以上是使用自选壁纸和本机应用图标的 Windows 桌面实录。[查看两张原图和两段 MP4](docs/showcase/)。
 
 <details>
-<summary>查看开源版默认效果（自带山景和字母图标）</summary>
+<summary>查看早期版本布局（山景和文字图标）</summary>
 
 ![冰晶布局与音乐卡片](docs/desktop.png)
 
@@ -76,15 +88,16 @@ node src/summer/build.cjs
 
 ```powershell
 powershell.exe -NoProfile -STA -File .\build.ps1
+& '.\packaging\gallery.ps1'
 & '.\src\summer\installer\build\App\风铃岛桌面.exe'
 ```
 
-第一次构建从 NuGet 下载 Microsoft.Web.WebView2 1.0.2365.46，并核对 SHA-256。离线环境可以指定 `-WebViewPackage <本地 nupkg 文件路径>`，自定义 Windows SDK 安装位置可传 `-WindowsMetadata <Windows.winmd 文件路径>`。运行时请保留整个 `build/App` 目录。已有旧版运行时先从托盘退出，避免两个程序争用桌面。
+第一次构建从 NuGet 下载 Microsoft.Web.WebView2 1.0.2365.46，并核对 SHA-256。离线环境可以指定 `-WebViewPackage <本地 nupkg 文件路径>`，自定义 Windows SDK 安装位置可传 `-WindowsMetadata <Windows.winmd 文件路径>`。执行 `./packaging/gallery.ps1` 准备三张内置原片，再运行客户端。运行时请保留整个 `build/App` 目录。已有旧版运行时先从托盘退出，避免两个程序争用桌面。
 
 ## 定制桌面
 
 - 右上角的风铃切换主题，文件夹管理应用分类，四格按钮管理组件。可从本机选择应用或快捷方式。预设应用名是示例，电脑上没有对应软件时可手动替换。
-- 开源版包含 90 套布局、33 类组件和 145 个壁纸位置。默认使用代码绘制的山景和光点，应用图标用字母或汉字标识。桌面实录仅作展示，构建时不包含实录中的壁纸包、第三方应用图标或个人配置。
+- 切换主题时可先使用随包预览，高清原图和无声视频按需下载。第三方应用图标与个人配置未打包。
 - 在仓库根目录创建 `assets`，例如放入 `assets/116.webp` 和 `assets/116.mp4`，重新构建后即可在第 61 套布局查看。图片支持编号 1–145，视频支持 1、57、58、59、85、86–145，单个文件上限 160,000,000 字节。请使用自己有权使用的素材。修改素材后重新构建，复制程序时注意旧视频可能仍在本地输出目录中。
 - 天气可以用 Windows 定位或手动搜索。可选的本地城市索引为 UTF-8 文件 `assets/towns.tsv`，不带表头，每行按地点、省、市、纬度、经度排列，用制表符分隔。无匹配时在线检索。
 
@@ -106,11 +119,12 @@ python -m pip install playwright
 python -m playwright install chromium
 python tests/themes.py
 python tests/widgets.py
+powershell.exe -NoProfile -File tests/wall-files.ps1
 ```
 
 原生版可在独立空目录启动程序并传入 `--check-ui`，检查托盘、抽屉和组件，应用启动使用模拟操作。测试目录会产生临时配置、日志与截图，请勿提交。针对特定视频素材的内部测试需要相应的本地资源。
 
 ## 许可
 
-本仓库原创代码按 [MIT](LICENSE) 发布。WebView2 SDK 适用微软随包提供的许可和声明。外部服务、第三方商标和自行添加的素材遵循各自的条款。
+本仓库原创代码按 [MIT](LICENSE) 发布。壁纸、预览图及演示素材不在代码许可范围内，供个人桌面使用。WebView2 SDK 适用微软随包提供的许可和声明。外部服务、第三方商标和自行添加的素材遵循各自的条款。
 

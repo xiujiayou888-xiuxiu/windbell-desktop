@@ -177,3 +177,11 @@ body.compact #widgets #wg-add span,body.compact #widgets #wg-add:after,body[data
 #desk #widgets button:focus-visible{outline:2px solid #5481db;outline-offset:-1px}
 @media(prefers-reduced-motion:reduce){.ds-card .ds-vinyl,#widgets .wg-disc{animation:none!important}}
 
+
+#system-pair{position:absolute;display:flex;align-items:center;box-sizing:border-box;width:206px;height:48px;padding:4px;border-radius:16px;pointer-events:auto;color:#fff;background:linear-gradient(115deg,#182236db,#151d2dc7);border:1px solid #ffffff42;box-shadow:0 5px 16px #07122624,inset 0 1px #ffffff0e}
+#system-pair button{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;height:100%;border-radius:12px;color:inherit;white-space:nowrap;font:600 15px "Microsoft YaHei UI","Segoe UI",sans-serif}
+#system-pair button:first-child svg{color:#adecff}
+#system-pair button:last-child svg{color:#aff4da}
+#system-pair button:is(:hover,:focus-visible){background:#ffffff24;outline:1px solid #ffffff52}
+#system-pair button:active{background:#ffffff38}
+#system-pair::after{content:"";position:absolute;left:50%;height:18px;width:1px;background:#ffffff38}
