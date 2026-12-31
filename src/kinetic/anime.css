@@ -1,0 +1,35 @@
+.aura{position:absolute;top:0;bottom:0;width:415px;color:#fbf7ff;pointer-events:none;--sign:-1}
+.aurL{left:0}.aurR{right:0;--sign:1}
+.waveTouch{position:absolute;top:0;left:0;opacity:0;filter:drop-shadow(0 0 12px #cb9bff);transition:opacity .18s}
+.aurR .waveTouch{right:0;left:auto;transform:scaleX(-1)}
+.rune{position:absolute;top:419px;left:0;width:54px;height:162px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;background:linear-gradient(150deg,#7a47ab99,#241538ce);backdrop-filter:blur(19px);border:1px solid #eccaff73;border-radius:0 21px 21px 0;pointer-events:auto;transition:opacity .2s;box-shadow:0 7px 24px #19042b47}
+.rune span{writing-mode:vertical-rl;font-size:18px;letter-spacing:3px}
+.aurR .rune{left:auto;right:0;border-radius:21px 0 0 21px}
+.rune:hover{background:#5e3488f0}
+.aura.exposed .waveTouch,.aura.exposed .rune{opacity:0!important;pointer-events:none}
+.veil{position:absolute;top:46px;bottom:46px;left:24px;width:363px;border:1px solid #f2dfff52;border-radius:29px;overflow:hidden;background:linear-gradient(140deg,#5d3d7abf,#1d1230e0 46%,#281a47ce);backdrop-filter:blur(30px) saturate(138%);box-shadow:inset 0 1px #ffffff24,0 16px 46px #12032550;opacity:0;transform:translateX(calc(var(--sign)*370px)) rotateY(calc(var(--sign)*-25deg));transition:opacity .2s,transform .3s cubic-bezier(.5,0,.5,1);transform-origin:center;display:flex;flex-direction:column;padding:0 10px 18px}
+.aurR .veil{left:auto;right:24px}
+.exposed .veil{opacity:1;transform:none;pointer-events:auto;transition:opacity .17s,transform .46s cubic-bezier(.12,.92,.22,1)}
+.veil:before{content:"";position:absolute;top:0;left:43px;right:43px;height:1px;background:linear-gradient(90deg,transparent,#eddcff,transparent)}
+.runeHead,.aurSub{display:flex;align-items:center;gap:13px}
+.runeHead{margin:0 12px;padding:0 0 0 9px;min-height:80px;border-bottom:1px solid #f1d3ff30}
+.runeHead b{font-size:23px;letter-spacing:3px;margin-right:auto;font-weight:600}
+.runeHead button{width:36px;height:36px;display:grid;place-items:center;border-radius:10px}
+.runeHead button[aria-pressed=true]{color:#211238;background:#e4c7ff}
+.runeHead>svg,.aurSub>svg{color:#dbbbff}
+.aurList{overflow:auto;scrollbar-color:#dac5ff55 transparent;scrollbar-width:thin;padding:0 6px}
+.aurGrp{padding-bottom:4px;border-bottom:1px solid #efdfff21}
+.aurSub{width:100%;font-weight:520;font-size:17px;padding:0 14px;height:57px;border-radius:11px}
+.aurSub svg:last-child{margin-left:auto;transform:rotate(-90deg);transition:transform .2s}
+.unfold .aurSub svg:last-child{transform:none}
+.aurSub small{color:#d8c6f2;font-size:14px}
+.aurGrid{display:none;grid-template-columns:repeat(3,1fr);row-gap:4px;padding-bottom:10px;--s:45px}
+.unfold .aurGrid{display:grid}
+.aurApp{height:77px;border-radius:14px}
+.aurApp .item{font-size:14.5px;gap:6px;--s:40px}
+.aurSub{height:48px}
+.aurApp:hover,.aurSub:hover,.runeHead button:hover{background-color:#f1dcff20}
+.aurApp:hover .ico{transform:scale(1.15) translateY(-2px);filter:drop-shadow(0 5px 12px #c89aff5c)}
+.aurApp .ico{transition:.24s cubic-bezier(.12,.77,.16,1)}
+.sparkle{position:absolute;left:0;color:#f4dcff;pointer-events:none}
+.aurR .sparkle{left:auto;right:0}

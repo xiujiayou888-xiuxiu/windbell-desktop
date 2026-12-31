@@ -1,0 +1,71 @@
+.s6 .railPass{position:absolute;left:73px;top:240px;width:525px;color:#133857;filter:drop-shadow(0 19px 34px #0c416553) drop-shadow(0 4px 8px #09547726)}
+.s6 .railPaper{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(122deg,#fffef6,#fff9df);mask:radial-gradient(circle at 0 276px,transparent 14px,#000 15px) left/52% 100% no-repeat,radial-gradient(circle at 100% 276px,transparent 14px,#000 15px) right/52% 100% no-repeat}
+.s6 .railHead{height:79px;background:#064c69;color:white;display:flex;align-items:center;padding:0 30px;gap:13px;border-bottom:9px solid #ffbf20}
+.s6 .railHead b{font-size:21px;letter-spacing:3px}
+.s6 .railHead strong{margin-left:auto;font:600 32px/1 'Bahnschrift','Segoe UI';font-variant-numeric:tabular-nums;letter-spacing:1px}
+.s6 .railTitle{display:flex;align-items:center;justify-content:space-around;font-size:33px;letter-spacing:3px;font-weight:710;padding:24px 17px 12px;line-height:49px}
+.s6 .railTitle span{width:175px;text-align:center}
+.s6 .railTitle svg{color:#196b87}
+.s6 .railRoute{height:111px;margin:0 28px;display:flex;align-items:center;position:relative}
+.s6 .railRoute:before,.s6 .railLine{content:"";position:absolute;top:35px;left:10%;right:10%;height:5px;background:#ccd5cf}
+.s6 .railLine{background:#0986a6;transform-origin:left;transition:transform .41s cubic-bezier(.18,.8,.22,1)}
+.s6 .railStop{width:20%;height:90px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:11px;font-weight:550;font-size:17px;color:#536576;position:relative;letter-spacing:1px;line-height:25px}
+.s6 .railStop i{width:17px;height:17px;border-radius:50%;background:#fffef1;border:4px solid #17657d;transition:transform .22s}
+.s6 .railStop:hover i{transform:scale(1.17);background:#ffd06a}
+.s6 .railStop[aria-pressed=true] i{background:#ffd345;box-shadow:0 0 0 3px #fffdf0,0 0 0 4px #dfb247;transform:scale(1.32)}
+.s6 .railStop[aria-pressed=true]{color:#003b55;font-weight:740}
+.s6 .railHole{margin:0 20px;height:2px;background:repeating-linear-gradient(90deg,#7694a77a 0 9px,transparent 9px 16px)}
+.s6 .railShelf{display:grid;grid-template-columns:repeat(4,1fr);padding:24px 32px 18px;row-gap:9px;--s:50px}
+.s6 .railApp{height:100px;border-radius:12px;transition:background .16s}
+.s6 .railApp .item{font-size:15px;gap:10px;font-weight:520}
+.s6 .railApp .ico{transition:transform .21s}
+.s6 .railApp:hover{background:#e9e8cd}
+.s6 .railApp:hover .ico{transform:translateY(-5px) scale(1.09)}
+.s6 .railStrip{margin:0 30px;border-top:1px solid #1b506039;display:flex;height:75px;align-items:center;gap:22px}
+.s6 .railStrip b{border:2px solid currentColor;color:#cb572d;padding:3px 10px;letter-spacing:1.5px;border-radius:5px}
+.s6 .railBarcode{height:28px;flex:1;opacity:.79;background:repeating-linear-gradient(90deg,#123a51 0 1px,transparent 1px 3px,#123a51 3px 7px,transparent 7px 8px,#123a51 8px 10px,transparent 10px 12px,#123a51 12px 14px,transparent 14px 18px,#123a51 18px 21px,transparent 21px 23px,#123a51 23px 24px,transparent 24px 26px)}
+.s6 .railStrip time{font:550 17px 'Bahnschrift','Segoe UI';color:#285774;letter-spacing:1px}
+.s6 .railApp:focus-visible,.s6 .railStop:focus-visible{outline-color:#095477}
+.s7 .fanStage{position:absolute;left:407px;top:790px;color:#542636;width:0;height:0}
+.s7 .fanFrame{position:absolute;left:-421px;top:-418px;filter:drop-shadow(0 14px 24px #40052155);pointer-events:none}
+.s7 .fanLeaf{transform:rotate(var(--angle));transition:transform .62s cubic-bezier(.14,.78,.18,1)}
+.s7 .fanFold .fanLeaf{transform:rotate(0deg);transition-duration:.36s}
+.s7 .fanApp{position:absolute;left:-60px;top:-55px;width:120px;height:110px;--s:49px;transform:rotate(var(--angle)) translateY(-303px) rotate(calc(-1 * var(--angle)));transition:transform .62s cubic-bezier(.14,.78,.18,1),opacity .21s .17s}
+.s7 .fanFold .fanApp{transform:rotate(0) translateY(-302px) scale(.42);opacity:0;transition:opacity .11s,transform .32s}
+.s7 .fanApp .item{font-size:15px;font-weight:580;gap:9px;text-shadow:0 1px 1px #fff}
+.s7 .fanApp .ico{transition:transform .23s}
+.s7 .fanApp:hover .ico{transform:translateY(-6px) scale(1.16)}
+.s7 .fanApp:focus-visible{outline-color:#ad5239;border-radius:45px}
+.s7 .fanHub{position:absolute;left:-30px;top:-30px;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:linear-gradient(#b03750,#651d3a);color:#ffd8a1;border:3px solid #f7cb87;box-shadow:0 0 0 3px #54272d,0 6px 12px #3f172875,inset 0 0 0 3px #7e3038;transition:transform .4s}
+.s7 .fanHub:hover{transform:rotate(36deg) scale(1.09)}
+.s7 .fanFold .fanHub{transform:rotate(108deg)}
+.s7 .fanGroups{position:absolute;display:flex;align-items:center;justify-content:center;top:72px;left:-205px;width:410px;height:67px;border-radius:6px;box-shadow:0 13px 25px #31112642,inset 0 0 0 4px #451d30,inset 0 0 0 5px #e5b37275;border:1px solid #edca96;background:linear-gradient(#59253be8,#3c1329f5)}
+.s7 .fanGroup{width:96px;height:44px;letter-spacing:3px;font:500 23px 'STKaiti','KaiTi',serif;color:#ffe4c5;border-radius:3px;transition:background .18s}
+.s7 .fanGroup:hover{background:#ffc4a431}
+.s7 .fanGroup[aria-pressed=true]{background:#f9d9b6;color:#812743;box-shadow:inset 0 0 0 2px #f9d9b6,inset 0 0 0 3px #bc865a}
+.s7 .fanPetals{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.s7 .fanPetals i{display:block;position:absolute;top:-20px;width:12px;height:18px;border-radius:85% 12% 85% 18%;background:linear-gradient(130deg,#fff4ed,#fda9bf);opacity:.72;animation:dayPetals 18s linear infinite}
+@keyframes dayPetals{0%{transform:translate(0,0) rotate(10deg)}26%{transform:translate(-147px,310px) rotate(185deg) rotateY(140deg)}58%{transform:translate(-96px,670px) rotate(382deg) rotateY(290deg)}100%{transform:translate(-328px,1050px) rotate(654deg) rotateY(20deg)}}
+.s8 .campChest{position:absolute;left:80px;top:258px;width:512px;filter:drop-shadow(0 15px 0 #0d113d66);color:#fff1cb;font-weight:570;letter-spacing:1px}
+.s8 .campTop,.s8 .campBody{box-shadow:0 -5px #221730,0 5px #221730,-5px 0 #221730,5px 0 #221730,0 8px #442742,0 13px #241930}
+.s8 .campTop{display:flex;align-items:center;gap:15px;height:86px;padding:0 24px 3px;background:#8f432d;border:5px solid #d48543;position:relative;z-index:2}
+.s8 .campTop:before{position:absolute;inset:0;content:'';pointer-events:none;box-shadow:inset 0 4px #edaa58,inset 0 -7px #5d2d28,inset 5px 0 #ac5b35,inset -5px 0 #ac5b35}
+.s8 .campTop strong{font-size:24px;letter-spacing:2px;text-shadow:2px 3px #492338}
+.s8 .campTop span{margin-left:auto;display:flex;gap:6px;margin-right:10px;filter:drop-shadow(0 3px 0 #421627)}
+.s8 .campFold{display:grid;place-items:center;color:#fff4be;width:38px;height:34px;box-shadow:0 -3px #ffc574,0 4px #522428,-3px 0 #74372a,3px 0 #74372a;background:#cd6a35}
+.s8 .campFold:hover{background:#eb864b}
+.s8 .campBody{padding:33px 23px 0;border:6px solid #bb6739;background:#272345;box-shadow:inset 0 0 0 6px #543b58,0 5px #221730,-5px 0 #221730,5px 0 #221730,0 8px #442742,0 13px #241930;transform-origin:center top;transition:transform .22s steps(8),opacity .17s}
+.s8 .campShut .campBody{transform:scaleY(.03);opacity:0}
+.s8 .campTabs{display:flex;gap:6px}
+.s8 .campTab{flex:1;height:45px;background:#514069;box-shadow:inset 0 4px #795886,inset 0 -5px #34284b;color:#fae1c4;font-size:17px;font-weight:650;letter-spacing:2px}
+.s8 .campTab:hover{background:#684c78}
+.s8 .campTab[aria-pressed=true]{background:#f3b254;color:#452734;box-shadow:inset 0 4px #ffe687,inset 0 -5px #ad572b}
+.s8 .campBoard{margin-top:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:9px;touch-action:none}
+.s8 .campSlot{position:relative;background:#352e53;box-shadow:inset 0 5px #221d36,inset 4px 0 #221d36,inset -4px 0 #685776,inset 0 -4px #685776;height:103px;--s:48px}
+.s8 .campSlot .item{pointer-events:none;color:#fff3d4;font-weight:500;letter-spacing:0;font-size:14px;gap:10px;text-shadow:0 2px #241833}
+.s8 .campSlot .ico{filter:drop-shadow(0 4px #20172e99)}
+.s8 .campSlot:hover,.s8 .campSlot.target,.s8 .campSlot:focus-visible{background:#61406a;outline:3px solid #ffca64;outline-offset:-3px}
+.s8 .campBoard.moving,.s8 .campBoard.moving .campSlot{cursor:grabbing}
+.s8 .campSlot.grabbed{z-index:2;background:#211d3c;outline:none;pointer-events:none}
+.s8 .campSlot.grabbed .item{filter:drop-shadow(0 6px 8px #211729aa)}
+.s8 .campHelp{text-align:center;color:#f2caad;line-height:62px;height:62px;font-size:16px;letter-spacing:1px}

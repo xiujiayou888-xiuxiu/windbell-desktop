@@ -1,0 +1,51 @@
+#scene:is(.s28,.s29,.s30) .ico{transition:transform .22s cubic-bezier(.19,.9,.22,1);filter:drop-shadow(0 7px 13px #22163a22)}
+:is(.ir28,.pop29,.rivbar,.riv30){position:absolute;font-family:'Segoe UI Variable Display','Segoe UI','Microsoft YaHei',sans-serif}
+.ir28{left:100px;top:154px;width:480px;color:white;text-shadow:0 2px 14px #1c408527}
+.ir28 .irdate{font-size:23px;font-weight:500;margin-left:9px;letter-spacing:1px}
+.ir28 time,.riv30 time{font:300 148px/1.08 'Segoe UI Light','Segoe UI',sans-serif;letter-spacing:-6.5px;display:block;white-space:nowrap}
+.ir28 nav{width:397px;background:#25366c33;padding:5px;position:relative;display:flex;border-radius:34px;isolation:isolate;backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px #fff6;margin:40px 0 23px}
+.ir28 nav button{flex:1;font-size:18px;font-weight:500;height:45px;letter-spacing:1px}
+.ir28 nav i{position:absolute;top:5px;left:5px;width:calc((100% - 10px)/4);height:45px;transform:translateX(calc(100% * var(--g)));border-radius:25px;background:#fffffff2;box-shadow:0 2px 7px #1119360e;z-index:-1;transition:transform .4s cubic-bezier(.19,.85,.21,1.14)}
+.ir28 nav [aria-pressed=true]{color:#364377}
+.irapps,.pop-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:25px 5px;--s:63px;touch-action:none}
+.irapps{width:456px;margin-left:-22px;padding-top:14px;row-gap:30px}
+.irapps button,.pop-apps button,.rivapps button{display:flex;align-items:center;flex-direction:column;gap:11px;font-size:17px;font-weight:500}
+.irapps button>span:last-child{font-weight:560;color:#162a58;text-shadow:0 1px 8px #e3edff,0 2px 8px #e3edff}
+.irwidget{display:flex;align-items:center;gap:10px;font-size:17px;margin-top:36px;padding:13px 18px 13px 19px;box-shadow:inset 0 0 0 1px #fff8,0 8px 23px #244ec415;background:#ffffff80;color:#283868;border-radius:28px;backdrop-filter:blur(18px);font-weight:520}
+.irwidget span{width:22px}.irwidget:hover{background:#fffd}
+.pop29{left:105px;top:155px;width:472px;color:#54172c}
+.pop-top,.pop-name,.pop29 footer,.pop29 footer span{display:flex;align-items:center;justify-content:space-between}
+.pop-top{padding:0 7px 13px;font-size:20px;font-weight:550}
+.pop-top time{font-size:38px;letter-spacing:-1px;font-weight:450}
+.pop-pile{margin-top:58px;position:relative;height:452px;touch-action:none}
+.pop-card{position:absolute;inset:0;border-radius:42px;padding:28px 32px 37px;border:2px solid #fffc;background:linear-gradient(120deg,#ffffffab,transparent 72%),var(--shade);box-shadow:0 17px 36px -12px #63152b36}
+.pop-card.card-2{transform:translate(6px,-40px) rotate(-6deg) scale(.92)}
+.pop-card.card-1{transform:translate(16px,-22px) rotate(6deg) scale(.97)}
+.pop-name{gap:20px;padding-bottom:20px;border-bottom:1px solid #8c45672b;margin-bottom:26px}
+.pop-name b{font-size:28px}.pop-name strong{font:italic 54px/1 'Segoe UI Black';letter-spacing:-3px}
+.pop-name span{display:flex;height:40px;align-items:center;gap:3px}
+.pop-name i{display:block;width:3px;background:#ee769a;border-radius:9px}
+.pop-apps{row-gap:34px;margin:0 -7px;--s:61px}
+.pop29 footer{margin-top:24px;gap:10px}
+.pop29 footer span{flex:1;padding:6px;background:#fff8;border-radius:29px}
+.pop29 footer button{display:grid;place-items:center;height:46px;flex:1;border-radius:30px;font-size:17px}
+.pop29 footer>button{background:#fff8;flex:none;width:52px;height:52px}
+.pop29 footer [aria-pressed=true]{background:#461728;color:#fff}
+.pop-apps button:hover .ico,.rivapps button:hover .ico{transform:translateY(-7px) scale(1.17)}
+.riv30{top:119px;left:97px;text-shadow:0 4px 25px #1b569537}
+.riv30 time{font-size:122px}.riv30 span{margin:5px 0 0 8px;font-size:22px;letter-spacing:1px;display:block}
+.rivbar{left:50%;bottom:65px;transform:translateX(-50%);background:#ffffffe0;backdrop-filter:blur(23px);display:flex;padding:20px 26px;align-items:center;gap:29px;color:#123456;box-shadow:0 22px 61px #13365e37,inset 0 0 0 2px #fffa;border-radius:42px}
+.rivbar nav{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.rivbar nav button{width:74px;height:39px;border-radius:22px;font-weight:500}
+.rivbar nav [aria-pressed=true]{background:#105981;color:white}
+.rivapps{display:flex;--s:51px;gap:13px}
+.rivapps button{width:82px;gap:7px;font-size:15px}
+.rivpause{display:grid;place-items:center;border-radius:50%;width:69px;height:69px;background:#ff955d;color:#fff;box-shadow:inset 0 2px 5px #fff6}
+.rivpause:hover{transform:scale(1.08)}
+.seaBreak{position:absolute;inset:0;background:#08345241;backdrop-filter:blur(9px);display:grid;place-items:center}
+.seaBreak div{width:230px;height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative}
+.seaBreak div:before{content:'';position:absolute;inset:0;border:1px solid white;border-radius:50%;background:#fff2;box-shadow:0 0 0 20px #ffffff29,0 0 0 48px #fff1;animation:breathe30 10s ease-in-out infinite}
+@keyframes breathe30{0%,100%{transform:scale(.83)}40%{transform:scale(1.56)}}
+.seaBreak b{font-size:33px;letter-spacing:3px;font-weight:450}.seaBreak small,.seaBreak span{font-size:19px}.seaBreak span{position:absolute;bottom:170px}
+.resting .rivbar,.resting .riv30{opacity:0;visibility:hidden}
+

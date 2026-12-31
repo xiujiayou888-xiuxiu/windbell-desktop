@@ -1,0 +1,121 @@
+
+/* 61. Paper and a cotton line */
+.p61-time{position:absolute;left:93px;top:98px;font-family:var(--digit);color:white;text-shadow:0 4px 27px #07366565}
+.p61-time>time{font-size:115px;letter-spacing:-4px;line-height:1}
+.p61-time>div{display:flex;gap:17px;align-items:center;padding:3px 0 0 6px;font:20px var(--cn);letter-spacing:2px}
+.p61-time svg{color:#ffec92}
+.p61-lawn{position:absolute;left:90px;bottom:102px;width:490px;padding:18px 24px 26px;background:linear-gradient(154deg,#fffef7f8,#e6f7fbef);box-shadow:inset 0 0 0 2px #fff,0 16px 45px #1037324d;border-radius:18px 55px 18px 55px;color:#104065;--s:52px;backdrop-filter:blur(21px)}
+.p61-lawn .td-grid{gap:14px 6px;margin-top:13px}
+.p61-lawn .td-app{border-radius:18px}
+.p61-lawn .td-app:hover{background:#bce1ed7d}
+.p61-reel{display:flex;height:87px;position:relative;width:448px;margin-left:-3px}
+.p61-reel>svg{position:absolute;left:14px;top:-10px;width:420px}
+.p61-reel>i{position:absolute;pointer-events:none;left:calc(32px + 112px * var(--stop));top:calc(-12px - 10.67px * var(--stop));transition:left .49s var(--ease),top .49s var(--ease);z-index:1;filter:drop-shadow(0 3px 2px #702f2422)}
+.p61-reel button{flex:1;display:flex;align-items:center;flex-direction:column;justify-content:flex-end;padding:0 0 1px;font-size:18px;letter-spacing:2px;font-weight:600;color:#426987}
+.p61-reel b{position:absolute;top:calc(30px - 10.67px * var(--j));width:15px;height:15px;border-radius:50%;background:white;border:3px solid #2288b9}
+.p61-reel button[aria-pressed=true]{color:#bc3f21}
+.p61-reel button[aria-pressed=true] b{background:#ffbe45;border-color:#da6339}
+.p61-reel button:hover b{scale:1.35}
+.p61-reel button:after{position:absolute;bottom:-9px;border-radius:4px;width:22px;height:4px;background:currentColor}
+.p61-reel button[aria-pressed=true]:after{content:""}
+/* 62. A moon gate lit from within */
+.p62-porch{position:absolute;top:188px;left:93px;width:429px;--s:47px;color:#ffdda1;background:linear-gradient(140deg,#223738f5,#091f26ee),#1b2524;border:3px solid #cd995f;box-shadow:inset 0 0 0 6px #261e16,inset 0 0 0 7px #b7814b,0 27px 57px #05121696;overflow:hidden;border-radius:217px 217px 14px 14px;text-align:center;padding:48px 28px 27px}
+.p62-porch header b{display:block;font:76px/1.12 var(--digit);letter-spacing:1px;text-shadow:0 0 30px #eeac5350}
+.p62-porch header div{font-size:17px;letter-spacing:1.5px}
+.p62-porch header em{padding-inline:7px}
+.p62-pane{position:relative;height:274px;overflow:hidden;border-block:1px solid #bd965d;margin-top:22px;background:linear-gradient(#143239ad,#152627d6)}
+.p62-pane .td-grid{padding:28px 5px 0;gap:22px 4px;color:#fff1d9}
+.p62-leaf{width:50%;height:100%;top:0;position:absolute;pointer-events:none;background:radial-gradient(ellipse at 50% 37%,#a35720,#583729 80%);transition:transform .62s cubic-bezier(.24,.73,.17,1);color:#865634}
+.p62-leaf svg{width:100%;height:100%}
+.p62-leaf.lft{left:0;transform:translateX(-98%)}
+.p62-leaf.rgt{right:0;transform:translateX(98%)}
+.td-closed .p62-leaf{transform:translateX(0)}
+.td-main .p62-latch{height:50px;width:130px;display:flex;align-items:center;justify-content:center;margin:-22px auto 0}
+.p62-latch b{width:109px;height:16px;background:linear-gradient(#c4844a,#5d3121);border-radius:3px;border:1px solid #c38c50}
+.p62-latch i{position:absolute;left:27px;width:8px;height:26px;background:linear-gradient(#97602b,#f9dc95,#82451e);box-shadow:0 1px 4px #12060099}
+.p62-latch i+i{left:auto;right:27px}
+.p62-latch:after{content:"";position:absolute;width:27px;height:27px;border:2px solid #e7b373;background:radial-gradient(closest-side,#714626 20%,#efb362 24%,#b67b39 71%,#4d271a 74%);rotate:45deg;transition:rotate .6s;border-radius:6px}
+.td-closed .p62-latch:after{rotate:225deg}
+.p62-latch:hover{filter:brightness(1.28)}
+.p62-drops{display:flex;justify-content:space-around;margin-top:8px}
+.p62-drops button{display:flex;flex-direction:column;align-items:center;gap:9px;padding:0 12px 8px;font-size:17px;letter-spacing:2px;color:#bfc9bc}
+.p62-drops button:hover,.p62-drops button[aria-pressed=true]{color:#ffd38b}
+.p62-drops button[aria-pressed=true] svg{fill:#f3a3269c;filter:drop-shadow(0 0 6px #f69324)}
+
+
+/* 63. Coral and mulberry at dusk */
+.p63-sky,.p63-walk{position:absolute;color:#fff1d7;--s:54px}
+.p63-sky{left:97px;top:158px}
+.p63-big{display:flex;align-items:center;gap:24px;padding:20px 30px 19px 12px;background:linear-gradient(115deg,#342049e8,#512442d9);border:1px solid #ffd6b05e;box-shadow:0 11px 30px #49145933;border-radius:111px 40px 40px 111px;backdrop-filter:blur(28px)}
+.p63-caption,.p63-setting,.p63-floor{display:flex;align-items:center}
+.p63-caption{gap:15px;font-size:17px;letter-spacing:2px;padding-left:5px}
+.p63-caption em{color:#ffb17d}
+.p63-digits{font:75px/1.1 var(--digit);letter-spacing:-2.3px;color:#ffecd5;margin:6px 0 0 0}
+.p63-setting{gap:6px;margin-top:5px}
+.p63-setting button{padding:0 10px;height:34px;background:#ffeeda13;border-radius:19px;font-size:15px}
+.p63-setting button:hover{background:#ffeeda38}
+.p63-setting button[aria-pressed=true]{color:#331932;background:#ffc894}
+.p63-setting button:last-child{width:34px;padding:0;margin-left:1px}
+.p63-sun{width:181px;height:153px;overflow:hidden;isolation:isolate}
+.p63-sun>svg{position:absolute;left:3px;top:10px;color:#fbc899}
+.p63-sun .p63-disk{display:block;position:absolute;top:35px;left:25px;width:131px;height:67px;overflow:hidden}
+.p63-sun .p63-disk:before{content:"";display:block;border-radius:50%;height:131px;translate:0 calc(12px * var(--set));background:linear-gradient(#ffe080,#ff8a59 35%,#ec5266 55%);transition:translate 1s}
+.p63-sun:hover{filter:brightness(1.1)}
+.p63-sun [data-timer-icon]{position:absolute;left:76px;top:60px;color:#4e2137}
+.p63-walk{left:94px;bottom:76px;width:795px}
+.p63-floor{display:flex;gap:20px;padding:0 8px 13px;letter-spacing:2px;font-size:17px;text-shadow:0 2px 6px #271439}
+.p63-floor>.td-page{margin-right:auto;background:#32223bd9;border-radius:24px;backdrop-filter:blur(17px)}
+.p63-floor>time{padding:10px 17px;background:#32223bc4;border-radius:24px}
+.p63-floor>.td-tool{background:#32223bd9}
+.p63-walk .p-inline{border-radius:16px 16px 35px 35px;padding:21px 16px 14px;border-top:1px solid #ffbc97;background:linear-gradient(#372643f5,#211b39cc);box-shadow:inset 0 5px 15px #ea937720,0 17px 28px #290a3847;backdrop-filter:blur(15px)}
+.p63-walk .td-label{color:#fff5df}
+/* 64. A fabric envelope and a perforated sheet */
+.p64-box{position:absolute;width:448px;left:95px;top:210px;color:#532d24;--s:49px}
+.p64-pad{position:relative;border-radius:24px 24px 8px 8px;background:linear-gradient(130deg,#fffbde,#ffebc5);padding:24px 30px 28px 28px;margin:0 7px;box-shadow:inset 0 2px 0 #ffffed,0 6px 0 #dab885,0 24px 20px #20170b3d}
+.p64-pad:before{content:"";position:absolute;top:-12px;left:126px;rotate:-3deg;width:177px;height:32px;background:repeating-linear-gradient(-45deg,#c99856ad 0 6px,#eac57eeb 6px 15px);clip-path:polygon(2% 0,100% 0,98% 24%,100% 52%,98% 59%,100% 100%,2% 100%,0 76%,2% 48%,0 23%)}
+.p64-pad header,.p64-list>div,.p64-line,.p64-pad .p64-check{display:flex;align-items:center;gap:12px}
+.p64-pad header{margin:6px 0 15px;font-size:23px;letter-spacing:1px}
+.p64-pad .p64-tally{font-size:16px;color:#9d4833}
+.p64-pad header time{margin-left:auto;font:22px var(--digit)}
+.p64-line{border-top:1px dashed #b58151;padding-top:12px}
+.p64-line input{font-size:18px;flex:1;padding:5px 7px}
+.p64-line .td-tool{color:#fffce3;background:#ae3727}
+.p64-line .td-tool:hover{background:#d74e32}
+.p64-list{max-height:145px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#c49872 transparent}
+.p64-list>div{height:46px;border-top:1px dotted #dec698}
+.p64-pad .p64-check{flex:1;min-width:0;text-align:left;height:100%;font-size:17px}
+.p64-check span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p64-check svg{width:23px}
+.p64-list .crossed .p64-check{color:#6c613e;text-decoration:line-through}
+.p64-basket{margin-top:18px;background-color:#b33c2d;background-image:linear-gradient(90deg,transparent 50%,#ffaf8440 50%),linear-gradient(transparent 50%,#ffa37536 50%);background-size:30px 30px;border-radius:16px 16px 40px 40px;padding:22px 26px 30px;box-shadow:inset 0 -8px 6px #88332c,0 18px 20px #25060161;outline:2px dashed #ffe0b5b0;outline-offset:-13px}
+.p64-tabs{display:flex;gap:7px;justify-content:center}
+.p64-tabs button{font-size:17px;letter-spacing:2px;padding:10px 17px;font-weight:600;background:#8f291cbd;color:#fff9da;border-radius:22px}
+.p64-tabs button[aria-pressed=true]{background:#ffefbc;color:#673113}
+.p64-tabs button:hover{filter:brightness(1.2)}
+.p64-basket .td-grid{grid-auto-rows:72px;margin-top:18px;gap:10px 14px}
+.p64-basket .td-app{background:#ffefc9;border-radius:23px;box-shadow:inset 0 2px 1px #fffeec,inset 0 -4px 5px #d9a976,0 3px 4px #580e1954}
+.p64-basket .td-app:hover{background:#fff8df}
+
+
+/* 65. Vacuum seals and a cyan lift */
+.p65-bays{position:absolute;left:114px;top:178px;--s:47px;--ice:#9df6fe}
+.p65-bays header{display:flex;gap:19px;align-items:center;border:1px solid #bed5f4ab;background:linear-gradient(135deg,#0f2132ed,#203746e8);backdrop-filter:blur(25px);border-radius:24px 40px 40px 24px;padding:13px 19px 13px 23px;box-shadow:0 8px 29px #0d1f3f50,inset 0 -2px 6px #55f4fa24}
+.p65-bays header>svg{color:var(--ice)}
+.p65-bays header div{display:flex;flex-direction:column;font:39px/1.08 var(--digit);letter-spacing:1px}
+.p65-bays header small{font-size:16px;color:#bbd7df;letter-spacing:4px}
+.p65-bays header button{margin-left:auto;background:#a7eef621;border:1px solid #b2eafa6b}
+.p65-mid{display:flex;gap:12px;margin-top:16px}
+.p65-lift{position:relative;display:flex;flex-direction:column;background:#0a1f2ed9;border-radius:22px 10px 10px 22px;backdrop-filter:blur(13px);box-shadow:inset 0 0 0 1px #c8ecff86;width:99px;padding:6px 0;isolation:isolate}
+.p65-lift i,.p65-lift span{position:absolute;top:49px;left:68px;height:390px;border-radius:18px;width:8px;background:#05131c;box-shadow:0 1px 1px #85eefd87,inset 0 0 3px #000}
+.p65-lift span{top:calc(36px + 118px * var(--stop));height:58px;width:18px;left:63px;background:linear-gradient(#fff,#59caf6 35%,#184956 40%,#55dff9 45%,#184956 50%,#55dff9 55%,#184956 60%,#55dff9 65%,#fff);box-shadow:0 0 17px #81e9ff8a;pointer-events:none;transition:top .42s var(--ease)}
+.p65-lift button{height:118px;display:flex;flex-direction:column;gap:7px;align-items:center;justify-content:center;padding-right:38px;color:#adc4d3}
+.p65-lift button b{font:25px/1 var(--digit)}
+.p65-lift button small{font-size:16px}
+.p65-lift button:is(:hover,[aria-pressed=true]){color:var(--ice);text-shadow:0 0 12px #a6ebfc75}
+.p65-pods{display:grid;grid-template-columns:repeat(2,129px);gap:12px}
+.p65-pods .td-app{border-radius:27px;border:1px solid #acd0e0ba;background:linear-gradient(146deg,#243543ef,#0a1929eb 80%);box-shadow:inset 0 0 0 4px #0f212a94,inset 0 0 0 5px #627d91,0 6px 16px #0003;backdrop-filter:blur(17px)}
+.p65-pods .td-app:nth-child(odd){border-radius:11px 27px 27px 11px}
+.p65-pods .td-app i{position:absolute;right:15px;top:15px;width:6px;height:6px;border-radius:4px;background:#8af5ff;box-shadow:0 0 8px #73ffffa3}
+.p65-pods .td-app:hover{box-shadow:inset 0 0 0 3px #a0f5ff,inset 0 0 35px #4bdef936}
+
+

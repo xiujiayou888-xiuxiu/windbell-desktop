@@ -1,0 +1,39 @@
+/* New collections use the same 1600 by 1000 design space, with a safe
+   boundary for a widescreen wallpaper. */
+#quick{width:548px}
+#quick .q-head button{padding:0 10px;min-width:0;font-size:16px}
+#quick .q-head strong{white-space:nowrap}
+#quick .q-head>div{gap:1px}
+#quick .q-card span{height:90px}
+#quick .q-cards{max-height:666px}
+#deck .looks{gap:5px}
+#deck .looks button{padding:10px 15px}
+#deck .wm-tabs{gap:0}
+#deck .wm-tabs button{padding-inline:10px;font-size:16px;white-space:nowrap}
+#deck .wm-tabs small{margin-left:3px}
+#deck .wm-filters[data-tab="6"]+#palette{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#deck .wm-filters[data-tab="6"]+#palette .paper em{font-size:15px;opacity:1}
+#deck .wm-filters[data-tab="6"]+#palette .paper{aspect-ratio:1.6}
+.td-main .p-grab,.td-main .p-grab *{transition:none!important;cursor:grabbing!important}
+.td-main [data-drag]{cursor:grab}
+.td-main [data-drag] button{touch-action:none}
+.td-main .p-row{display:flex;align-items:center}
+.td-main .p-numbers{font-family:var(--digit);font-variant-numeric:tabular-nums}
+.td-main .p-dashes{white-space:nowrap;line-height:1}
+.td-main .p-inline{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:center}
+.td-main .p-mid{position:absolute;translate:-50% -50%}
+.td-main .p-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.td-main input:focus-visible,.td-main textarea:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.td-main button:disabled{cursor:default;opacity:.42}
+.td-main button[aria-pressed=true]:not(.td-app):has(.p-dot) .p-dot{background:currentColor}
+.td-main [aria-label][contenteditable]{user-select:text}
+.td-main [data-slot]:hover .td-label{opacity:1}
+.td-main button[data-slot] .ico:has(img){overflow:visible}
+.td-main [data-drag].p-grab .td-picture{scale:1;translate:none}
+.td-main [data-drag] [data-g]{cursor:pointer}
+.td-main button>svg{max-width:100%;max-height:100%}
+@media(prefers-reduced-motion:no-preference){
+ .td-main .p-idle{animation:p-idle 5s ease-in-out infinite}
+ @keyframes p-idle{0%,100%{translate:0 0}50%{translate:0 -5px}}
+}
+

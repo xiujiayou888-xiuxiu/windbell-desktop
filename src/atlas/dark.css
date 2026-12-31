@@ -1,0 +1,72 @@
+.s9,.s10,.s11{isolation:isolate;color:white}
+.s9:before,.s10:before,.s11:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(90deg,#170c05b5,#1409093b 43%,transparent 62%)}
+.s9.bg9:before,.s10.bg10:before,.s11.bg11:before{display:none}
+.s9 .nav9-time,.s10 .sea10-time{position:absolute;left:81px;top:60px;display:flex;align-items:center;gap:30px;text-shadow:0 3px 12px #02040890}
+.s9 .nav9-time b,.s10 .sea10-time b{font:300 65px/1 "DIN Next LT Pro","Segoe UI Light","Segoe UI";letter-spacing:1px;font-variant-numeric:tabular-nums}
+.s9 .nav9-time span,.s10 .sea10-time span{font-size:17px;letter-spacing:1.3px;color:#ffe3cb}
+.s9 .nav9-grid{position:absolute;top:0;left:0;width:760px;height:940px;color:#ffd5aa;pointer-events:none}
+.s9 .nav9-app{position:absolute;width:142px;height:136px;margin:-54px 0 0 -71px;display:flex;align-items:center;flex-direction:column;gap:5px;--s:48px}
+.s9 .nav9-halo{height:101px;width:101px;display:grid;place-items:center;position:relative;border-radius:100%;background:radial-gradient(#321b0fcc 28%,#26130966 62%,transparent 72%);transition:transform .26s cubic-bezier(.13,.83,.2,1)}
+.s9 .nav9-halo:before,.s9 .nav9-halo:after{content:'';position:absolute;inset:8px;border:1.5px solid #f8ce9c78;border-radius:50%;transition:transform .46s,opacity .25s}
+.s9 .nav9-halo:after{inset:0;border:2px solid #ffb076;mask:conic-gradient(from -12deg,black 7%,transparent 7% 31%,black 31% 34%,transparent 34% 62%,black 62% 72%,transparent 72%);opacity:.88}
+.s9 .nav9-app:nth-child(3n+2) .nav9-halo:after{rotate:145deg}
+.s9 .nav9-app:nth-child(3n+3) .nav9-halo:after{rotate:254deg}
+.s9 .nav9-app:hover .nav9-halo,.s9 .nav9-app:focus-visible .nav9-halo{transform:scale(1.18);background:radial-gradient(#ff934b60,#f7791914 60%,transparent 72%)}
+.s9 .nav9-app:hover .nav9-halo:before{border-color:#ffd490}
+.s9 .nav9-app:hover .nav9-halo:after{transform:rotate(157deg)}
+.s9 .nav9-name{font-size:17px;font-weight:500;letter-spacing:.5px;white-space:nowrap;line-height:1.25;text-shadow:0 1px 5px #0c0200,0 1px 12px black;background:#130a0740;padding:0 5px}
+.s9 .nav9-route{position:absolute;top:690px;left:50px;width:690px;height:213px;cursor:grab;touch-action:none}
+.s9 .nav9-route>svg{position:absolute;top:0;left:0;pointer-events:none}
+.s9 .nav9-route button{width:137px;position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100px;gap:22px;margin:-22px 0 0 -68.5px;color:#fff2e8;letter-spacing:3px;font-size:18px}
+.s9 .nav9-route b{font-weight:500;text-shadow:0 2px 6px #100503,0 2px 10px #130706}
+.s9 .nav9-route button i{width:17px;height:17px;border-radius:50%;border:2px solid #ffd1ae;background:#1d0d05;transition:transform .2s}
+.s9 .nav9-route button:hover i{transform:scale(1.4)}
+.s9 .nav9-route button[aria-pressed=true]{color:#ffba7d;font-size:21px}
+.s9 .nav9-current{display:grid;place-items:center;position:absolute;top:-22px;left:-22px;width:44px;height:44px;border-radius:50%;background:#261507;box-shadow:0 0 0 1px #ffcb93,0 0 24px 2px #e575307a;color:#ffc898;pointer-events:none;transition:transform .45s cubic-bezier(.16,.81,.2,1)}
+.s9 .nav9-route.sliding,.s9 .nav9-route.sliding button{cursor:grabbing}
+.s9 .nav9-route.sliding .nav9-current{transition:none}
+.s10 .sea10-time b{font-family:"Segoe UI Light","Segoe UI";font-weight:300;letter-spacing:1px}
+.s10 .sea10-time span{color:#c1eeff}
+.s10 .sea10-bubble{position:absolute;width:var(--r);height:var(--r);border-radius:50%;transition:transform .32s cubic-bezier(.18,.75,.18,1);--s:44px}
+.s10 .sea10-float,.s10 .sea10-lens{display:flex;width:100%;height:100%;border-radius:50%;align-items:center;justify-content:center}
+.s10 .sea10-float{animation:sea10Float var(--drift) var(--start) infinite alternate ease-in-out}
+@keyframes sea10Float{from{transform:translate3d(-3px,7px,0)}to{transform:translate3d(4px,-8px,0)}}
+.s10 .sea10-lens{position:relative;flex-direction:column;gap:8px;overflow:hidden;
+  background:radial-gradient(ellipse at 35% 10%,#bbfaff38,transparent 43%),radial-gradient(circle at 49% 47%,#04245395 18%,#031d418f 52%,#28a5d255 64%,#c5f6ff82 76%);
+  box-shadow:inset 1px 2px 3px #d5ffffd9,inset -2px -2px 4px #91dcfcba,inset 5px -5px 15px #269ee862,0 11px 25px #03183645;
+  backdrop-filter:blur(4px) saturate(134%)}
+.s10 .sea10-lens:before{content:'';position:absolute;inset:6% 5% 4%;border-radius:50%;border:2px solid #cffaff96;mask:conic-gradient(from 26deg,#000,transparent 24%,transparent 39%,black 49%,transparent 63%,transparent 87%,#000)}
+.s10 .sea10-lens:after{content:'';position:absolute;right:18%;top:9%;width:26%;height:8%;transform:rotate(22deg);border-radius:100%;background:linear-gradient(180deg,#ffffffec,#96efff1a);filter:blur(1px)}
+.s10 .sea10-lens>span:last-child{font-size:15px;font-weight:510;text-shadow:0 2px 4px #00162e,0 1px 12px #002341;white-space:nowrap}
+.s10 .sea10-bubble:hover .sea10-lens{box-shadow:inset 1px 3px 5px #fff,inset -2px -2px 5px #98f7ffef,inset 6px -10px 22px #38dcff83,0 11px 32px #047dbe9e}
+.s10 .sea10-menu{position:absolute;left:86px;top:820px;display:flex;align-items:center;padding:6px;box-shadow:inset 0 1px 1px #ceecff69,inset 1px -1px 2px #87dfff58,0 9px 27px #00103866;background:#001c42a6;backdrop-filter:blur(16px);border-radius:36px;isolation:isolate}
+.s10 .sea10-opt{width:114px;height:52px;font-size:18px;letter-spacing:2px;border-radius:26px;transition:color .25s;color:#e2f6ff}
+.s10 .sea10-opt:hover{background:#e2fdff17}
+.s10 .sea10-opt[aria-pressed=true]{color:#07274b;font-weight:610}
+.s10 .sea10-menu i{position:absolute;left:6px;width:114px;height:52px;border-radius:26px;background:linear-gradient(123deg,#ddffff,#88ddfc);box-shadow:inset 0 1px 3px #feffffef;transition:transform .38s cubic-bezier(.25,.9,.24,1);z-index:-1}
+.s10 .sea10-mist{position:absolute;pointer-events:none;border-radius:100%;background:#a8f6ff3b;box-shadow:inset 0 1px 2px #efffff,inset 0 -1px 1px #a8f4ff}
+.s11 .lp11-player{position:absolute;left:66px;top:179px;width:744px;height:694px;isolation:isolate}
+.s11 .lp11-disc{position:absolute;left:210px;top:29px;width:518px;height:518px;border-radius:100%;isolation:isolate;background:#080604;box-shadow:0 13px 33px #080504a1,0 0 0 1px #ffe8c55f,inset 0 0 0 4px #130e0c;cursor:grab;touch-action:none}
+.s11 .lp11-groove{position:absolute;inset:6px;display:grid;place-items:center;border-radius:50%;background:repeating-radial-gradient(circle at center,transparent 0 1.9px,#b095781f 2.3px 2.8px,transparent 3px 4px),repeating-radial-gradient(circle at center,transparent 0 43px,#080503b0 44px 49px),conic-gradient(from -20deg,#191816 0deg,#030303 43deg,#494340 65deg,#0c0908 84deg,#191919 138deg,#090806 170deg,#201f1f 198deg,#666059 227deg,#070606 250deg,#302c28 280deg,#070604 318deg,#191816 360deg);transition:transform .85s cubic-bezier(.18,.83,.21,1)}
+.s11 .lp11-disc.held,.s11 .lp11-disc.held .lp11-groove{cursor:grabbing;transition:none}
+.s11 .lp11-label{background:var(--vinyl);border-radius:50%;width:170px;height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:21px;box-shadow:inset 0 0 0 7px #00000018,inset 0 0 0 8px #f8dcad8a,0 0 0 10px #060605;color:#ffe6bb;transition:background .3s}
+.s11 .lp11-label b{font:650 26px/1 "Noto Serif SC","SimSun",serif;letter-spacing:3px}
+.s11 .lp11-label small{font:500 14px/26px "Noto Serif SC","SimSun",serif}
+.s11 .lp11-label i{background:#100905;width:12px;height:12px;border-radius:50%;box-shadow:0 1px 1px #fff7}
+.s11 .lp11-sides{position:absolute;left:7px;top:608px;display:flex;gap:17px}
+.s11 .lp11-sides button{display:flex;align-items:center;gap:12px;height:58px;min-width:131px;justify-content:center;background:#160e07d9;border-radius:6px;color:#ffebcd;padding:0 14px;font-size:18px;box-shadow:inset 0 0 0 1px #fff0d05c;transition:transform .22s}
+.s11 .lp11-sides button:hover{transform:translateY(-5px)}
+.s11 .lp11-sides button[aria-pressed=true]{background:#ffe3b7;color:#281405;font-weight:600;box-shadow:0 5px 22px #1a0d0680}
+.s11 .lp11-sides button i{background:radial-gradient(circle,#150b05 0 6%,var(--vinyl) 7% 37%,transparent 39%),conic-gradient(#110c0a,#5b514b,#0e0a07 40%,#140f0d,#544138,#0e0a07);width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 1px #e7d7c488}
+.s11 .lp11-cover{position:absolute;top:0;left:0;width:377px;height:576px;background:linear-gradient(90deg,#c4a276,#f9e7c6 1.6%,#d1b387 2.1%,#fef0d6 3%,#edd9b7 100%);box-shadow:0 19px 44px #10090180,5px 1px 11px #09070565;border-radius:3px;color:#2e190c;padding:0 25px 0 31px;isolation:isolate}
+.s11 .lp11-print{height:68px;display:flex;align-items:center;gap:10px;font-family:"Noto Serif SC","SimSun",serif;letter-spacing:3px;border-bottom:2px solid #2b170a}
+.s11 .lp11-print strong{font-size:18px;font-weight:700}
+.s11 .lp11-print span{margin-left:auto;font:600 16px "DIN Next LT Pro","Segoe UI";letter-spacing:1px}
+.s11 .lp11-title{font:780 39px/1.4 "Noto Serif SC","SimSun",serif;color:var(--vinyl);height:82px;display:flex;align-items:center;letter-spacing:4px;border-bottom:2px solid var(--vinyl)}
+.s11 .lp11-song{display:flex;align-items:center;width:100%;height:57.5px;gap:16px;--s:33px;border-bottom:1px solid #70452855;transition:padding .23s,background .18s}
+.s11 .lp11-song small{color:#694e33;font:550 15px "DIN Next LT Pro","Segoe UI"}
+.s11 .lp11-song b{font-size:17px;font-weight:590}
+.s11 .lp11-song .ico{filter:none}
+.s11 .lp11-song>svg{margin-left:auto;color:#7e6449}
+.s11 .lp11-song:hover{padding-inline:9px;background:#ab683622}
+.s11 .lp11-song:hover>svg{color:var(--vinyl)}

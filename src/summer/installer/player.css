@@ -1,0 +1,120 @@
+/* Layouts for the same live controls. The expanded lyrics sheet owns its geometry. */
+.music-wave{display:none;pointer-events:none}
+:is(#ds-layer,.ph-demo) .ds-card[data-kind=music][data-form]:not(.lp-open){
+ --key:color-mix(in srgb,var(--sky) 78%,white);--reverse:#101723;
+ --record-edge:color-mix(in srgb,var(--key) 30%,transparent);
+ --sleeve:color-mix(in srgb,var(--sky) 12%,#161927);
+ --plate:radial-gradient(ellipse at 2% 10%,color-mix(in srgb,var(--sky) 22%,transparent),transparent 74%),linear-gradient(126deg,var(--sleeve),#101421 94%);
+ --side:135px;--end:20px;--ctl:109px;
+ border-color:var(--record-edge);
+}
+:is(#ds-layer,.ph-demo) .ds-card[data-kind=music].ph-day:not(.lp-open){
+ --key:color-mix(in srgb,var(--sky) 32%,#131929);--reverse:#fff;
+ --sleeve:color-mix(in srgb,var(--sky) 10%,#fff);
+ --plate:linear-gradient(118deg,var(--sleeve),#fffefc 48%,var(--sleeve));
+}
+/* The ink on a transparent player must remain legible against the actual wallpaper. */
+:is(#ds-layer,.ph-demo) .ds-card[data-kind=music]:is(.sh-ghost,[data-cut=radio].sh-faded,[data-form=album]):not(.lp-open){
+ --ink:#fff;--soft:#eef2ff;--key:color-mix(in srgb,var(--sky) 70%,white);--reverse:#15192a;
+ --plate:linear-gradient(123deg,#25304b,#070e20 60%);--faint:#ffffff45;
+ text-shadow:0 1px 4px #020716dd,0 0 9px #091325b3
+}
+#ds-layer .ds-card[data-kind=music].sh-faded:not(.lp-open):before{opacity:var(--fill-opacity)}
+#ds-layer .ds-card[data-kind=music].sh-faded:not(.sh-ghost):not(.lp-open){backdrop-filter:blur(17px) saturate(115%)}
+#ds-layer .ds-card[data-kind=music]:not(.lp-open) button{text-shadow:inherit}
+:is(#ds-layer,.ph-demo) .ds-card[data-kind=music]:not(.ds-mini,.lp-open){
+ header{inset:10px 13px auto var(--side)}
+ .ds-appchip{font-size:13px;--s:18px;gap:5px}
+ .ds-appchip b{font-weight:500}
+ .ds-appchip svg{width:12px;height:12px}
+ .ds-art{inset:24px auto auto 12px;width:112px;height:112px}
+ .ds-vinyl{width:100%;height:100%}
+ .ds-track{inset:43px var(--end) auto var(--side);text-align:left}
+ .ds-track strong{line-height:26px;font-size:21px;font-weight:650}
+ .ds-track span{font-size:13px;line-height:18px;margin-top:2px}
+ .lp-rail{inset:calc(var(--ctl) - 10px) var(--end) auto var(--side);height:3px;border-radius:2px;background:color-mix(in srgb,currentColor 19%,transparent)}
+ .lp-rail i{background:var(--key)}
+ .ds-transport{inset:var(--ctl) calc(var(--end) + 7px) auto calc(var(--side) - 8px);justify-content:space-between;gap:3px}
+ .ds-transport button[data-cmd=play]{height:37px;width:37px;background:var(--key);color:var(--reverse);box-shadow:0 2px 7px #060b1620}
+ .ds-transport [data-cmd=play] svg{width:17px;height:17px}
+ .ds-transport .lp-word{border:1px solid color-mix(in srgb,currentColor 25%,transparent);font-size:14px;width:30px;height:28px;border-radius:9px;text-shadow:none;color:var(--ink)}
+ .lp-word[aria-pressed=true]{background:var(--key);color:var(--reverse)}
+ .ds-transport .lp-word:not([aria-pressed=true]):hover{background:var(--faint)}
+ .ds-transport button:not(:disabled):hover{transform:scale(1.08)}
+ .music-wave{position:absolute;display:flex;left:calc(var(--side) + 113px);top:18px;height:15px;align-items:center;gap:2px;color:var(--key)}
+ .music-wave i{height:3px;width:2px;border-radius:3px;background:currentColor}
+ .music-wave i:nth-child(2){height:9px;animation-delay:-.26s}
+ .music-wave i:nth-child(3){height:13px;animation-delay:-.47s}
+ .music-wave i:nth-child(4){height:6px;animation-delay:-.13s}
+ .music-wave i:nth-child(5){height:5px;animation-delay:-.34s}
+ &:not(.is-playing) .music-wave{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ds-card.is-playing .music-wave i{animation:sh-pulse .64s ease-in-out alternate infinite}
+ @keyframes sh-pulse{from{transform:scaleY(.38)}to{transform:scaleY(1.12)}}
+}
+:is(#ds-layer,.ph-demo) .ds-card[data-kind=music][data-form=groove]:not(.lp-open){
+ --side:166px;--end:23px;border-radius:84px 30px 30px 84px;
+ .ds-art{inset:10px auto auto 10px;width:142px;height:142px}
+ .ds-vinyl{border:2px solid #0c0d18;box-shadow:0 0 0 1px #ffffff4a,0 5px 14px #04071355,inset 0 0 0 4px #05050c66;background:repeating-radial-gradient(circle closest-side,#ffffff0d 0 .7px,#0b0c130e 1px 3px),conic-gradient(from 24deg,#0a0912,#393649,#11101c,#1b1926,#534e65,#0c0b17,#0a0912)}
+ .ds-vinyl i{width:67%;height:67%;border:2px solid #19172a;box-shadow:0 0 0 1px #ffffff40}
+ .ds-vinyl:before{inset:11px;box-shadow:none}
+ .ds-track strong{letter-spacing:.3px}
+}
+:is(#ds-layer,.ph-demo) .ds-card[data-kind=music][data-form=radio]:not(.lp-open){
+ --side:155px;--ctl:121px;--end:21px;
+ header{top:13px}
+ .ds-track{top:51px}
+ .ds-track strong{font-size:22px}
+ .ds-art{inset:16px auto auto 15px;width:125px;height:144px;border-radius:16px}
+ .ds-vinyl,.ds-vinyl i{border-radius:inherit}
+ .ds-vinyl{border:1px solid #ffffff38;box-shadow:0 5px 14px #09112a40}
+}
+:is(#ds-layer,.ph-demo) .ds-card[data-kind=music][data-form=deck]:not(.lp-open){
+ --side:144px;--end:21px;--ctl:117px;
+ .ds-art{inset:26px auto auto 14px;width:118px;height:120px;border-radius:0}
+ .ds-vinyl,.ds-vinyl i{animation:none;width:100%;height:100%;border-radius:0;border:0;box-shadow:none}
+ .ds-vinyl{clip-path:polygon(50% 0,98% 24%,98% 76%,50% 100%,2% 76%,2% 24%);background:var(--key)}
+ .ds-vinyl i{clip-path:inherit;inset:0;width:98%;height:98%}
+ .ds-vinyl:before,.ds-vinyl i:after{display:none}
+ .ds-track{top:48px}
+ .ds-transport .lp-word{border-radius:5px}
+ .lp-rail{height:4px;border-radius:0;mask:repeating-linear-gradient(to right,black 0 5px,transparent 5px 7px)}
+}
+:is(#ds-layer,.ph-demo) .ds-card[data-kind=music][data-cut=pixel]:not(.ds-mini,.lp-open){
+ .ds-vinyl,.ds-vinyl i{clip-path:none;border-radius:4px}
+ .ds-transport button[data-cmd=play]{border-radius:5px}
+}
+/* Tall sleeves use the theme artwork as a single continuous field. */
+:is(#ds-layer,.ph-demo) .ds-card[data-kind=music][data-form=album][data-cut]:not(.lp-open){
+ --side:24px;--end:24px;--ctl:calc(100% - 55px);--key:#fff;--reverse:#1e2030;
+ --plate:linear-gradient(180deg,#091125a8,transparent 33%,#0c10209c 50%,#0a1021ef 83%),var(--song-image,var(--sleeve-art)) center 40%/cover;
+ header{top:12px;left:27px;right:20px}
+ .ds-art{inset:47px 16px 125px;width:auto;height:auto;border-radius:20px}
+ .ds-vinyl{display:none}
+ .ds-track{top:auto;bottom:76px}
+ .ds-track strong{font-size:22px;line-height:29px}
+ .music-wave{top:20px}
+ .ds-transport{left:19px;right:27px}
+}
+:is(#ds-layer,.ph-demo) .ds-card[data-kind=music][data-form=linen]:not(.lp-open) .ds-vinyl,
+:is(#ds-layer,.ph-demo) .ds-card[data-kind=music][data-cut=print]:not(.lp-open) .ds-vinyl{animation:none;border-radius:12px;overflow:hidden;border:0}
+.ds-card[data-form=linen] .ds-vinyl i{border-radius:0;width:100%;height:100%;border:0}
+.ds-card[data-form=linen] .ds-vinyl i:after{display:none}
+
+
+:is(#ds-layer,.ph-demo) .ds-card[data-kind=music]:not(.ds-mini,.lp-open) [data-act=resize]{width:19px;height:19px;bottom:4px;right:6px}
+:is(#ds-layer,.ph-demo) .ds-card[data-kind=music]:is([data-cut=prism],[data-cut=bevel],[data-cut=petal],[data-cut=puff],[data-cut=leaf],[data-cut=drop]) [data-act=resize]{bottom:10px;right:11px}
+:is(#ds-layer,.ph-demo) .ds-card[data-kind=music]:not(.ds-mini,.lp-open) header .ds-chip{max-width:114px}
+:is(#ds-layer,.ph-demo) .ds-card[data-kind=music]:not(.ds-mini,.lp-open) .ds-appchip{max-width:114px}
+:is(#ds-layer,.ph-demo) .ds-card[data-kind=music]:not(.ds-mini,.lp-open) .music-wave{left:calc(var(--side) + 109px)}
+:is(#ds-layer,.ph-demo) .ds-card[data-kind=music].ph-day[data-form=album] .ds-transport .lp-word{background:#151b3166;color:#fff}
+
+:is(#ds-layer,.ph-demo) .ds-card[data-kind=music][data-form=deck] .music-wave{gap:1px}
+
+#desk{--sleeve-art:radial-gradient(ellipse at 28% 15%,#edc3bc 0,transparent 46%),radial-gradient(ellipse at 100% 96%,#7daeff,transparent 64%),linear-gradient(135deg,#885275,#383466 60%,#252849)}
+#desk .wg-disc i,#desk .ds-card .ds-vinyl i{background:var(--song-image,var(--sleeve-art)) center/cover}
+#desk:not([data-artwork]) :is(.wg-disc i,.ds-vinyl i):before{content:'♫';font:500 30px/1 'Segoe UI Symbol';color:#fff;display:grid;place-items:center;height:100%;width:100%;background:transparent;text-shadow:0 2px 8px #0b153f58}
+#desk:not([data-artwork]) .ds-vinyl i:after{display:none}
+#desk:not([data-artwork]) .ds-card[data-form=album]:not(.lp-open) .ds-art:after{content:'♫';font:500 44px/1 'Segoe UI Symbol';color:#fff9}
+#desk[data-artwork] .ds-card[data-kind=music][data-form=radio]:not(.lp-open) .ds-art{inset:25px auto auto 15px;height:125px}

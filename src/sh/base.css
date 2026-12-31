@@ -1,0 +1,17 @@
+*{box-sizing:border-box}
+body{padding:0;margin:0;background:#141319;color:#fff;font-family:'Segoe UI Variable Text','Segoe UI','Noto Sans SC','Microsoft YaHei',sans-serif;font-size:16px;-webkit-font-smoothing:antialiased}
+svg,img{display:block;flex-shrink:0}
+main{width:1600px;height:1000px;position:relative;overflow:hidden;transform-origin:top left;background-size:cover;background-repeat:no-repeat;background-position:center}
+.ico{width:var(--s,42px);height:var(--s,42px);display:inline-flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;border-radius:24%;isolation:isolate;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+.ico img{width:100%;height:100%;object-fit:contain;border-radius:inherit}
+.i20,.i29,.i5,.i14,.i25,.i19,.i27,.i32,.i37,.i6,.i18{background-color:#fff}
+
+.i29 img,.i18 img,.i27 img,.i37 img,.i25 img,.i14 img{width:88%;height:88%}
+.i35{background:#272236}.i35 img{width:92%;height:92%}
+.i28{background:#782aad}.i6 img{width:85%;height:85%}
+.iapps{background:#fff2;border:1px solid #fff3;color:white}.ibrand{background:#221831}
+.item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:inherit;font-size:14px;white-space:nowrap;line-height:1.25}
+.stat{display:flex;align-items:center;gap:15px;font-size:16px;line-height:1}
+.stat b{font-feature-settings:'tnum';font-weight:550}
+.pointer{position:absolute;filter:drop-shadow(0 1px 2px #0005)}
+.center{display:flex;align-items:center;justify-content:center}

@@ -1,0 +1,45 @@
+/* Visible entry points in the controller and quick switcher. Keep the desktop
+   itself clear when neither of those menus is open. */
+#quick .q-binding button:hover{filter:brightness(1.13);border-color:#ffffff80}
+#quick .q-binding{display:flex;gap:12px;align-items:center;margin-top:12px;height:40px}
+#quick .q-binding span{font-size:15px;color:#dfdeec;display:flex;align-items:center;gap:9px;margin-right:auto}
+#quick .q-binding span::before{content:"";width:8px;height:8px;border-radius:50%;background:#b9b7cd}
+#quick .q-binding.bound span::before{background:#84e6bf;box-shadow:0 0 0 4px #7ed6ae1f}
+#quick .q-binding button{font-size:15px;font-weight:600;height:39px;min-width:102px;padding-inline:12px;border-radius:11px;white-space:nowrap;border:1px solid transparent}
+#quick .q-binding #qApply{background:#e5e3ff;color:#19192f}
+#quick .q-binding #qRestore{color:#e2e2f3;background:#ffffff0f}
+#quick:has(.q-binding) .q-cards{max-height:609px}
+#quick .q-binding button:focus-visible{outline:2px solid #ffda91;outline-offset:2px}
+body[data-wall-layer]:not(.compact) #desk.tide-fill:not(.covered)>:is(#compass,#quick,#widgetKey,#groupKey,#widgets){translate:var(--control-x) calc(-1 * var(--control-y))}
+.wall-base{display:none}
+body[data-wall-layer]:not(.compact)::before{filter:none;opacity:1;inset:0}
+body[data-wall-layer]:not(.compact) #desk,
+body[data-wall-layer]:not(.compact) #desk #port,
+body[data-wall-layer]:not(.compact) #port>:is(#scene,.retired):not(.tide-wide){box-shadow:none;overflow:visible}
+body[data-wall-layer] #desk #port>.tide-wide,
+body[data-wall-layer] #port>:not(.tide-wide)>:is(.wall-base,.live-art){
+  position:absolute;inset:calc(-1 * var(--bleed-top)) calc(-1 * var(--bleed-right)) calc(-1 * var(--bleed-bottom)) calc(-1 * var(--bleed-left));
+}
+body[data-wall-layer] #desk #port>.tide-wide>.td-world{inset:var(--bleed-top) var(--bleed-right) var(--bleed-bottom) var(--bleed-left)}
+body[data-wall-layer] #port>:not(.tide-wide)>.wall-base{display:block;background-image:inherit;background-size:cover;background-position:center;z-index:-2;pointer-events:none}
+body[data-wall-layer] #port>:not(.tide-wide)>.live-art{width:calc(100% + var(--bleed-left) + var(--bleed-right));height:calc(100% + var(--bleed-top) + var(--bleed-bottom));object-fit:cover}
+body[data-wall-layer] #desk:not(.tide-fill):not(.covered)>:is(#compass,#quick,#widgetKey,#groupKey,#widgets){translate:var(--control-x) calc(-1 * var(--control-y))}
+/* Respect desktop scaling and the existing four-column widget typography. */
+body.compact[data-edge="left"] #desk,body.compact[data-edge="left"] #widgets{height:472px}
+body[data-edge="left"] #widgets :is(.wg-music,.wg-stats,footer){display:none}
+body[data-edge="left"] #widgets .wg-page{height:364px}
+body[data-edge="left"] #widgets .wg-page>div{max-height:277px}
+body[data-edge] #widgets .wg-title{gap:7px}
+body[data-edge] #wg-close{width:35px;height:35px}
+body[data-edge] #floatMode{padding:0 12px}
+#quick .q-actions:has(#qDesktop) button{padding-inline:8px;gap:6px;height:43px;white-space:nowrap}
+#quick .q-actions:has(#qDesktop) #qGallery{min-width:100px}
+#quick .q-actions:has(#qDesktop) #qDesktop{color:#ffe2a0}
+#quick .q-actions:has(#qDesktop) button:focus-visible{outline:2px solid #ffe1a2;outline-offset:1px}
+body[data-edge] #widgets button:focus-visible{outline:2px solid #304d93;outline-offset:1px}
+body[data-edge] #widgets .wg-title strong{font-size:22px;letter-spacing:0}
+body[data-edge] #widgets .wg-toast{white-space:normal;text-align:center;min-width:280px}
+body[data-edge] #widgets .wg-title strong,body[data-edge] #widgets .wg-title button{white-space:nowrap}
+
+
+#desk #compass :is(#label,#rails),#desk #compass:hover:before{display:none}

@@ -1,0 +1,104 @@
+.s4 .inkPoem{left:124px;top:48px;gap:16px;pointer-events:none}
+.s4 .inkPoem>span{font-size:95px;line-height:1;letter-spacing:8px}
+.s4 .inkPoem>b{font-size:20px;letter-spacing:2px;white-space:nowrap;line-height:1.1}
+.s4 .inkPoem>i{height:52px;left:-2px;top:166px;line-height:21px}
+.s4 .inkTime{bottom:46px;right:60px;color:#153a36;font-size:20px;font-weight:600}
+.s4 .inkScroll{
+  position:absolute;left:58px;top:306px;width:478px;--ink-depth:432px;
+  font-family:"Noto Serif SC","STSong","SimSun",serif;user-select:none;
+  filter:drop-shadow(0 15px 20px #273f392f);
+  -webkit-tap-highlight-color:transparent;
+}
+.s4 .inkScroll button{appearance:none;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit}
+.s4 .inkScroll button:focus-visible{outline:2px solid #903725;outline-offset:4px;border-radius:4px}
+.s4 .inkScroll .rod{
+  width:100%;height:18px;display:block;
+  background:linear-gradient(#4a3528,#aa7e53 16%,#704630 51%,#3c2b20 92%,#624533);
+  box-shadow:0 2px 3px #2a241923;
+}
+.s4 .inkScroll .rod:after,.s4 .inkScroll .rod:before{box-shadow:1px 0 #5f4b30,-1px 0 #5f4b30}
+.s4 .inkScroll .rod>i{
+  inset:-1px 23px;
+  background:linear-gradient(#bfa789,#fff6e1 23%,#ebd8b2 63%,#bca37c);
+  box-shadow:inset 2px 0 #ad875c88,inset -2px 0 #ad875c88;
+}
+.s4 .inkWindow{position:relative;height:var(--ink-depth);overflow:hidden;isolation:isolate}
+.s4 .inkSheet{
+  position:relative;box-sizing:border-box;height:432px;display:block;margin:0 23px;
+  padding:0;background-color:#fff3dd;border-inline:1px solid #a47d5144;
+  box-shadow:inset 0 0 0 8px #ae966530,inset 0 0 0 9px #b6a07788,inset 0 11px 18px #624b2426;
+}
+.s4 .inkSheet:before,.s4 .inkSheet:after{
+  content:"";position:absolute;pointer-events:none;inset:15px;
+  background:linear-gradient(90deg,#ad9260 1px,transparent 1px) no-repeat top left / 12px 12px,
+             linear-gradient(180deg,#ad9260 1px,transparent 1px) no-repeat top left / 12px 12px,
+             linear-gradient(270deg,#ad9260 1px,transparent 1px) no-repeat top right / 12px 12px,
+             linear-gradient(180deg,#ad9260 1px,transparent 1px) no-repeat top right / 12px 12px;
+}
+.s4 .inkSheet:after{transform:scaleY(-1)}
+.s4 .inkFold{
+  position:absolute;bottom:0;left:23px;right:23px;height:34px;
+  background:linear-gradient(transparent,#be9c5b14 50%,#7d562a3d 92%,#5b411e50);
+  pointer-events:none;
+}
+.s4 .inkStack{position:absolute;top:26px;left:16px;width:339px;height:380px;overflow:hidden}
+.s4 .inkGrid,.s4 .inkWash{position:absolute;inset:0}
+.s4 .inkGrid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);place-items:center}
+.s4 .inkGrid+.inkWash+.inkGrid{background:#fbf2e0 var(--paper,none) -16px -26px/1930px auto}
+.s4 .inkWash{background:#2f5957b5;pointer-events:none}
+.s4 .inkEntry{
+  --s:51px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;width:105px;height:108px;position:relative;isolation:isolate;
+}
+.s4 .inkEntry>.ico{filter:saturate(.72) drop-shadow(0 4px 5px #372c2326);
+  transition:filter .26s,transform .32s cubic-bezier(.18,.85,.23,1)}
+.s4 .inkEntry>span:last-child{font:560 16px/1.25 "Segoe UI","Noto Serif SC","SimSun",serif;color:#223e3b;white-space:nowrap}
+.s4 .inkEntry:hover>.ico,.s4 .inkEntry:focus-visible>.ico{transform:translateY(-5px) scale(1.1);filter:saturate(1) drop-shadow(0 7px 6px #372c232e)}
+.s4 .inkEntry:hover>span:last-child,.s4 .inkEntry:focus-visible>span:last-child{color:#9e3020}
+.s4 .inkEntry:active>.ico{transform:scale(.94);transition-duration:.08s}
+.s4 .inkEntry:before{
+  content:"";position:absolute;left:50%;bottom:5px;width:0;height:2px;
+  transform:translateX(-50%) rotate(-3deg);background:#a33924;
+  transition:width .23s cubic-bezier(.15,.79,.3,1);clip-path:polygon(0% 90%,38% 0,87% 15%,100% 37%,92% 71%,98% 84%,53% 77%,12% 97%);
+}
+.s4 .inkEntry:hover:before,.s4 .inkEntry:focus-visible:before{width:53px}
+.s4 .inkTabs{position:absolute;top:26px;right:14px;height:380px;width:61px;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-around;
+  padding-left:7px;border-left:1px solid #9674484a}
+.s4 .inkTabs button{
+  display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;
+  width:45px;height:80px;position:relative;isolation:isolate;
+  letter-spacing:5px;padding:5px 0 0;color:#294540;
+  font:22px/1 "STKaiti","KaiTi","Noto Serif SC",serif;
+  transition:color .17s,transform .2s;
+}
+.s4 .inkTabs button:before{
+  content:"";position:absolute;inset:3px;z-index:-1;opacity:0;
+  background:#a93b29;box-shadow:inset 0 0 0 2px #a43b28,inset 0 0 0 3px #f6dcb6;
+  border-radius:4px 2px 5px 3px;transform:rotate(2deg) scale(1.18);transition:opacity .16s,transform .21s;
+}
+.s4 .inkTabs button[aria-pressed=true]{color:#fff7df;font-weight:600}
+.s4 .inkTabs button[aria-pressed=true]:before{opacity:1;transform:rotate(-1deg) scale(1)}
+.s4 .inkTabs button:not([aria-pressed=true]):hover{color:#973a26;transform:translateY(-2px)}
+.s4 .inkScroll .inkPull{position:absolute;left:0;right:0;top:calc(7px + var(--ink-depth));height:43px;z-index:4;
+  display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;overflow:visible}
+.s4 .inkScroll .inkPull:focus-visible{outline-offset:-4px}
+.s4 .inkScroll.dragging .inkPull{cursor:grabbing}
+.s4 .inkPull .rod{height:20px;transition:box-shadow .24s}
+.s4 .inkPull .rod>i{background:linear-gradient(#a58861,#f6e2bd 19%,#fff4dc 33%,#d8bc8c 79%,#9a7954)}
+.s4 .inkPull:hover .rod,.s4 .inkPull:focus-visible .rod{box-shadow:0 4px 6px #39261142}
+.s4 .inkHandle{z-index:5;position:absolute;left:calc(50% - 19px);width:38px;height:23px;
+  display:grid;place-items:center;color:#f6e3c3;border-inline:2px solid #c7a16a;box-shadow:0 1px 2px #3719194d;
+  background:linear-gradient(#214133,#55796b 18%,#366151 56%,#214339 94%)}
+.s4 .inkHandle svg{transform:rotate(180deg);transition:transform .34s cubic-bezier(.17,.8,.29,1)}
+.s4 .inkScroll.folded .inkHandle svg{transform:rotate(0)}
+.s4 .inkCord{position:absolute;width:50px;height:115px;top:23px;right:38px;z-index:6;overflow:visible;
+  pointer-events:bounding-box;transform-origin:50% 2%;filter:drop-shadow(1px 4px 4px #351c1533)}
+.s4 .inkRip{position:absolute;pointer-events:none;width:0;height:0}
+.s4 .inkRip i{width:270px;height:52px;position:absolute;top:-26px;left:-135px;
+  border:1.6px solid #578079aa;border-top-color:#fdf5da;box-shadow:0 1px #fff9,inset 0 1px #fff8;
+  border-radius:50%}
+@media(prefers-reduced-motion:reduce){
+  .s4 .inkScroll *,.s4 .inkScroll *:before{transition:none!important}
+  .s4 .inkEntry:hover>.ico,.s4 .inkEntry:focus-visible>.ico{transform:none}
+}

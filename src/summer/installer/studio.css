@@ -1,0 +1,192 @@
+/* Nine silhouettes, each with its own type treatment, dial and forecast layout. */
+#ds-layer .ds-card:not(.lp-open):not([data-form=record],[data-form=roundlink],[data-form=dial]),.ph-demo .ds-card[data-form=skyface]{border-radius:var(--outline)}
+#ds-layer .ds-card[data-form=capsule]{border-radius:38px 52px 44px 38px}
+.ds-card[data-family=tile]{border-width:2px;box-shadow:0 4px 0 #0a0c2866,inset 0 0 0 3px var(--faint)}
+.ds-card[data-family=ticket]{border-style:dashed}
+.ds-card[data-family=paper]{border-bottom:3px solid var(--sky)}
+.ds-card[data-family=index]{border-top:2px solid var(--sky)}
+.ds-card[data-family=petal]{box-shadow:0 7px 24px #250d3029,inset 0 1px 0 #ffffff44}
+#ds-layer .ds-card[data-pair$="-a"][data-pair^=row]:not([data-form=dial],[data-form=roundlink],[data-form=record]){border-top-right-radius:13px;border-bottom-right-radius:13px}
+#ds-layer .ds-card[data-pair$="-b"][data-pair^=row]:not([data-form=dial],[data-form=roundlink],[data-form=record]){border-top-left-radius:13px;border-bottom-left-radius:13px}
+#ds-layer .ds-card[data-pair=stack-a]:not([data-form=dial],[data-form=roundlink],[data-form=record]){border-bottom-left-radius:13px;border-bottom-right-radius:13px}
+#ds-layer .ds-card[data-pair=stack-b]:not([data-form=dial],[data-form=roundlink],[data-form=record]){border-top-left-radius:13px;border-top-right-radius:13px}
+:is(#ds-layer,.ph-demo) .ds-card:is([data-kind=clock],[data-kind=weather]){
+ --plate:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--sky) 27%,transparent),transparent 77%),linear-gradient(var(--phase),var(--skybase),var(--skyend));
+ --skybase:#151a2bf7;--skyend:color-mix(in srgb,var(--sky) 12%,#151825f5);
+ --accent:color-mix(in srgb,var(--sky) 55%,#fff);--ink:#fcfbff;--soft:#d8dfef;
+}
+:is(#ds-layer,.ph-demo) .ds-card.ph-day:is([data-kind=clock],[data-kind=weather]){
+ --skybase:#fffefafc;--skyend:color-mix(in srgb,var(--sky) 15%,#fbfafff7);--ink:#172033;--soft:#43516b;--accent:color-mix(in srgb,var(--sky) 42%,#0d1830)
+}
+.ds-card:is([data-kind=clock],[data-kind=weather]) header{left:23px;right:16px;top:10px}
+.ds-card[data-kind=clock] .ds-time{inset:48px 18px auto;align-items:center;gap:10px}
+.ds-card[data-kind=clock] .ds-time time{font:600 52px/1 'Segoe UI Variable Display','Segoe UI',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-2px}
+.ds-time em,.ds-time i{font-style:normal}.ds-time em{color:var(--accent);padding:0 .04em;vertical-align:.06em}
+.ds-card[data-kind=clock] .ds-time b{white-space:nowrap;font-size:13px}
+.ds-card[data-kind=clock] .ds-week{inset:auto 17px 18px}
+.ds-card[data-kind=clock] .ds-week span{font-size:13px;gap:2px}
+.ds-card[data-kind=clock] .ds-week .today b{color:var(--on);background:var(--accent)}
+.ds-card[data-kind=clock] .ds-week small{color:var(--soft);font-size:12px}
+.face-art{display:none;position:absolute;pointer-events:none;color:var(--accent)}
+.ds-card[data-form=skyface]:is([data-face=lunar],[data-face=orbit],[data-face=bubble],[data-face=bloom]) .face-art{display:block;top:56px;left:16px;width:109px}
+.ds-card[data-form=skyface]:is([data-face=lunar],[data-face=orbit],[data-face=bubble],[data-face=bloom]) .ds-time{top:76px;left:45%;right:5%;flex-direction:column;gap:12px}
+.ds-card[data-form=skyface]:is([data-face=lunar],[data-face=orbit],[data-face=bubble],[data-face=bloom]) time{font-size:43px}
+.ds-card[data-form=skyface][data-mirror="1"] .face-art{left:auto;right:14px}
+.ds-card[data-form=skyface][data-mirror="1"]:is([data-face=lunar],[data-face=orbit],[data-face=bubble],[data-face=bloom]) .ds-time{right:45%;left:5%}
+.ds-card[data-face=lunar] .face-art{border-radius:50%;box-shadow:inset -5px 1px var(--faint)}
+.ds-card[data-face=orbit] .face-art{outline:1px solid var(--edge);outline-offset:3px;border-radius:50%}
+.face-art svg{width:100%;display:block}
+.ds-card[data-face=bloom] .face-art{background:var(--faint);border-radius:48% 15%}
+.ds-card[data-face=bubble] .face-art{background:var(--faint);border-radius:50%}
+.ds-card[data-face=journal]:not(.ds-mini) .ds-time{top:54px;flex-direction:column;align-items:flex-start;gap:4px}
+.ds-card[data-face=journal]:not(.ds-mini) .ds-time time{font:italic 66px/.98 Georgia,serif;letter-spacing:-3px}
+.ds-card[data-face=journal]:not(.ds-mini) .ds-time b{position:absolute;right:0;top:27px}
+.ds-card[data-face=split]:not(.ds-mini) .ds-time{top:51px;justify-content:center}
+.ds-card[data-face=split]:not(.ds-mini) .ds-time time{display:flex;align-items:center;gap:6px;font:700 46px/1 Consolas,monospace;letter-spacing:0}
+.ds-card[data-face=split]:not(.ds-mini) .ds-time i{padding:8px 15px;border-radius:6px;background:linear-gradient(var(--faint) 49%,transparent 49%,transparent 53%,var(--faint) 53%)}
+.ds-card[data-face=split]:not(.ds-mini) .ds-time b{position:absolute;top:69px}
+.ds-card[data-face=split] .ds-week .today b{border-radius:4px}
+.ds-card[data-face=coast]:not(.ds-mini) .ds-time time{font-size:62px;font-weight:350}
+.ds-card[data-face=ticket]:not(.ds-mini) .ds-time{padding-bottom:10px;border-bottom:1px dashed var(--soft)}
+.ds-card[data-face=ticket]:not(.ds-mini) .ds-time time{font:700 52px/1 Consolas,monospace}
+.ds-card[data-face=index]:not(.ds-mini) .ds-time{flex-direction:row-reverse}
+.ds-card[data-kind=clock].ds-mini .ds-time{top:51px}
+.ds-card[data-kind=clock].ds-mini time{font-size:37px}
+
+.ds-card .sky-title{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:65%;text-align:left}
+.sky-title span{color:var(--accent);font-size:20px}
+.sky-view{position:absolute;inset:43px 15px 11px;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
+.sky-now{display:flex;align-items:center;justify-content:center;gap:10px;font-variant-numeric:tabular-nums}
+.sky-now svg{width:72px;filter:drop-shadow(0 3px 5px #12244822)}
+.sky-now strong{font-size:48px;letter-spacing:-2.2px;line-height:1.05;font-weight:550}
+.sky-now span{font-size:15px;font-weight:600}
+.sky-now small{display:block;margin-top:3px;font-size:13px;color:var(--soft);font-weight:500}
+.sky-days{display:flex;justify-content:space-evenly;width:100%;padding:8px 0;border-block:1px solid var(--faint)}
+.sky-days div{display:flex;align-items:center;gap:3px;font-size:12px}
+.sky-days svg{width:23px}
+.ds-card .sky-foot{font-size:12px;line-height:20px;color:var(--soft)}
+.ds-card .sky-foot:hover,.sky-title:hover{text-decoration:underline}
+.ds-card .sky-empty{font-size:14px;max-width:94%;color:var(--soft)}
+.ds-card:is([data-face=index],[data-face=ticket],[data-face=journal]) .sky-now{flex-direction:row-reverse}
+.ds-card[data-face=split] .sky-now strong{font:700 48px/1 Consolas}
+.ds-card[data-face=journal] .sky-now strong{font:italic 50px/1 Georgia}
+.ds-card[data-face=orbit] .sky-now svg,.ds-card[data-face=bubble] .sky-now svg{border-radius:50%;background:var(--faint);padding:5px}
+.ds-card[data-kind=weather].ds-mini .sky-days{display:none}
+.ds-mini .sky-view{inset:39px 12px 5px}
+.ds-mini .sky-now svg{width:42px}
+.ds-card.ds-mini .sky-now strong{font-size:32px}
+.ds-mini .sky-now span{display:flex;align-items:center;gap:7px;font-size:13px}
+.ds-mini .sky-now small{margin:0}
+.ds-asset[data-type=weather] svg{width:34px}
+#ds-pop.sky-pop{width:286px;padding:14px;gap:5px}
+#ds-pop.sky-pop form{display:flex;gap:5px}
+#ds-pop.sky-pop form button{background:#313957;color:#fff}
+#ds-pop.sky-pop input{flex:1;min-width:0;border:1px solid #bec7dc;border-radius:9px;padding:0 10px;color:#15192d;background:#fff;font-size:15px;user-select:text}
+#ds-pop.sky-pop small{font-size:12px;color:#51617c;padding:5px 7px}
+#ds-pop .sky-list{max-height:182px;overflow:auto;font-size:14px;padding:5px}
+#ds-pop .sky-list button{width:100%;text-align:left;font-size:14px;height:auto;min-height:34px}
+#ds-pop.join-pop{max-height:377px;overflow:auto;width:205px}
+
+
+#desk .sh-editor{width:1000px;height:694px}
+.sh-head,.sh-naming{display:flex;align-items:center;gap:12px}
+.sh-head nav{flex:1;min-width:0;justify-content:flex-start;overflow-x:auto;scrollbar-width:thin;white-space:nowrap;position:relative;padding:8px 0 12px}
+.sh-head nav button{flex:none;min-width:66px}
+.sh-head [data-new],.sh-naming [data-accept]{background:var(--sh-tint);color:var(--sh-ink);font-weight:600}
+.sh-naming[hidden]{display:none}
+.sh-naming{padding:9px 0}
+.sh-naming input,.sh-chosen select{background:var(--sh-hair);color:inherit;border:0;border-radius:8px;font:inherit;user-select:text;height:36px;padding:0 10px}
+.sh-naming input::placeholder{color:var(--sh-soft)}
+.sh-naming small{color:var(--sh-ink)}
+.sh-chosen select{width:70px;cursor:pointer;font-size:14px}
+.sh-chosen select option{color:#182030;background:white}
+.sh-editor .sh-split{grid-template-columns:425px 1fr}
+.sh-editor .sh-bar b,.sh-chosen>div span:last-of-type,.sh-bank button span:last-of-type{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sh-editor .sh-bar b{max-width:125px}
+.sh-editor .sh-bar button,.sh-editor .sh-bar small{white-space:nowrap;font-size:14px;padding-inline:7px}
+.sh-editor .sh-chosen>div{gap:7px}
+.sh-chosen [data-launch-item]{padding:0;flex:none}
+.sh-bar button:disabled{opacity:.28}
+.sh-content nav{overflow:auto;scrollbar-width:thin}
+.ms-tabs [data-ms],.campTabs button{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:100px}
+
+.sh-editor .sh-head nav button{max-width:198px}
+.sh-editor .sh-head nav button[aria-pressed=true]{box-shadow:inset 0 -2px currentColor}
+.sh-editor .sh-chosen button[data-launch-item]:hover{transform:scale(1.07)}
+.td-tabs [data-g]{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+/* Theme surfaces share a content-safe inset. Keep contrast separate from opacity. */
+:is(#ds-layer,.ph-demo) .ds-card[data-cut]:not(.lp-open):not([data-form=roundlink],[data-form=record],[data-form=dial]){border-radius:var(--silhouette)}
+:is(#ds-layer,.ph-demo) .ds-card[data-cut]:not([data-kind=weather],[data-kind=clock]){
+ --ground:color-mix(in srgb,var(--sky) 9%,#111622);
+ --ground2:color-mix(in srgb,var(--brand) 12%,#141a2b);
+ --plate:radial-gradient(ellipse at 2% 0%,color-mix(in srgb,var(--sky) 21%,transparent),transparent 74%),linear-gradient(var(--phase),var(--ground),var(--ground2));
+}
+:is(#ds-layer,.ph-demo) .ds-card.ph-day[data-cut]{--ground:color-mix(in srgb,var(--sky) 16%,#fff);--ground2:color-mix(in srgb,var(--brand) 5%,#fffefa)}
+:is(#ds-layer,.ph-demo) .ds-card:is([data-cut=bevel],[data-cut=prism]):not(.lp-open){
+ --cut:18px;clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut));border-color:color-mix(in srgb,var(--sky) 67%,transparent);
+}
+.ds-card[data-cut=prism]:after,.ds-card[data-cut=bevel]:after{content:"";position:absolute;pointer-events:none;top:0;left:15%;height:2px;width:24%;background:var(--sky);opacity:var(--fill-opacity)}
+.ds-card[data-cut=pixel]{clip-path:polygon(0 10px,5px 10px,5px 5px,10px 5px,10px 0,calc(100% - 10px) 0,calc(100% - 10px) 5px,calc(100% - 5px) 5px,calc(100% - 5px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 5px) calc(100% - 10px),calc(100% - 5px) calc(100% - 5px),calc(100% - 10px) calc(100% - 5px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 5px),5px calc(100% - 5px),5px calc(100% - 10px),0 calc(100% - 10px));border:3px solid var(--sky)}
+.ds-card[data-cut=ticket]{mask:radial-gradient(circle at 0 50%,transparent 7px,#000 8px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 7px,#000 8px) right/51% 100% no-repeat}
+.ds-card[data-cut=spine]{border-left:5px solid var(--sky)}
+.ds-card[data-cut=print]{border-bottom:5px solid var(--edge)}
+.ds-card[data-cut=scroll]{border-inline:3px double var(--sky)}
+.ds-card[data-cut=sticker]{border:3px solid var(--edge)}
+.ds-card[data-cut=console]{box-shadow:inset 0 -6px var(--faint),0 6px 19px #08173530}
+.ds-card[data-cut=glass],.ds-card[data-cut=drop]{border-color:#fff7}
+#ds-layer .ds-card[data-cut].sh-ghost{--ink:#fff;--soft:#f3f7ff;--accent:#daf2ff;--on:#13213a;text-shadow:0 1px 3px #000,0 0 8px #061124}
+#ds-layer .ds-card[data-cut].sh-ghost :is(button,time,small,b,span,strong){text-shadow:inherit}
+#ds-layer .ds-card.sh-faded.sh-ghost :is([data-cmd=play],.today b,[data-listen=words]){text-shadow:none}
+#ds-layer .ds-card[data-cut][data-pair=row-a]:not([data-form=record],[data-form=dial],[data-form=roundlink]){border-top-right-radius:12px;border-bottom-right-radius:12px}
+#ds-layer .ds-card[data-cut][data-pair=row-b]:not([data-form=record],[data-form=dial],[data-form=roundlink]){border-top-left-radius:12px;border-bottom-left-radius:12px}
+#ds-layer .ds-card[data-cut][data-pair=stack-a]:not([data-form=record],[data-form=dial],[data-form=roundlink]){border-bottom-left-radius:12px;border-bottom-right-radius:12px}
+#ds-layer .ds-card[data-cut][data-pair=stack-b]:not([data-form=record],[data-form=dial],[data-form=roundlink]){border-top-left-radius:12px;border-top-right-radius:12px}
+.ds-card[data-kind=music][data-form=radio]:not(.lp-open) .ds-art{top:24px;left:13px}
+.ds-card[data-kind=music][data-form=radio]:not(.lp-open) .ds-transport{bottom:18px}
+.ds-card[data-kind=music][data-form=radio]:not(.lp-open) .lp-rail{bottom:8px;right:26px}
+.ds-card[data-kind=music][data-form=radio]:not(.lp-open) .ds-track{top:51px}
+.ds-card[data-kind=music]:is([data-form=album],[data-form=radio]):not(.lp-open) .ds-vinyl{border-radius:21%;animation:none;overflow:hidden;border:1px solid #ffffff40}
+.ds-card[data-kind=music]:is([data-form=album],[data-form=radio]):not(.lp-open) .ds-vinyl i{width:100%;height:100%;border:0;border-radius:0}
+.ds-card[data-kind=music]:is([data-form=album],[data-form=radio]):not(.lp-open) .ds-vinyl i:after{display:none}
+.ds-card[data-kind=music][data-form=record]:not(.lp-open) header{left:72px;right:62px;top:27px}
+.ds-card[data-kind=music][data-form=record]:not(.lp-open) .ds-transport{left:66px;right:66px;gap:6px;justify-content:space-between}
+.ds-card[data-kind=music][data-form=album]:not(.lp-open) header{left:32px;right:23px}
+.ds-card[data-kind=music][data-form=album]:not(.lp-open) .ds-transport{gap:10px;justify-content:space-between}
+.ds-card[data-kind=music][data-form=album]:not(.lp-open) .lp-rail{inset:auto 40px 15px}
+.ds-card[data-kind=music]:not(.ds-mini):not(.lp-open) .ds-transport{justify-content:space-between}
+.ds-card[data-kind=music][data-form=radio]:not(.lp-open) .ds-transport,.ds-card[data-form=linen]:not(.lp-open) .ds-transport,.ds-card[data-form=bar]:not(.lp-open) .ds-transport{gap:7px;right:20px}
+.ds-card[data-kind=clock] .ds-time time{white-space:nowrap;flex:none}
+.ds-card[data-kind=clock] .ds-time em{font-style:normal}
+.ds-card[data-kind=clock]:is([data-face=coast],[data-face=index]) .ds-time time{font-size:51px}
+.ds-card[data-kind=clock][data-face=journal] .ds-time time{font-size:57px}
+.ds-card[data-kind=clock].ds-mini .ds-time time{font-size:36px}
+.ds-card[data-kind=clock]:is([data-face=orbit],[data-face=lunar],[data-face=bubble],[data-face=bloom]):not(.ds-mini) .ds-time{justify-content:center}
+.ds-card[data-kind=clock] .ds-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.ds-card[data-kind=clock].ds-mini .ds-week{display:none}
+.ds-scale{display:flex;align-items:center;justify-content:space-between;padding:3px 8px;font-size:14px}
+#ds-pop .ds-scale button{padding:0 6px;height:29px;justify-content:center;font-size:14px}
+#desk-time{position:absolute;display:flex;gap:15px;align-items:center;box-sizing:border-box;width:238px;height:82px;padding:0 21px;border-radius:var(--silhouette);color:white;box-shadow:0 5px 22px #01092524;background:linear-gradient(119deg,color-mix(in srgb,var(--sky) 22%,#141d32),#111927dc);border:1px solid #ffffff50;pointer-events:none;font:550 39px/1 "Segoe UI Variable Display","Segoe UI",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-1px;white-space:nowrap}
+#desk-time small{border-left:1px solid #ffffff50;padding-left:12px;color:#fff;font:500 13px/1.55 "Microsoft YaHei UI";letter-spacing:0}
+#desk-time[hidden]{display:none}
+#desk-time:is([data-cut=prism],[data-cut=bevel],[data-cut=pixel],[data-cut=radio]){font-family:Consolas,monospace;color:var(--sky)}
+#desk-time:is([data-cut=print],[data-cut=scroll],[data-cut=leaf]){font:italic 43px/1 Georgia;background:linear-gradient(127deg,#fffef9,#f7eddfef);color:#30221d}
+#desk-time:is([data-cut=print],[data-cut=scroll],[data-cut=leaf]) small{color:#453427;border-left-color:#36232044}
+
+.ds-card [data-act=resize]{position:absolute;right:6px;bottom:5px;z-index:9;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#111c34dc;color:white;cursor:nwse-resize;opacity:0;pointer-events:none}
+.ds-card:hover [data-act=resize],.ds-card.ds-moving [data-act=resize]{opacity:1;pointer-events:auto}
+.ds-card:is([data-form=roundlink],[data-form=dial],[data-form=record]):not(.lp-open) [data-act=resize]{right:13%;bottom:13%}
+.ds-card.ds-mini [data-act=resize]{right:3px;bottom:2px;width:19px;height:19px}
+.ds-card .ds-percent{position:absolute;z-index:12;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:20px;padding:9px 17px;background:#131b31e8;color:#fff;font:600 19px 'Segoe UI';pointer-events:none}
+.ds-scale input{width:73px;min-width:0;accent-color:#525c90}
+#ds-pop .ds-scale{padding-inline:0}
+#ds-pop .ds-scale button{padding:0 4px}
+#ds-pop .ds-scale [data-set=normal]{min-width:44px}
+
+.ds-card[data-kind=music][data-form=radio]:not(.lp-open) .ds-transport{top:106px}
+.ds-card[data-kind=music][data-form=radio]:not(.lp-open) .lp-rail{top:151px}
+.ds-card[data-form=record]:not(.lp-open) [data-act=resize]{bottom:8%;right:22%}
+.ds-card.ds-mini[data-kind=music] [data-act=resize]{right:54px;bottom:1px}
+.ds-card[data-kind=link] [data-act=resize]{right:14%;bottom:12%}
+.ds-card[data-kind=music].lp-open [data-act=resize]{right:6px;bottom:5px}
+.ds-card[data-kind=music].lp-open{clip-path:none;mask:none}

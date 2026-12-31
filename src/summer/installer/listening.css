@@ -1,0 +1,29 @@
+.ds-card[data-kind=music]:not(.ds-mini){--record-size:116px}
+.ds-card[data-kind=music] .ds-track{top:45px}
+.ds-card[data-kind=music] .ds-track strong{line-height:25px}
+.ds-card[data-kind=music] .ds-track span{line-height:19px}
+.ds-card[data-kind=music]:not(.ds-mini) .ds-transport{inset:100px 14px auto 132px;justify-content:space-between;gap:4px}
+.ds-card .lp-word,#widgets .lp-tray{display:grid;place-items:center;width:31px;height:30px;border-radius:10px;border:1px solid currentColor;color:var(--soft,#f4efff);font-size:15px;font-weight:580}
+.ds-card .lp-word[aria-pressed=true],#widgets .lp-tray[aria-pressed=true]{background:var(--accent,#ffbdc5);color:#21162e;border-color:transparent}
+#widgets .lp-tray{position:absolute;right:17px;bottom:22px;height:31px}
+#widgets .lp-tray:hover,.ds-card .lp-word:hover{color:var(--accent,#fff);background:var(--faint,#ffffff2d)}
+.ds-card .lp-rail{position:absolute;left:137px;right:21px;top:142px;height:3px;background:var(--faint);border-radius:4px;overflow:hidden}
+.lp-rail i{display:block;background:var(--accent);height:100%;transform-origin:left;transition:transform 200ms linear}
+.ds-mini .lp-rail{display:none}
+.ds-card.ds-mini[data-kind=music] .ds-track{left:87px;right:57px;top:44px}
+.lp-inner{position:absolute;inset:151px 19px 15px;display:flex;flex-direction:column;font-size:14px;gap:7px}
+.lp-position,.lp-row,.lp-sync{display:flex;justify-content:space-between;align-items:center;font-variant-numeric:tabular-nums}
+.lp-position,.lp-sync{color:var(--soft);font-size:13px}
+.lp-verses{text-align:center;display:flex;flex-direction:column;gap:4px;justify-content:center;align-items:center;flex:1;line-height:1.4;min-height:0}
+.lp-verses[data-manual=yes]{cursor:pointer}
+.lp-verses input{border:0;width:132px;height:33px;border-radius:8px;background:var(--faint);color:var(--ink);padding:0 10px;user-select:text}
+.lp-verses small,.lp-verses b{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;word-break:break-word}
+.lp-verses b{font-size:18px;letter-spacing:.25px;-webkit-line-clamp:2}
+.lp-row button,.lp-sync button,.lp-verses button{height:30px;border-radius:13px;padding:0 11px;display:flex;align-items:center;justify-content:center;gap:4px;color:var(--ink);background:var(--faint)}
+.lp-verses button{display:inline-flex}
+.lp-row button:hover,.lp-sync button:hover,.lp-verses button:hover{color:var(--accent)}
+.lp-row button:disabled{opacity:.5}
+.lp-sync button{height:25px;color:var(--soft)}
+.lp-open .ds-track strong{font-size:19px}
+@media(prefers-reduced-motion:reduce){.lp-rail i{transition:none}}
+

@@ -1,0 +1,69 @@
+<p align="center"><img src="src/summer/installer/island.svg" width="88" alt="风铃岛"></p>
+
+# 风铃岛桌面 · Windbell Desktop
+
+Windows 上的交互桌面。用蜂窝、像素背包或风筝线切换应用组，把天气、音乐、时钟和待办放在壁纸上。支持触边展开抽屉、调整组件尺寸和透明度，以及在不同布局间切换。
+
+**Windows x64 · C# / WinForms / WebView2 · MIT**
+
+![冰晶布局与音乐卡片](docs/desktop.png)
+
+| 像素背包 | 风筝线 |
+| --- | --- |
+| ![像素背包](docs/pixel.png) | ![风筝线](docs/kite.png) |
+
+## 先看效果
+
+需要 Node.js 20 或更新版本。项目只使用 Node 内置模块。克隆后在仓库根目录执行以下命令，在浏览器里打开生成的 `src/summer/installer/build/app.html` 即可试用主题。
+
+```powershell
+git clone https://github.com/xiujiayou888-xiuxiu/windbell-desktop.git
+cd windbell-desktop
+node src/summer/build.cjs
+```
+
+浏览器预览不会启动本机软件。要将界面挂到 Windows 桌面、连接媒体会话或打开应用，请构建下方的原生版。
+
+## 构建 Windows 应用
+
+使用 Windows 10/11 x64、.NET Framework 4.8、带 Windows.winmd 的 Windows SDK、Node.js 和 [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。推荐用 Windows PowerShell 5.1 的 STA 模式。
+
+```powershell
+powershell.exe -NoProfile -STA -File .\build.ps1
+& '.\src\summer\installer\build\App\风铃岛桌面.exe'
+```
+
+第一次构建从 NuGet 下载 Microsoft.Web.WebView2 1.0.2365.46，并核对 SHA-256。离线环境可以指定 `-WebViewPackage <本地 nupkg 文件路径>`，自定义 Windows SDK 安装位置可传 `-WindowsMetadata <Windows.winmd 文件路径>`。运行时请保留整个 `build/App` 目录。已有旧版运行时先从托盘退出，避免两个程序争用桌面。
+
+## 定制桌面
+
+- 右上角的风铃切换主题，文件夹管理应用分类，四格按钮管理组件。可从本机选择应用或快捷方式。预设应用名是示例，电脑上没有对应软件时可手动替换。
+- 开源版包含 90 套布局、33 类组件和 145 个壁纸位置。默认使用代码绘制的山景和光点，应用图标用字母或汉字标识。截图来自无个人配置的预览模式。原版壁纸、视频、第三方图标和个人应用清单不在仓库内。
+- 在仓库根目录创建 `assets`，例如放入 `assets/116.webp` 和 `assets/116.mp4`，重新构建后即可在第 61 套布局查看。图片支持编号 1–145，视频支持 1、57、58、59、85、86–145，单个文件上限 160,000,000 字节。请使用自己有权使用的素材。修改素材后重新构建，复制程序时注意旧视频可能仍在本地输出目录中。
+- 天气可以用 Windows 定位或手动搜索。可选的本地城市索引为 UTF-8 文件 `assets/towns.tsv`，不带表头，每行按地点、省、市、纬度、经度排列，用制表符分隔。无匹配时在线检索。
+
+## 数据与依赖
+
+社区版配置保存在 `%LOCALAPPDATA%\WindbellDesktop\Community`。应用会按功能读取快捷方式、近期文档、Windows 媒体会话、剪辑草稿、系统状态及本地歌词等信息。桌面应用启动、文件选择和系统操作通过 C# 原生桥接完成。
+
+天气搜索会把地名发给 [Open-Meteo](https://open-meteo.com/)，预报使用经纬度。音乐封面可从播放器提供的媒体数据或网易云图片服务加载。搜索和外部应用操作会调用相应的服务。分享问题时请先检查截图与测试日志中是否有个人文件名或媒体信息。
+
+## 开发与测试
+
+- `src/summer/Host.cs` 和 `src/summer/installer/` 管理 WebView2、桌面图层、应用桥接及小组件。
+- `src/kinetic/`、`src/atlas/`、`src/summer/tides/`、`src/summer/prism/` 包含各套布局和交互。
+- `src/summer/build.cjs` 生成内嵌界面，`src/summer/live.js` 管理动态背景。
+- 在运行过界面构建后，用 Python 3 安装 Playwright，运行离线布局测试。测试依次打开 90 套布局，检测脚本错误并把预览存到 `qa/`。
+
+```powershell
+python -m pip install playwright
+python -m playwright install chromium
+python tests/themes.py
+```
+
+原生版可在独立空目录启动程序并传入 `--check-ui`，检查托盘、抽屉和组件，应用启动使用模拟操作。测试目录会产生临时配置、日志与截图，请勿提交。针对特定视频素材的内部测试需要相应的本地资源。
+
+## 许可
+
+本仓库原创代码按 [MIT](LICENSE) 发布。WebView2 SDK 适用微软随包提供的许可和声明。外部服务、第三方商标和自行添加的素材遵循各自的条款。
+

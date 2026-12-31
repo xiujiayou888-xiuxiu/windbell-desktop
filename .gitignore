@@ -1,0 +1,16 @@
+**/build/
+assets/
+testprofile/
+qa/
+*.log
+*.exe
+*.dll
+*.nupkg
+*.mp4
+*.webp
+*.lnk
+*.pass
+.env*
+.vs/
+*.user
+

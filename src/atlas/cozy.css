@@ -1,0 +1,103 @@
+.s16 .pawShelf{position:absolute;left:68px;top:139px;color:#653622;width:500px;filter:drop-shadow(0 10px 19px #68340f32)}
+.s16 .pawTime{color:#774127;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;text-shadow:0 1px 4px #fff7e9,0 1px 15px #fff3dd}
+.s16 .pawTime strong{font:680 76px/1.05 "Bahnschrift","Segoe UI";font-variant-numeric:tabular-nums;letter-spacing:1px}
+.s16 .pawTime span{font-size:19px;letter-spacing:2px;font-weight:610}
+.s16 .pawToes{position:absolute;top:153px;left:0;width:100%;height:230px}
+.s16 .pawToe{position:absolute;width:103px;height:124px;border-radius:52% 52% 49% 49%;border:2px solid #fff8e9c4;background:#fffcf0cb;backdrop-filter:blur(18px);box-shadow:0 8px 22px #90491b19;display:grid;place-items:center;transition:translate .18s}
+.s16 .pawToe:nth-child(1){left:3px;top:86px;transform:rotate(-23deg)}
+.s16 .pawToe:nth-child(2){left:122px;top:0;transform:rotate(-7deg)}
+.s16 .pawToe:nth-child(3){right:122px;top:0;transform:rotate(7deg)}
+.s16 .pawToe:nth-child(4){right:3px;top:86px;transform:rotate(23deg)}
+.s16 .pawToe span{border-radius:50%;width:76px;height:92px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;background:#ffddcccf;font-size:16px;font-weight:640}
+.s16 .pawToe[aria-pressed=true] span{background:#ff987a;color:#4f2617}
+.s16 .pawToe:hover{translate:0 -6px}
+.s16 .pawPalm{position:absolute;left:0;top:289px;width:500px;height:375px;pointer-events:none}
+.s16 .pawPalm button{pointer-events:auto}
+.s16 .pawFur{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.s16 .pawNext{position:absolute;left:160px;top:42px;width:180px;height:52px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:20px;letter-spacing:.7px;border-radius:30px}
+.s16 .pawNext svg:first-child{color:#e88566}
+.s16 .pawNext:hover,.s16 .pawApp:hover{background:#e8794a19}
+.s16 .pawApps{position:absolute;top:102px;left:77px;width:346px;display:grid;grid-template-columns:repeat(3,1fr);row-gap:8px;--s:49px}
+.s16 .pawApp{height:94px;border-radius:24px}
+.s16 .pawApp .item{font-size:15px;font-weight:580;gap:9px}
+.s16 .pawApp .ico{transition:transform .23s}
+.s16 .pawApp:hover .ico{transform:translateY(-4px) rotate(-5deg) scale(1.08)}
+.s17 .iceMenu{position:absolute;top:162px;left:72px;width:412px;padding:27px 29px 24px;background:#f5fcffdb;color:#173754;border:1px solid #ffffffcd;border-radius:38px;box-shadow:0 15px 51px #103c6b36;overflow:hidden;backdrop-filter:blur(24px) saturate(1.3)}
+.s17 .iceMenu header{display:flex;align-items:center;gap:12px;font-size:32px;letter-spacing:1px;font-weight:730;height:60px;color:#103453;padding-left:6px}
+.s17 .iceMenu header svg{transform:rotate(16deg);stroke-width:1.5}
+.s17 .iceMenu header b{margin-left:auto;font-size:18px;font-weight:620;color:#17609f;padding-right:8px}
+.s17 .iceTabs{display:flex;background:#0e69ad15;margin:17px 0 14px;gap:4px;padding:5px;border-radius:28px}
+.s17 .iceTab{flex:1;font-size:17px;letter-spacing:1px;font-weight:610;border-radius:28px;height:40px}
+.s17 .iceTab:hover,.s17 .iceOrder:hover{background:#329cd815}
+.s17 .iceTab[aria-pressed=true]{background:#1166bf;color:white}
+.s17 .iceList>div{height:71px;display:flex;align-items:center;gap:10px}
+.s17 .iceOrder{flex:1;border-radius:16px;display:flex;align-items:center;gap:16px;--s:44px;font-weight:560;font-size:19px;height:63px;padding:0 7px}
+
+.s17 .iceOrder .ico{transition:transform .2s}
+.s17 .iceOrder:hover .ico{transform:rotate(5deg) scale(1.1)}
+.s17 .iceAdd{width:38px;height:38px;border-radius:50%;color:#0758a7;display:grid;place-items:center;background:#ffffffc4;transition:transform .18s}
+.s17 .iceAdd:hover{transform:scale(1.12)}
+.s17 .iceAdd[aria-pressed=true]{background:#ffdbd2;color:#a04236;border-color:#c76552}
+.s17 .iceMenu small{display:block;text-align:center;letter-spacing:1px;font-size:15px;color:#336888;font-weight:550;padding:18px 0 5px;border-top:1px solid #76a3bc65;margin-top:14px}
+.s17 .iceStack{position:absolute;top:353px;left:531px;width:127px;height:438px;filter:drop-shadow(0 13px 15px #03294957)}
+.s17 .iceCone{position:absolute;bottom:0;width:127px;height:196px;clip-path:polygon(0 0,100% 0,53% 99%,47% 99%);background:linear-gradient(90deg,#bf6a2c77,#fff5b92e,#aa4f1799),repeating-linear-gradient(44deg,transparent 0 16px,#c57a34 17px 20px,#ffe39a 21px 23px),repeating-linear-gradient(-44deg,#ebad57 0 16px,#c87d37 17px 20px,#ffd58d 21px 23px)}
+.s17 .iceMound{position:absolute;left:0;right:0;bottom:166px}
+.s17 .iceScoop{position:absolute;left:-5px;width:137px;height:110px;border-radius:60% 60% 45% 45% / 73% 73% 34% 34%;background:radial-gradient(ellipse at 37% 20%,#fff3bb,#ffd074 62%,#da8b30);box-shadow:inset 2px 6px 4px #fffbdc88,inset 0 -7px 7px #8a411627,0 4px 6px #71371255;--s:49px;display:grid;place-items:center;transition:translate .22s}
+.s17 .iceScoop:nth-child(2){background:radial-gradient(ellipse at 37% 20%,#effce7,#8fe9c8 62%,#4dafa9)}
+.s17 .iceScoop:nth-child(3){background:radial-gradient(ellipse at 37% 20%,#fff4ec,#ffabbc 64%,#f5768c)}
+.s17 .iceScoop .ico{transform:translateY(8px)}
+.s17 .iceScoop:hover{translate:12px -5px}
+.s17 .iceMound>span{position:absolute;bottom:43px;color:#194969;text-align:center;width:100%;background:#fcf9ef;border-radius:15px;padding:12px;font-weight:570}
+.s18 .mailBag{position:absolute;left:100px;top:333px;width:461px;height:526px;color:white;isolation:isolate}
+.s18 .mailSeal{position:absolute;left:4px;bottom:0;display:flex;align-items:center;gap:15px;background:#ceff8d;box-shadow:0 10px 33px #13301940;color:#0d2f24;border-radius:100px;height:68px;padding:0 27px 0 22px;font-size:21px;font-weight:660;transition:transform .25s}
+.s18 .mailSeal svg{transition:transform .35s}
+.s18 .mailSeal:hover svg:first-child{transform:translate(3px,-3px)}
+.s18 .mailSeal:hover{transform:translateY(-4px)}
+.s18 .mailLetter{position:absolute;inset:0 0 89px;transition:transform .43s cubic-bezier(.18,.83,.18,1),opacity .31s;transform-origin:12% 100%;border:1px solid #effff55e;border-radius:42px;background:linear-gradient(125deg,#112c1bbe,#0b271fa6);backdrop-filter:blur(29px) saturate(1.35);box-shadow:0 14px 42px #01241440;padding:28px}
+.s18 .mailTabs{display:flex;gap:12px;margin:0 0 22px}
+.s18 .mailTab{flex:1;height:47px;letter-spacing:1px;border-radius:100px;color:#ecfcec;font-size:18px;font-weight:560}
+.s18 .mailTab:hover{background:#ffffff22}
+.s18 .mailTab[aria-pressed=true]{background:#ecffec;color:#112b1a}
+.s18 .mailStamps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.s18 .mailStamp{height:149px;position:relative;display:grid;place-items:center;background:linear-gradient(130deg,#ffffff26,#ffffff0e);border:1px solid #fff2;border-radius:27px;--s:54px;transition:transform .22s,background .22s}
+.s18 .mailStamp:hover{transform:translateY(-5px);background:#f6fff032}
+.s18 .mailStamp .item{font-weight:540;font-size:15px;gap:15px}
+.s18 .mailFlight{position:absolute;pointer-events:none;color:#d3ff91;filter:drop-shadow(0 3px 6px #10380744)}
+.s18 .mailFolded{pointer-events:none}
+.s18 .mailFolded .mailLetter{transform:translateY(58px) scale(.14);opacity:0}
+.s18 .mailFolded .mailSeal{pointer-events:auto}
+.s18 .mailFolded .mailSeal svg:last-child{transform:rotate(180deg)}
+.s19 .tripDiary{position:absolute;left:88px;top:188px;width:551px;height:623px;color:#142d41;background:#ffffffed;backdrop-filter:blur(18px) saturate(1.3);border-radius:38px;box-shadow:0 16px 50px #00385930}
+.s19 .tripTabs{position:absolute;left:28px;right:28px;top:294px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #092d4828}
+.s19 .tripTab{width:100px;height:60px;position:relative;font-size:18px;letter-spacing:1px;color:#607383;font-weight:570}
+.s19 .tripTab:after{content:"";position:absolute;bottom:-1px;left:15px;right:15px;display:block;height:4px;border-radius:8px;background:#ff6a20;transform:scaleX(0);transition:transform .27s}
+.s19 .tripTab[aria-pressed=true],.s19 .tripTab:hover{color:#0c2d47}
+.s19 .tripTab[aria-pressed=true]:after,.s19 .tripTab:hover:after{transform:scaleX(1)}
+.s19 .tripPage{padding:19px 19px 0}
+.s19 .tripTop{display:flex;gap:20px;height:267px;align-items:center}
+.s19 .tripPhoto{position:relative;width:234px;height:100%;overflow:hidden;border-radius:23px;background:#164969}
+.s19 .tripPhoto:after{content:"";position:absolute;inset:20% 0 0;background:linear-gradient(0deg,#001e3fc2,transparent 60%)}
+.s19 .tripPhoto img{width:100%;height:100%;object-fit:cover;object-position:73% center;transition:transform .35s}
+.s19 .tripPhoto:hover img{transform:scale(1.06)}
+.s19 .tripPhoto span{position:absolute;bottom:19px;left:20px;color:white;font-size:24px;letter-spacing:1px;font-weight:610;z-index:1}
+.s19 .tripCal{flex:1;min-width:0;padding-right:10px}
+.s19 .tripNav{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}
+.s19 .tripMonth{padding:8px}
+.s19 .tripMonth:hover{background:#15224512;border-radius:50%}
+.s19 .tripToday{font-size:18px;font-weight:680}
+.s19 .tripToday:hover{color:#cf4100}
+.s19 .tripDates{display:grid;grid-template-columns:repeat(7,1fr);row-gap:1px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
+.s19 .tripDates>*{line-height:28px}
+.s19 .tripDates b{color:#627885;font-weight:510}
+.s19 .tripDates .thisDay{border-radius:18px;background:#fc5e0c;color:#fff;font-weight:650}
+.s19 .tripItems{margin:88px 8px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;--s:49px}
+.s19 .tripApp{height:100px;border-radius:24px}
+.s19 .tripApp:hover{background:#f479280d}
+.s19 .tripApp .item{gap:11px;font-size:15px;font-weight:560}
+.s19 .tripApp .ico{transition:transform .22s}
+.s19 .tripApp:hover .ico{transform:translateY(-4px) scale(1.1)}
+.s19 .tripFlip{position:absolute;top:calc(100% + 17px);left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;color:white;gap:10px;border-radius:90px;background:#113746b0;backdrop-filter:blur(23px);padding:6px 7px}
+.s19 .tripFlip button{padding:7px;border-radius:50%}
+.s19 .tripFlip button:hover{background:#ffffff32}
+.s19 .tripFlip strong{font:600 17px 'Bahnschrift','Segoe UI'}
+.s16 .pawShelf button:focus-visible,.s17 .iceMenu button:focus-visible,.s18 .mailBag button:focus-visible,.s19 .tripDiary button:focus-visible{outline:3px solid #ee7343}

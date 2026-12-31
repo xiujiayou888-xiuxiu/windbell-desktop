@@ -1,0 +1,126 @@
+
+/* 66. Boat pennants, a compass and a striped awning */
+.p66-voyage{position:absolute;top:45px;right:211px;width:743px;color:#124278;--s:48px}
+.p66-atlas{margin-left:auto;display:flex;align-items:center;width:556px;padding:14px 21px;border-radius:115px 16px 16px 115px;gap:30px;background:linear-gradient(110deg,#fff9e5fc,#fff9e1e8);border:1px solid #fff;box-shadow:0 15px 37px #11396730;backdrop-filter:blur(19px)}
+.p66-flag{width:50px}
+.p66-arrow{transform-origin:88px 88px;transform:rotate(var(--bearing));transition:transform .72s cubic-bezier(.21,.88,.23,1)}
+.p66-compass{border-radius:100%;padding:2px}
+.p66-compass:hover{background:#f3bc4d30}
+.p66-info{flex:1}
+.p66-info>div{display:flex;align-items:center;justify-content:space-between;letter-spacing:1px;font-size:18px;padding-right:7px}
+.p66-info>time{font:80px/1 var(--digit);letter-spacing:-2px;padding-top:5px}
+.p66-info small{font:20px var(--digit);color:#985024}
+.p66-info nav{display:flex;gap:6px;margin-top:5px}
+.p66-info nav button{height:37px;padding:0 9px;font-size:15px;letter-spacing:0;border-radius:5px;white-space:nowrap}
+.p66-info nav button:hover{background:#125e8f1a}
+.p66-info nav button[aria-pressed=true]{background:#135283;color:white}
+.p66-deck{display:flex;margin:16px 0 -1px auto;width:481px;border-radius:18px 18px 0 0;align-items:center;background:#fff7dc;gap:10px;padding:7px 14px}
+.p66-deck .td-tabs{flex:1}
+.p66-deck button[aria-pressed=true]{background:#155282;color:white}
+.p66-launch{position:relative;background:#fff8e7f2;border-radius:18px 0 22px 22px;box-shadow:0 17px 45px #00306547;padding:28px 15px 15px;backdrop-filter:blur(25px);overflow:hidden}
+.p66-launch:before{content:"";position:absolute;width:100%;height:13px;top:0;mask:radial-gradient(17px 8px at 50% 5px,#000 97%,transparent) 0 0 / 32px 13px repeat-x;background:repeating-linear-gradient(-55deg,#155a90 0 18px,#fffcde 18px 28px,#ea7331 28px 44px,#fffcde 44px 54px)}
+.p66-launch .td-label{font-size:14.5px}
+/* 67. Moonlit wake */
+.p67-tide{position:absolute;bottom:47px;left:50%;translate:-50% 0;text-align:center;--s:51px;color:white}
+.p67-time{position:absolute;left:-239px;bottom:820px;white-space:nowrap;display:flex;align-items:center;gap:16px;justify-content:center;text-shadow:0 2px 12px #291444;letter-spacing:2px;font-size:17px}
+.p67-time time:first-child{font:32px var(--digit)}
+.p67-time b{width:48px;height:1px;background:#fff8}
+.p67-wave{display:flex;align-items:center;height:146px;position:relative}
+.p67-wave .td-app{width:93px;height:99px;translate:0 calc(var(--level) - 7px);text-shadow:0 2px 7px #140e42,0 0 14px #100f43}
+.p67-wave .td-picture{background:linear-gradient(150deg,#ffffff44,#27244791);border-radius:50%;width:75px;height:75px;border:1px solid #eff9ff9e;backdrop-filter:blur(16px);box-shadow:0 7px 19px #160f4554,inset 0 0 8px #fff5}
+.p67-wave .side{margin-left:146px}
+.td-main .p67-moon{position:absolute;left:50%;top:10px;width:125px;height:125px;translate:-50% 0;border-radius:50%;box-shadow:inset 2px 4px 15px #d9edff60,inset -4px -3px 10px #b697ff4f,0 17px 20px #220d572d;background:radial-gradient(circle at 38% 46%,#455f8ced,#211e48f5 77%);border:1px solid #ffffffaf;outline:1px solid #f5e6fd69;outline-offset:5px}
+.p67-moon svg{width:62px;height:62px;color:#fff2ce;margin:-3px auto 2px;filter:drop-shadow(0 2px 10px #feea9776)}
+.p67-moon span{font-size:16px;letter-spacing:3px;padding-left:3px}
+.p67-moon:hover{filter:brightness(1.22)}
+.p67-moon[aria-pressed=true]{box-shadow:0 0 31px #96deff99,inset 0 0 12px #fff7}
+.p67-tag{display:flex;width:370px;align-items:center;justify-content:center;border-radius:25px;margin:21px auto 0;background:#1c1c42ad;backdrop-filter:blur(25px);padding:0 7px}
+.p67-tag button{display:flex;align-items:center;gap:8px;justify-content:center;height:44px;flex:1;font-size:16px}
+.p67-tag em{display:block;width:6px;height:6px;rotate:45deg;background:#fff7}
+.p67-tag button:hover,.p67-tag button[aria-pressed=true]{color:#ffe7b1}
+.p67-tag button[aria-pressed=true] em{background:#ffe7b1;scale:1.45;box-shadow:0 0 10px #fff6}
+.td-main .p67-pulse{position:absolute;left:187px;top:410px;width:260px;height:260px;translate:-50% -50%;text-align:center;opacity:0;transition:opacity .38s;pointer-events:none;display:grid;place-items:center}
+.p67-pulse.active{opacity:1}
+.p67-pulse>div{position:relative;text-shadow:0 2px 8px #112249;display:flex;flex-direction:column;gap:7px;letter-spacing:2px}
+.p67-pulse b{font-size:22px}
+.p67-pulse strong{font:52px/1 var(--digit)}
+.p67-pulse span{font:19px/1 var(--digit)}
+.p67-pulse i,.p67-pulse em{position:absolute;inset:0;border-radius:50%;scale:.66;transition-timing-function:ease-in-out;border:1.5px solid #f2fdff9e;background:#5eefff14}
+.p67-pulse i:first-child{background:linear-gradient(#20244dad,#22143e9c);backdrop-filter:blur(20px)}
+.p67-pulse i:nth-child(2){inset:9px}
+.p67-pulse i:nth-child(3){inset:16px}
+.p67-pulse em{inset:-7px;background:none;box-shadow:0 0 27px #a5f8fe52}
+.p67-pulse.inhale :is(i,em){scale:1.03;transition-duration:4s}
+.p67-pulse.out :is(i,em){scale:.66;transition-duration:6s}
+
+
+/* 68. Toasted biscuit case */
+.p68-tin{position:absolute;left:99px;top:109px;width:369px;color:#57301e;--s:45px}
+.p68-head{display:flex;align-items:center;justify-content:space-between;margin:0 13px -19px 4px}
+.p68-pup{position:relative;isolation:isolate;z-index:1}
+.p68-pup>i{position:absolute;left:51px;top:86px;pointer-events:none}
+.p68-pup>svg{overflow:visible;filter:drop-shadow(0 7px 7px #23121140)}
+.p68-ear,.p68-eyes{transform-box:fill-box;transform-origin:center}
+.p68-tin:hover .p68-ear{rotate:-7deg}.p68-tin:hover .p68-ear.right{rotate:7deg}
+.p68-tin .p68-ear{transition:rotate .29s var(--ease)}
+.p68-paw{display:flex;align-items:center;gap:10px;padding:11px 17px;background:#ffdfa2;box-shadow:inset 0 -4px 5px #d39555,0 5px 10px #190c164d;border-radius:30px;font-size:17px;font-weight:600}
+.p68-paw b{font:23px var(--digit);padding-left:5px}
+.p68-paw svg{width:30px;color:#ab5125}
+.p68-paw:hover{scale:1.06}
+.p68-tray{background:linear-gradient(112deg,#feefcd,#f6d79f);padding:30px 21px 22px;border-radius:33px;box-shadow:inset 0 3px 2px #fffce8,inset 0 -7px 5px #be7e49,0 17px 32px #1f060f5e}
+.p68-tray header{display:flex;align-items:center;gap:18px;padding:0 11px 12px}
+.p68-tray header em{flex:1;border-top:3px dotted #c28353}
+.p68-tray header time:first-child{font:44px/1 var(--digit)}
+.p68-tray header time:last-child{font-size:19px;font-weight:600}
+.p68-shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 11px}
+.p68-shelf .td-app{height:96px;background:#9c5d3221;box-shadow:inset 0 2px 4px #ab632e44,0 2px 0 #fff2d2;border-radius:21px}
+.p68-shelf .td-app:hover{background:#fff1cd}
+.p68-tin .td-tabs{margin:10px 0 0;gap:6px}
+.p68-tin .td-tabs button{border-radius:12px 12px 24px 24px;height:54px;color:#ffefc7;background:#5d321f;box-shadow:inset 0 -5px 0 #2e141398}
+.p68-tin .td-tabs button[aria-pressed=true]{background:#ffc474;color:#5a2c17}
+/* 69. Green glass */
+.p69-base{position:absolute;left:112px;top:247px;width:424px;color:#effff5;--s:49px}
+.p69-glass{display:flex;align-items:center;gap:20px;background:#092e26df;backdrop-filter:blur(21px);box-shadow:inset 0 0 0 1px #d6ffdc96,0 8px 33px #071a1740;padding:22px 28px 21px 15px;border-radius:74px 20px 20px 20px}
+.p69-cup{width:132px;height:143px;flex-shrink:0}
+.p69-cup>svg{position:relative;margin:auto}
+.p69-cup i{position:absolute;display:block;left:12px;top:9px;clip-path:polygon(2% 4%,98% 4%,87% 100%,13% 100%);background:#cbf7f414}
+.p69-cup:hover i{background:#cbf7f430}
+.p69-fluid{transform:translateY(calc(117px - 111px * var(--rise)));transition:transform .76s var(--ease)}
+.p69-total{flex:1}
+.p69-total header,.p69-total>div{display:flex;align-items:center}
+.p69-total header{justify-content:space-between;letter-spacing:2px;font-size:18px}
+.p69-total time{font:22px var(--digit);letter-spacing:1px}
+.p69-total>div{gap:8px;font-size:18px}
+.p69-total strong{font:75px/1.2 var(--digit)}
+.p69-total button{background:#effff624;border:1px solid #effff653}
+.p69-total button:first-of-type{margin-left:auto}
+.p69-total button:last-of-type{color:#0b372f;background:#b8f9de}
+.p69-total button:hover:not(:disabled){filter:brightness(1.25)}
+.p69-total .p69-level{display:flex;gap:5px;height:7px}
+.p69-level i{flex:1;border-radius:7px;background:#e3fff335}
+.p69-level .filled{background:#8ceadd}
+.p69-tabs{margin:15px 0 20px;background:#e6f5dfed;border-radius:20px;color:#194536;padding:7px 9px}
+.p69-tabs .td-tabs button[aria-pressed=true]{background:#164b3a;color:#eff9de;border-radius:14px}
+.p69-pads{gap:10px;grid-auto-rows:104px}
+.p69-pads button{border-radius:46px 46px 17px 17px;border:1px solid #cfffda80;background:linear-gradient(180deg,#225644d9,#092b26e6);backdrop-filter:blur(21px);box-shadow:0 8px 26px #0d291553,inset 0 2px 4px #effde733}
+.p69-pads .td-app:hover{background-color:#72c493}
+
+
+/* 70. Gilded botanical rosette */
+.p70-garden{position:absolute;top:218px;right:28px;scale:.9;width:582px;height:582px;--s:46px;color:#fcdeab;isolation:isolate;border-radius:50%;background:radial-gradient(closest-side,#071b20db 42%,#081f23c2 78%,transparent)}
+.p70-garden>svg{position:absolute;inset:0;opacity:.75}
+.td-main .p70-garden .td-app{position:absolute;width:98px;height:98px;border-radius:50%;border:1px solid #c4ae85;background:radial-gradient(86% 72% at 50% 20%,#214347f5,#0a2126f2);color:#fff1d5;box-shadow:inset 0 0 0 5px #112424,inset 0 0 0 6px #debf8252,0 7px 27px #07080c85;gap:4px}
+.p70-garden .td-app:hover{border-color:#fcd498;box-shadow:inset 0 1px 9px #ffe9a166,0 0 20px #efc18140}
+.p70-garden .td-label{width:85px;font-size:14px}
+.p70-pistil{position:absolute;inset:146px;border-radius:50%}
+.td-main .p70-pistil button{position:absolute;width:76px;height:99px;top:15px;left:107px;transform-origin:38px 130px;transform:rotate(calc(90deg * var(--j)));border-radius:65% 65% 43% 43%/70% 70% 42% 42%;background:linear-gradient(#29494a,#133539);border:1px solid #e7bc81b3;box-shadow:inset 0 0 0 6px #0c232755;padding-bottom:12px}
+.p70-pistil button span{display:block;font-size:17px;letter-spacing:.5px;rotate:calc(-90deg * var(--j))}
+.p70-pistil button[aria-pressed=true]{background:linear-gradient(#ffdaa2,#e8846a);color:#431d14;box-shadow:0 0 30px #d1836040}
+.p70-pistil button:hover{filter:brightness(1.28)}
+.p70-pistil b{pointer-events:none;position:absolute;inset:104px;display:grid;place-items:center;border:1px solid currentColor;border-radius:100%;background:#071e23;font:24px var(--digit)}
+.p70-fly{pointer-events:none;position:absolute;top:261px;left:255px;filter:drop-shadow(0 7px 5px #0019228a);transition:transform .56s cubic-bezier(.18,.62,.24,1.02)}
+.p70-wing{animation:p70-wing 1.27s ease-in-out infinite alternate}
+.p70-garden:hover .p70-wing{animation-duration:.23s}
+@keyframes p70-wing{0%{transform:scaleX(.48)}100%{transform:scaleX(1)}}
+
+

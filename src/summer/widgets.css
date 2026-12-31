@@ -1,0 +1,70 @@
+#widgetKey{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;position:absolute;top:30px;right:102px;z-index:68;background:linear-gradient(145deg,#30415b99,#0d182fea);backdrop-filter:blur(19px);border:1.5px solid #ffffff90;box-shadow:inset 0 2px 6px #fff2,0 6px 23px #04091824;color:#fff;transition:transform .24s}
+#widgetKey:hover,#widgetKey[aria-expanded=true]{box-shadow:0 0 0 3px var(--tone);transform:scale(1.06);color:var(--tone)}
+#compass #label{right:136px}
+#compass #rails{margin-right:65px}
+main.covered #widgetKey,.widget-up #rails,.widget-up #label{display:none}
+#widgets{position:absolute;right:32px;top:100px;z-index:66;transform-origin:78% top;width:454px;height:824px;padding:22px;border-radius:33px;box-shadow:0 13px 38px #05102037,inset 0 1px 3px #fff;background:linear-gradient(148deg,#f7f9fe,#e6edf8 64%,#f1eff9);isolation:isolate;contain:layout paint style;color:#182035;font-family:'Segoe UI Variable Text','Segoe UI','Microsoft YaHei',sans-serif}
+.wg-title,.wg-pins header,.wg-page header,.wg-row,.wg-row button,.wg-stats,.wg-controls,#widgets footer,#floatMode,#wg-close,#wg-back{display:flex;align-items:center}
+.wg-title{height:47px;margin-bottom:17px;padding-left:4px;gap:10px}
+.wg-title strong{font-size:24px;font-weight:620;letter-spacing:.6px}
+#floatMode{margin-left:auto;gap:7px;height:37px;font-size:15px;background:#fffa;border-radius:25px;padding:0 15px}
+#wg-close,#wg-back{height:37px;width:37px;border-radius:50%;background:#ffffffa8;justify-content:center}
+#floatMode:hover,#wg-close:hover,#wg-back:hover,.wg-row button:hover{background:white;box-shadow:0 5px 15px #435b8512}
+.wg-music{border-radius:24px;height:163px;position:relative;background:linear-gradient(107deg,#191d3199,#080b18ee 50%,#211736eb),url('') center/cover;overflow:hidden;color:white}
+.wg-music:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 13% 115%,#736fff85,transparent 73%),radial-gradient(ellipse at 60% -39%,#b7b9ff70,transparent 68%)}
+.wg-disc{height:124px;width:124px;position:absolute;top:20px;left:19px;border-radius:50%;background:repeating-radial-gradient(circle at center,transparent 0 3px,#ffffff0a 4px),conic-gradient(from 20deg,#23223d,#474678,#292543,#151626,#373868,#787fd2,#2c2a4a,#111223,#23223d);box-shadow:0 10px 21px #080b1a44,inset 0 0 0 1px #fff4;display:grid;place-items:center}
+.wg-disc i{background:var(--mini-art) center/cover;border-radius:50%;height:64px;width:64px;border:2px solid #a297f0;display:grid;place-items:center}
+.wg-disc i:before{content:'';height:11px;width:11px;background:#1b2033;border-radius:50%}
+.wg-disc.listening{animation:recordSpin 10s linear infinite}
+@keyframes recordSpin{to{transform:rotate(360deg)}}
+.wg-meta{position:absolute;top:27px;left:168px;right:53px}
+.wg-meta strong,.wg-meta small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wg-meta strong{font-size:20px;font-weight:550}.wg-meta small{font-size:14px;margin-top:7px;margin-right:-26px;color:#e6e3ffbf}
+.wg-controls{position:absolute;top:91px;left:162px;gap:19px}
+.wg-controls button{width:37px;height:39px;display:grid;place-items:center}
+.wg-controls button:disabled{opacity:.37;cursor:default}
+.wg-controls button:nth-child(2){background:white;border-radius:50%;width:46px;height:46px;color:#181d36}
+.wg-controls button:not(:disabled):hover,.wg-cloud:hover{transform:scale(1.09)}
+.wg-cloud{position:absolute;top:19px;right:16px;--s:28px}
+.wg-stats{gap:14px;margin:15px 0}
+.wg-stats>div{background:#ffffffb8;flex:1;height:100px;padding:21px 18px;display:grid;align-items:center;grid-template-columns:1fr auto;gap:14px 5px;border-radius:23px}
+.wg-stats span{font-weight:500;font-size:16px}.wg-stats b{font-size:23px;font-weight:520;line-height:28px}
+.wg-stats i{position:relative;display:block;height:7px;border-radius:20px;grid-column:1/3;background:#d9e0ee}
+.wg-stats i:after{content:'';display:block;height:100%;width:var(--fraction);border-radius:20px;background:linear-gradient(90deg,#868aff,#5278ed);transition:width .45s}
+.wg-stats>div+div i:after{background:linear-gradient(90deg,#50c9b1,#1eaeae)}
+.wg-pins{background:#ffffffbc;border-radius:25px;padding:18px 13px 20px;height:271px}
+.wg-pins header{font-size:18px;font-weight:600;justify-content:space-between;margin:0 10px 20px}
+.wg-pins header button{color:#556493;font-size:15px;font-weight:500;padding:4px 7px}
+.wg-pins>div,.wg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:21px 1px;--s:51px}
+.wg-pins>div button,.wg-grid button{display:flex;flex-direction:column;align-items:center;min-width:0;position:relative;gap:9px}
+.wg-pins>div button>span:last-child,.wg-grid button>span:last-child{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;font-weight:520}
+#widgets .ico{transition:transform .23s}
+#widgets button:hover .ico{transform:translateY(-4px) scale(1.05)}
+.wg-row{gap:14px;margin-top:15px}
+.wg-row button{padding:0 17px;justify-content:space-between;flex:1;background:#ffffffc8;height:77px;border-radius:22px;font-size:17px;font-weight:540}
+.wg-row svg:first-child{color:#4664a8}.wg-row svg:last-child{opacity:.48}
+#widgets footer{gap:8px;justify-content:center;margin-top:24px;font-size:14px;color:#536380}
+#widgets footer i{width:7px;height:7px;background:#7293d5;border-radius:50%}
+.wg-page{border-radius:24px;background:#fffb;padding:15px 12px 24px;height:711px}
+.wg-page header{height:53px;gap:11px;margin-bottom:13px}
+.wg-page strong{font-weight:580;font-size:19px}
+.wg-page>div{overflow:auto;max-height:600px;padding:8px 4px 10px;scrollbar-width:thin;scrollbar-color:#aebfd8 transparent}
+.wg-pins.edits>div button:after{content:'↔';position:absolute;padding:0 4px;border-radius:100px;background:#526bd7;color:white;top:-5px;right:10px}
+.wg-docs p{font-size:15px;color:#667289;line-height:1.8;padding:0 9px}
+.wg-docs button{display:flex;align-items:center;gap:13px;--s:37px;height:70px;width:100%;border-radius:15px;padding:0 11px;font-size:16px}
+.wg-docs button:hover{background:#f0f5ff}
+.wg-docs button span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wg-docs button strong{background:#e7efff;padding:9px 6px;font-size:12px;color:#2852ab;border-radius:9px}
+.wg-docs svg{margin-left:auto}
+.wg-toast{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:10px 18px;border-radius:22px;background:#151b31;color:white;font-size:15px}
+body.compact #desk{width:454px;height:824px}
+body.compact #desk>:not(#widgets){display:none}
+body.compact #widgets{inset:0;box-shadow:none;border-radius:0}
+body.compact{background:#e7edfc}
+#wg-pin{display:flex;align-items:center;gap:5px;background:white;border-radius:23px;font-size:15px;padding:8px 12px}
+#wg-pin[aria-pressed=true]{background:#304675;color:white}
+body:not(.compact) #desk[data-theme="28"].widget-up #widgets{left:83px;right:auto;transform-origin:10% top}
+body:not(.compact) #desk[data-theme="28"].widget-up .ir28{opacity:0}
+#desk:not(.picking,.widget-up) #compass:has(~ #widgetKey:hover) #rails{opacity:1;transform:none;pointer-events:auto}
+#desk #compass:hover:before{right:50px;width:96px}
+

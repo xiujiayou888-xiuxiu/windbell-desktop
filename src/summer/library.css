@@ -1,0 +1,70 @@
+#deck.gallery{display:flex;flex-direction:column;align-items:stretch;padding:0 66px 0;background:radial-gradient(ellipse at 24% -15%,#36334e,#181825 48%,#101119 100%);z-index:90}
+.gallery .ga-head,.ga-head>div,.ga-head nav,.ga-head button,.ga-txt,.gallery footer,.ga-shot span,.q-actions,.q-actions button,.q-head,.q-head>div,.q-head button{display:flex;align-items:center}
+.ga-head{height:111px;flex-shrink:0;justify-content:space-between;border-bottom:1px solid #ffffff1b;margin-bottom:31px}
+.ga-head>div{gap:13px;width:267px}
+.ga-head>div:last-child{justify-content:flex-end}
+.ga-head b{font-size:26px;font-weight:590;letter-spacing:1.5px}
+.ga-head nav{gap:4px;border-radius:15px;padding:5px;background:#0809176e;box-shadow:inset 0 0 0 1px #ffffff0d}
+.ga-head button,.deskback{justify-content:center;gap:10px;font-size:17px;border-radius:11px;line-height:46px;color:#c9c8d9;padding:0 25px;transition:color .2s,background .2s;letter-spacing:.7px}
+.ga-head button[aria-pressed=true]{background:#d1c1ff20;color:#ded5ff;box-shadow:inset 0 0 0 1px #d4c4ff2a}
+.ga-head .deskback{border:1px solid #ffffff28;padding:0 16px;line-height:42px}
+.ga-head button:hover,.deskback:hover{color:white;background:#ffffff10}
+.ga-list{display:grid;grid-template-columns:repeat(5,1fr);gap:20px 22px;align-content:start;flex:1}
+.ga-shot{display:block;position:relative;width:100%;aspect-ratio:1.6;border-radius:14px;overflow:hidden;background:#151720;transition:transform .25s,box-shadow .25s}
+.ga-shot:after{position:absolute;content:"";inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff20}
+.ga-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ga-shot span{position:absolute;top:10px;right:10px;height:26px;background:#ded3ff;color:#281947;padding:0 10px;gap:5px;font-size:13px;font-weight:555;border-radius:16px}
+.ga-shot:hover{transform:translateY(-4px);box-shadow:0 14px 26px #0706156e,0 0 0 2px #d2bbff99}
+.ga-card.here .ga-shot{outline:2.5px solid #cdb9ff;outline-offset:4px}
+.ga-txt{height:57px;padding-left:2px;gap:10px}
+.ga-txt button:first-child{color:#faf9ff;font-size:18px;letter-spacing:.2px;font-weight:550}
+.ga-txt span{color:#abaabb;font-size:14px;white-space:nowrap}
+.ga-heart{margin-left:auto;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;color:#9e9bac}
+.ga-heart:hover{background:#fff1;color:#f3d4f2}
+.ga-heart[aria-pressed=true]{color:#ff9ebc}
+.ga-heart[aria-pressed=true] svg{fill:currentColor}
+.gallery footer{margin-top:auto;border-top:1px solid #ffffff18;justify-content:space-between;height:72px;font-size:16px;color:#bdbacb;letter-spacing:.5px}
+.ga-empty,.q-none{grid-column:1/-1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;color:#dedde7;min-height:520px;font-size:23px}
+.ga-empty button,.q-none button{font-size:17px;background:#d6c5ff;color:#251939;padding:10px 24px;border-radius:22px}
+#quick{width:484px;padding:21px 22px 14px;border-radius:25px;position:absolute;right:34px;top:102px;background:linear-gradient(145deg,#1f2334ef,#131523ed);backdrop-filter:blur(40px) saturate(1.55);box-shadow:0 28px 70px #01030c66,0 2px 8px #06071445,inset 0 1px #ffffff1a;border:1px solid #d1dcff4d;color:#f3f4ff;z-index:62;transform-origin:94% -4%}
+.q-head{justify-content:space-between;padding:0 1px 19px}
+.q-head strong{font-size:21px;letter-spacing:.7px;font-weight:570}
+.q-head>div{border-radius:18px;background:#0003;padding:3px}
+.q-head button{font-size:15px;gap:5px;padding:0 15px;height:31px;border-radius:18px;color:#c5c7d2}
+.q-head button[aria-pressed=true]{color:#101827;background:var(--tone);font-weight:590}
+.q-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 13px}
+.q-card{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
+.q-card span{display:block;position:relative;width:100%;height:78px;border-radius:10px;box-shadow:0 4px 12px #0606132e;transition:transform .23s cubic-bezier(.13,.8,.25,1)}
+.q-card img{display:block;width:100%;height:100%;border-radius:inherit;object-fit:cover}
+.q-card b{font-size:15px;line-height:22px;color:#e1e4ef;letter-spacing:.3px;font-weight:470}
+.q-card:hover span{transform:translateY(-3px);box-shadow:0 0 0 2px #fff9}
+.q-card[aria-pressed=true] b{color:var(--tone);font-weight:560}
+.q-card[aria-pressed=true] span{outline:2px solid var(--tone);outline-offset:2px}
+.q-card span i{position:absolute;right:6px;top:6px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#1e1b28;background:var(--tone)}
+.q-actions{padding-top:11px;gap:6px;justify-content:space-between}
+.q-sep{height:1px;background:#ffffff1f;margin-top:17px}
+.q-actions button{padding:0 14px;gap:9px;border-radius:10px;color:#d7d9e6;font-size:16px;line-height:42px;justify-content:center}
+#qGallery{background:var(--tone);color:#171d31;font-weight:540;min-width:119px}
+#qGallery:hover{filter:brightness(1.1)}
+.q-actions button:not(:first-child):hover{background:#ffffff1a;color:white}
+#qHelp,#qFull{width:42px;height:42px}
+.q-none{min-height:217px;text-align:center;font-size:16px;line-height:1.7;gap:17px}
+.q-none button{padding:5px 20px;font-size:15px}
+
+
+
+#deck.gallery{background:radial-gradient(ellipse at 6% 0%,#313856 0%,transparent 48%),linear-gradient(135deg,#161a29,#12131c 80%)}
+.gallery .ga-head{height:97px;margin-bottom:0}
+.gallery .ga-list{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#fff3 transparent;padding:9px 8px 6px;margin:0 -8px;row-gap:14px}
+.gallery .ga-list:has(.ga-card:nth-child(16)){padding-right:24px}
+.gallery footer{height:64px;flex-shrink:0}
+.gallery .ga-txt{height:51px}
+.looks{display:flex;gap:8px;align-items:center;height:78px}
+.looks button{display:flex;align-items:center;gap:10px;color:#cbcdda;border-radius:30px;padding:10px 21px;font-size:17px}
+.looks small{font-size:14px;opacity:.72}.looks button:hover{background:#fff1;color:white}
+.looks button[aria-pressed=true]{background:#ecf1ff;color:#161d32}
+#shuffle{margin-left:auto;color:#d4dcff}
+#quick .q-cards{max-height:686px;overflow:auto;padding:7px 6px;margin:-7px -6px;scrollbar-width:thin;scrollbar-color:#fff3 transparent}
+#quick .q-head button{padding:0 14px}
+#quick{background:linear-gradient(125deg,#1f243af5,#111421ed)}
+

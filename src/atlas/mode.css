@@ -1,0 +1,80 @@
+.s12 .mc-toy{position:absolute;left:89px;top:251px;width:429px;height:556px;color:#654834;perspective:1200px}
+.s12 .mc-handle{position:absolute;z-index:2;top:-74px;height:106px;left:79px;width:271px;background:linear-gradient(156deg,#ffe4ca,#fff6e7 43%,#ffdeba);display:flex;align-items:center;justify-content:center;gap:12px;padding:0 0 19px;border-radius:55px 55px 26px 26px;box-shadow:inset 3px 4px 6px #fff9f2,inset -7px -8px 12px #dd9f734a,1px 9px 20px #73574721;font-size:21px;font-weight:650;letter-spacing:1px;transform-origin:center;transition:transform .35s cubic-bezier(.23,.84,.22,1),border-radius .3s,padding .25s}
+.s12 .mc-handle svg:last-child{transform:rotate(180deg);transition:transform .3s}
+.s12 .mc-flower{filter:drop-shadow(1px 4px 3px #e29f7475)}
+.s12 .mc-body{position:absolute;inset:0;z-index:3;background:linear-gradient(155deg,#fff9e9,#ffeed7 80%,#f7d4b5);border-radius:51px;box-shadow:inset 5px 6px 8px #fffef9,inset -6px -7px 9px #e3ac7850,0 9px 0 #ebc6ab,0 33px 50px -14px #68462d4a;transform-origin:top;transition:transform .49s cubic-bezier(.17,.83,.17,1.11),opacity .22s}
+.s12 .mc-body:before{content:"";position:absolute;inset:14px;border:2px dashed #dfa47b52;border-radius:41px;pointer-events:none}
+.s12 .mc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;position:absolute;inset:35px 32px auto}
+.s12 .mc-keys button{height:47px;font-size:17px;letter-spacing:1px;font-weight:590;border-radius:22px;background:#ffbabc;color:#793c3f;box-shadow:inset 3px 5px 5px #fffcfa80,inset -5px -6px 7px #a0444120,0 5px 2px #955c462b;transition:transform .17s,box-shadow .17s}
+.s12 .mc-keys button:nth-child(2){background:#a9e3ce;color:#205753}
+.s12 .mc-keys button:nth-child(3){background:#ffdb83;color:#694831}
+.s12 .mc-keys button:nth-child(4){background:#d5c8f8;color:#503e6a}
+.s12 .mc-keys button[aria-pressed=true],.s12 .mc-keys button:active{transform:translateY(4px);box-shadow:inset 2px 4px 7px #86564336,0 0 0 3px #fff9e5,0 0 0 5px #c29d855f}
+.s12 .mc-grid{position:absolute;inset:112px 30px 27px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);align-items:center;justify-items:center}
+.s12 .mc-grid button{display:grid;justify-items:center;gap:11px;--s:52px;min-width:106px}
+.s12 .mc-grid button>span{display:grid;place-items:center;background:linear-gradient(#fffdf4,#ffe9ce);width:84px;height:81px;border-radius:29px;box-shadow:inset 3px 5px 5px #fffdf5,inset -3px -5px 6px #d8987726,1px 6px 7px #b9754933,-3px -3px 7px #fffffb;transition:transform .25s cubic-bezier(.19,.95,.18,1.51)}
+.s12 .mc-grid button b{font-size:15px;font-weight:540}
+.s12 .mc-grid button:hover>span{transform:translateY(-5px) rotate(-5deg)}
+.s12 .mc-grid button:active>span{transform:translateY(3px) scale(1.06,.89)}
+.s12 .mc-closed .mc-body{opacity:0;transform:rotateX(-95deg) scale(.75);pointer-events:none}
+.s12 .mc-closed .mc-handle{transform:translate(-90px,303px);border-radius:52px;padding-bottom:0}
+.s12 .mc-closed .mc-handle svg:last-child{transform:none}
+.s12 button:focus-visible{outline-color:#764e3d}
+
+.s13 .mr-dash{position:absolute;left:63px;top:225px;width:410px;color:#fff7f8;filter:drop-shadow(0 8px 22px #1008168a);--hot:#ff316d}
+.s13 .mr-display{height:169px;position:relative;overflow:hidden;text-shadow:0 2px 12px #230d26}
+.s13 .mr-gear{position:absolute;top:-10px;left:6px;font:800 140px/1 "Bahnschrift","DIN Next LT Pro","Segoe UI";color:#fff9f6;transform:skewX(-10deg);letter-spacing:-.035em}
+.s13 .mr-caption{position:absolute;top:20px;left:112px;display:flex;flex-direction:column;gap:6px;transform:skewX(-9deg)}
+.s13 .mr-caption strong{font-size:44px;font-weight:720;letter-spacing:3px;line-height:1.15}
+.s13 .mr-caption span{font-size:17px;letter-spacing:5px;font-weight:550;color:#f9c8da}
+.s13 .mr-bars{position:absolute;top:126px;left:7px;height:26px;transform:skewX(-18deg);display:flex;align-items:flex-end;gap:3px}
+.s13 .mr-bars i{width:6px;background:#eacfe440;transition:background .12s,box-shadow .12s;transition-delay:calc(var(--k)*4ms)}
+.s13 .mr-bars i.mr-lit{background:var(--bar);box-shadow:0 1px 8px #ff174b80}
+.s13 .mr-controls{display:flex;align-items:center;gap:16px;height:316px;position:relative}
+.s13 .mr-gate{position:relative;display:grid;grid-template-columns:65px;grid-template-rows:repeat(4,72px);width:65px;height:288px;touch-action:none;cursor:grab;background:linear-gradient(100deg,#35253b,#1a142c 55%,#34192c);border-radius:18px;box-shadow:inset 0 2px 1px #fff2,inset 2px 0 12px #0d08168f}
+.s13 .mr-road{position:absolute;inset:20px 25px;background:#070611;border-radius:13px;box-shadow:inset 0 0 6px black,1px 1px 1px #fff3}
+.s13 .mr-gate button{font:680 italic 23px "Bahnschrift","Segoe UI";position:relative;cursor:inherit;text-shadow:0 2px 4px #08051177;color:#c6c2d4}
+.s13 .mr-gate button[aria-pressed=true]{color:#fff}
+.s13 .mr-knob{position:absolute;top:7px;left:4px;height:58px;width:57px;border-radius:13px;display:grid;align-items:center;gap:3px;align-content:center;justify-items:end;background:linear-gradient(155deg,#ff977d,#fb204d 45%,#a30e40);box-shadow:inset 0 2px 3px #ffefdf80,inset 0 -4px 6px #8d114380,0 8px 10px #080416ca;transition:transform .26s cubic-bezier(.14,.8,.25,1.12)}
+.s13 .mr-knob i{height:2px;background:#7b063780;width:7px;margin-right:6px;box-shadow:0 1px 0 #fff3}
+.s13 .mr-gripped{cursor:grabbing}
+.s13 .mr-gripped .mr-knob{transition-duration:.12s}
+.s13 .mr-grid{width:324px;height:288px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:5px;--s:51px}
+.s13 .mr-grid button{position:relative;isolation:isolate}
+.s13 .mr-grid button:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#251a31f4,#130e21ed);clip-path:polygon(0 11px,11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%);box-shadow:inset 0 1px #e9cce537;z-index:-1;transition:background .15s}
+.s13 .mr-grid button:hover:before{background:linear-gradient(140deg,#d62254,#5c143c)}
+.s13 .mr-grid .item{gap:13px;font-size:15px;font-weight:500}
+.s13 .mr-grid .ico{transition:transform .2s}
+.s13 .mr-grid button:hover .ico{transform:translateY(-3px) scale(1.1)}
+.s13 .mr-grid button:active .ico{transform:scale(.9)}
+.s13 .mr-grid .icodex svg{width:100%;height:100%}
+.s13 .mr-foot{display:flex;align-items:center;color:#ffe4ee;font-size:15px;font-weight:480;letter-spacing:2px;gap:11px;margin:6px 6px 0;text-shadow:0 2px 5px #220c23}
+.s13 .mr-foot span{width:55px;height:13px;transform:skewX(-22deg);background:repeating-linear-gradient(90deg,var(--hot) 0 6px,transparent 6px 10px)}
+.s13 .mr-foot i{flex:1;height:1px;background:#ffc5d971}
+.s13 .mr-foot svg{filter:drop-shadow(0 2px 3px #180b21)}
+
+.s14 .ms-layout{position:absolute;left:105px;top:122px;width:335px;color:#202833;font-family:"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif}
+.s14:not(.bg14) .ms-layout:before{content:"";position:absolute;inset:-34px -34px -30px;background:#f8f9fced;z-index:-1;border-radius:18px}
+.s14 .ms-time time{font:300 119px/1.05 "Segoe UI Light","Segoe UI",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.04em;margin-left:-7px}
+.s14 .ms-time span{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:450;margin:16px 0 0;letter-spacing:2px}
+.s14 .ms-time span:before{content:"";width:10px;height:10px;border-radius:50%;background:#e23f29}
+.s14 .ms-desk{margin-top:55px;transition:opacity .26s,transform .46s cubic-bezier(.2,.79,.3,1)}
+.s14 .ms-tabs{display:flex;align-items:center;gap:29px;border-bottom:1px solid #22364a30;width:316px}
+.s14 .ms-tabs button{position:relative;font-size:17px;letter-spacing:1.4px;color:#4d5969;padding:0 3px 15px}
+.s14 .ms-tabs button[aria-pressed=true]{font-weight:620;color:#181f2a}
+.s14 .ms-tabs button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:#df3721}
+.s14 .ms-list{display:flex;flex-direction:column;margin-top:15px}
+.s14 .ms-list button{display:flex;align-items:center;gap:19px;width:315px;padding:0 4px;height:64px;text-align:left;font-size:18px;letter-spacing:.25px;font-weight:480;--s:37px;transition:transform .22s}
+.s14 .ms-list button>svg{margin-left:auto;color:#bb3120;opacity:0;transition:opacity .22s}
+.s14 .ms-list button:hover{transform:translateX(7px)}
+.s14 .ms-list button:hover>svg{opacity:1}
+.s14 .ms-actions{margin-top:37px;display:flex;align-items:center;gap:28px;transition:transform .43s cubic-bezier(.17,.8,.2,1)}
+.s14 .ms-actions button{font-size:16px;letter-spacing:1px;font-weight:550}
+.s14 .ms-actions .ms-focus{color:#fff;background:#19232f;display:flex;align-items:center;justify-content:center;gap:11px;height:51px;border-radius:26px;min-width:127px;padding:0 24px}
+.s14 .ms-focus i{display:block;width:0;height:0;border-left:10px solid #ff6953;border-block:6px solid transparent}
+.s14 .ms-focus.ms-running i{width:10px;height:12px;border:0;border-inline:3px solid #ff6953}
+.s14 .ms-busy .ms-desk,.s14.ms-busy .ms-desk{opacity:0;transform:translateX(-50px);pointer-events:none}
+.s14.ms-busy .ms-actions{transform:translateY(-512px)}
+.s14.ms-busy:not(.bg14) .ms-layout:before{bottom:494px}
+.s14 .ms-end:hover,.s14 .ms-tabs button:hover{color:#b5341c}
+.s14 button:focus-visible{outline-color:#b5341c}

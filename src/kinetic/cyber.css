@@ -1,0 +1,48 @@
+.s3{cursor:crosshair;touch-action:none;--beam:#86eaff}
+.s3 .cyhead{left:74px;top:46px;pointer-events:none}
+.s3 .vx-sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.vx-sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px #7cffff9e;animation:particle 7s infinite ease-in-out alternate}
+@keyframes particle{from{opacity:.09;transform:translate(0,28px)}to{opacity:.98;transform:translate(42px,-51px)}}
+.vx-dial{position:absolute;width:680px;height:680px;left:53px;top:154px;transition:transform .33s cubic-bezier(.18,.81,.22,1),opacity .18s;transform-origin:50% 50%;cursor:pointer;z-index:3}
+.vx-face{position:absolute;inset:0;filter:drop-shadow(0 10px 24px #021b3f66);pointer-events:none}
+.vx-turbine{animation:spinGlass 55s linear infinite}
+.vx-ticks{animation:spinGlass 42s linear infinite reverse}
+@keyframes spinGlass{to{transform:rotate(360deg)}}
+.vx-aim{transition:transform .2s cubic-bezier(.15,.87,.23,1),opacity .17s;opacity:0}
+.vx-aim.active{opacity:1}
+.vx-hold .vx-aim{transition-duration:.12s}
+.vx-hold .vx-turbine{stroke:white;animation-duration:3s}
+.vx-ray{opacity:.65}
+.vx-nodes>button{width:116px;height:112px;position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center}
+.vx-nodes .item{font-size:16px;gap:10px;font-weight:550;text-shadow:0 2px 4px #00101e;--s:50px}
+.vx-nodes .icodex svg{width:50px;height:50px}
+.vx-nodes .ico{transition:transform .22s cubic-bezier(.15,.81,.15,1),filter .2s}
+.vx-nodes .locked .ico{transform:translateY(-6px) scale(1.26);filter:drop-shadow(0 4px 15px #3de7ff90)}
+.vx-nodes .locked .item{color:#c0ffff}
+.vx-core{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;top:234px;left:234px;width:212px;height:212px;color:#a0edff;gap:9px;cursor:grab}
+.vx-core b{color:#f6fbff;letter-spacing:.6px;font-weight:610;font-size:24px}
+.vx-core small{font-size:15px;letter-spacing:3px;color:#96e7ff}
+.vx-core svg{transition:transform .23s}
+.vx-core:hover svg{transform:scale(1.2)}
+.vx-hold{cursor:grabbing}
+.vx-hold .vx-core small{color:#ffb790}
+.vx-track{position:absolute;left:109px;top:848px;display:flex;gap:8px;transition:opacity .25s,transform .32s}
+.vx-track button{width:136px;height:54px;font-size:18px;font-weight:560;letter-spacing:1.7px;display:flex;align-items:center;justify-content:center;gap:11px;background:#5990ac;clip-path:polygon(0 12px,12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);position:relative;isolation:isolate;color:#d3f3ff;transition:transform .21s}
+.vx-track button:before{content:"";position:absolute;inset:1px;background:#071f39;clip-path:inherit;z-index:-1}
+.vx-track button[aria-pressed=true]{color:#071933;background:#a8f5ff}
+.vx-track button[aria-pressed=true]:before{background:linear-gradient(110deg,#b7f8ff,#5bdaff)}
+.vx-track button:hover{transform:translateY(-4px);background:#abf9ff}
+.s3 .vx-fold,.s3 .vx-files{position:absolute;top:438px;background:#001b39c9;display:flex;align-items:center;justify-content:center;height:125px;gap:12px;font-size:17px;letter-spacing:3px;color:#b7f6ff;border:1px solid #6fe4ff66}
+.s3 .vx-files{right:0;width:49px;writing-mode:vertical-rl;border-radius:12px 0 0 12px;transition:transform .28s}
+.s3 .vx-fold{left:0;border-radius:0 12px 12px 0;width:29px}
+.vx-hidden .vx-dial{transform:translateX(-390px) scale(.09) rotate(-65deg)}
+.vx-hidden .vx-dial,.vx-hidden .vx-track,.vx-anywhere .vx-track,.vx-anywhere .vx-fold,.vx-anywhere .vx-files,.vx-anywhere .cyhead,.vx-hidden .vx-guide,.vx-anywhere .vx-guide{opacity:0;pointer-events:none}
+.vx-hidden .vx-track{transform:translateY(-53px) scale(.7)}
+.vx-anywhere .vx-dial{transition:none}
+.vx-tray{position:absolute;right:0;top:290px;transform:translateX(105%);display:grid;gap:7px;width:164px;border:1px solid #6ce9ff55;background:#07203eec;padding:13px;border-radius:14px 0 0 14px;transition:transform .31s cubic-bezier(.12,.79,.2,1)}
+.vx-filesopen .vx-files{transform:translateX(-163px)}
+.vx-filesopen .vx-tray{transform:none}
+.vx-tray button{display:grid;justify-items:center;gap:5px;padding:11px;font-size:16px;border-radius:10px}
+.vx-tray button:hover{background:#6dd9ff29}
+.vx-guide{position:absolute;left:109px;top:928px;width:568px;display:flex;align-items:center;justify-content:center;gap:11px;font-size:16px;letter-spacing:1.4px;color:#d8f4ff;text-shadow:0 2px 4px #001433}
+.vx-guide svg{color:#91e1ff}
