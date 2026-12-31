@@ -34,6 +34,7 @@ partial class MainWindow {
      }}catch{}
      entries.Add(new{id=key,label,icon});
    }catch{}
+   if(!Entry.Test)AppWindows.Warm(extras.Values);
    Send(new{kind="extras",entries,selected});
  }
  void SelectApp(){

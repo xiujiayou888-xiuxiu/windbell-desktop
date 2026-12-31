@@ -75,13 +75,13 @@ partial class MainWindow {
    if(!WantsMusic||changingTransport)return;
    changingTransport=true;
    try{
-     bool sent=false;
+     bool sent=false,words=command=="words"||command=="showWords";
      int pid=activeCloud;
      var session=selectedSession;
-     if(pid!=0&&(session==null||command=="words")){
+     if(pid!=0&&(session==null||words)){
        var state=await Task.Run(()=>ReadCloud(command,pid));
        sent=state!=null&&state.Invoked;
-     }else if(session!=null&&command!="words"){
+     }else if(session!=null&&!words){
        var info=session.GetPlaybackInfo();var c=info.Controls;
        if(Entry.Test)sent=true;
        else if(command=="play"){
@@ -92,7 +92,7 @@ partial class MainWindow {
        else if(command=="next"&&c.IsNextEnabled)sent=await session.TrySkipNextAsync();
      }
      if(Entry.Test)Entry.Trace("DRY MEDIA "+command+" "+sent);
-     if(!sent)Send(new{kind="fail",text=command=="words"?"请在网易云音乐中开启桌面歌词":"播放状态已变化，请再试一次"});
+     if(!sent)Send(new{kind="fail",text=words?"请在网易云音乐中开启桌面歌词":"播放状态已变化，请再试一次"});
      await Task.Delay(220);
    }finally{changingTransport=false;if(!IsDisposed)RefreshPlayer();}
  }

@@ -71,7 +71,7 @@ internal static class MusicBar {
         switch(Name(b)){
           case "pre":prev=b;break;case "next":next=b;break;
           case "play":case "pause":toggle=b;label=Name(b);break;
-          case "lyric":case "lyric_on":lyrics=b;song.Showing=Name(b)=="lyric_on";break;
+          case "lyric":case "lyric_on":lyrics=b;song.Showing=song.Showing||Name(b)=="lyric_on";break;
         }
       }
       if(next==null&&prev==null)continue;
@@ -99,7 +99,8 @@ internal static class MusicBar {
         }
       }catch(COMException){}
       if(action!=null){
-        var hit=action=="play"?toggle:action=="prev"?prev:action=="next"?next:action=="words"?lyrics:null;
+        if(action=="showWords"&&song.Showing){song.Invoked=true;return true;}
+        var hit=action=="play"?toggle:action=="prev"?prev:action=="next"?next:(action=="words"||action=="showWords")?lyrics:null;
         if(hit==null)return true;
         if(!dry)hit.accDoDefaultAction(0);
         song.Invoked=true;

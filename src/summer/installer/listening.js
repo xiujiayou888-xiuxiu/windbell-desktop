@@ -1,16 +1,12 @@
 // The player controls stay independent from the title (details) and artwork (open).
 function listeningPanel({message,layout,go,find,nodes,icon,name,target,glyph}){
- let expanded=false,key='',lines=[],offset=0,lengthHint=0,currentLine=-2;
+ let expanded=false,key='',lines=[],lengthHint=0,currentLine=-2;
  const time=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
  const panel=()=>nodes.get('music')?.querySelector('.lp-inner');
- const pic=glyph('M5 9V5h14v14H9M5 15h6M5 19h2M9 9h6',16);
  const wordsHtml=()=>`<button class="lp-word" data-listen="words" title="桌面歌词" aria-label="桌面歌词">词</button>`;
  const markup=()=>`<span class="lp-rail" hidden><i></i></span><div class="lp-inner" hidden>
   <div class="lp-position"><span></span><span></span></div>
   <div class="lp-verses" aria-live="off"><small></small><b></b><small></small></div>
-  <div class="lp-row"><button data-listen="native">桌面歌词</button><button data-listen="import">${pic} 导入 LRC</button><button data-listen="fold">收起</button></div>
-  <div class="lp-sync" hidden><button data-listen="earlier" title="歌词提前半秒">提前</button><span></span><button data-listen="later" title="歌词延后半秒">延后</button><button data-listen="clear">移除歌词</button></div>
-  <input type="file" accept=".lrc,.txt" hidden>
  </div>`;
  const tray=document.createElement('button');tray.type='button';tray.className='lp-tray';tray.textContent='词';tray.hidden=true;
  wq('.wg-music').append(tray);
@@ -33,7 +29,7 @@ function listeningPanel({message,layout,go,find,nodes,icon,name,target,glyph}){
  function loadLocal(m){
    if(!nativeMode||!expanded||lines.length||!m.title||String(m.player)!=='11'||Date.now()<retryAfter)return;
    tries++;retryAfter=Date.now()+(tries===1?1900:tries===2?5500:30000);
-   post('xw:'+JSON.stringify({op:'lyrics',id:String(++gen),text:m.title,option:m.artist||''}));
+   post('xw:'+JSON.stringify({op:'lyrics',id:String(++gen),text:m.title,option:m.artist||'',seconds:m.duration||0}));
  }
  if(nativeMode)window.chrome.webview.addEventListener('message',e=>{
    const d=e.data,m=device.music;
@@ -45,11 +41,8 @@ function listeningPanel({message,layout,go,find,nodes,icon,name,target,glyph}){
    refresh();
  });
  function resetAuto(){gen++;tries=0;retryAfter=0;automatic=false;received=false;clearTimeout(tick)}
- function clear(){resetAuto();lines=[];lengthHint=0;offset=0;currentLine=-2;
-   const q=panel()?.querySelector('.lp-verses');
-   if(q?.querySelector('input'))q.innerHTML='<small></small><b></b><small></small>';
- }
- function fold(on){expanded=on;clearTimeout(tick);if(on){retryAfter=0;tries=0} const c=nodes.get('music');if(!c)return;const p=panel();
+ function clear(){resetAuto();lines=[];lengthHint=0;currentLine=-2}
+ function fold(on){expanded=on;if(!on)gen++;clearTimeout(tick);if(on){retryAfter=0;tries=0} const c=nodes.get('music');if(!c)return;const p=panel();
    c.classList.toggle('lp-open',on);p.hidden=!on;
    c.querySelector('.ds-track').setAttribute('aria-expanded',String(on));
    c.classList.toggle('ds-mini',!on&&find('music').small);
@@ -73,34 +66,31 @@ function listeningPanel({message,layout,go,find,nodes,icon,name,target,glyph}){
    if(!expanded)return;
    loadLocal(m);
    if(mark!==m){mark=m;anchor=performance.now()}
-   const p=panel(),status=p.querySelector('.lp-position'),ctl=p.querySelector('[data-listen=native]');
-   ctl.hidden=!official;ctl.textContent=vis?'关桌面歌词':'开桌面歌词';
-   p.querySelector('[data-listen=import]').disabled=!ready;
+   const p=panel(),status=p.querySelector('.lp-position');
    status.firstChild.textContent=!ready?'等待播放器':m.transport===false?'已识别曲目':m.playing?'正在播放':'已暂停';
    status.lastChild.textContent=m.duration>0?time(m.position)+' / '+time(m.duration):f>=0?Math.round(f*100)+'%':'';
-   const q=p.querySelector('.lp-verses'),sync=p.querySelector('.lp-sync');sync.hidden=!lines.length||automatic;
-   p.dataset.source=automatic?'netease':lines.length?'local':'waiting';
-   if(automatic){status.firstChild.textContent='网易云同步 · '+(m.playing?'播放中':'已暂停');
-     p.querySelector('[data-listen=import]').title='使用自己的歌词文件代替自动同步';
+   const q=p.querySelector('.lp-verses');
+   p.dataset.source=automatic?'netease':'waiting';
+   if(automatic)status.firstChild.textContent='网易云同步 · '+(m.playing?'播放中':'已暂停');
+   for(const row of q.children){
+     if(official){
+       row.dataset.listen='showWords';row.title='打开网易云桌面歌词';
+       if(row.tagName==='B'){row.setAttribute('role','button');row.tabIndex=0}
+     }else{
+       delete row.dataset.listen;row.title='';row.removeAttribute('role');row.removeAttribute('tabindex');
+     }
    }
-   function say(prev,line,after){if(q.querySelector('input'))q.innerHTML='<small></small><b></b><small></small>';q.firstChild.textContent=prev;q.children[1].textContent=line;q.lastChild.textContent=after}
+   function say(prev,line,after){q.firstChild.textContent=prev;q.children[1].textContent=line;q.lastChild.textContent=after}
    let pos=m.duration>0?m.position:lengthHint>0&&f>=0?lengthHint*f:-1;
    if(pos>=0&&automatic){
      if(m.playing){pos+=Math.min(.95,(performance.now()-anchor)/1000);tick=setTimeout(refresh,150)}
      status.lastChild.textContent=time(Math.min(pos,lengthHint))+' / '+time(lengthHint);
    }
    if(!lines.length){
-     const cloud=String(m.player)==='11';
-     say('',!ready?'先在播放器里选一首歌':cloud?(received?'暂未匹配到这首歌的歌词':'正在同步网易云歌词…'):'导入这首歌的 LRC 文件',
-         !ready?'切歌后会自动更新':cloud?(received?(vis?'等待网易云更新歌词':'可开启桌面歌词后重试'):''):'仅在本次播放期间显示');
+     say('',!ready?'等待播放':official?(vis?'网易云桌面歌词已开启':received?'点击开启桌面歌词':'正在同步歌词…'):'暂无同步歌词','');
    }else{
-     sync.querySelector('span').textContent=(offset>0?'+':'')+offset.toFixed(1)+' 秒';
-     sync.querySelectorAll('button:not([data-listen=clear])').forEach(b=>b.disabled=pos<0);
-     if(pos<0){
-       if(currentLine!==-3){say('缺少时长，请点这里填写',lines[0][1],lines[1]?.[1]||'');currentLine=-3}
-       q.dataset.manual='yes';q.title='填写歌曲总时长，配合播放器进度同步';return;
-     }
-     const t=pos-offset;let i=-1;
+     if(pos<0){say('',lines[0][1],lines[1]?.[1]||'');currentLine=-2;return}
+     const t=pos;let i=-1;
      for(let j=0;j<lines.length&&lines[j][0]<=t;j++)i=j;
      if(currentLine!==i){
        const forward=i>currentLine;
@@ -109,48 +99,30 @@ function listeningPanel({message,layout,go,find,nodes,icon,name,target,glyph}){
        currentLine=i
      }
    }
-   delete q.dataset.manual;q.title='';
  }
- function choose(c,p){
-    const input=p.querySelector('input[type=file]'),before=key;
-    input.onchange=async()=>{
-      const file=input.files?.[0];input.value='';if(!file)return;
-      if(!/\.(lrc|txt)$/i.test(file.name)||file.size>262144){message('请选择 256 KB 以内的 LRC 或带时间标签的 TXT');return}
-      try{
-       const buf=await file.arrayBuffer();if(before!==key||!p.isConnected)return;
-       let lrc=new TextDecoder().decode(buf);
-       if(lrc.includes('\ufffd'))lrc=new TextDecoder('gb18030').decode(buf);
-       const pack=parseLyrics(lrc),data=pack.data;
-       if(!data.length){message('文件里没有 [00:00.00] 这样的歌词时间标签');return}
-       clear();lines=data;lengthHint=pack.length;
-       refresh();
-      }catch{message('无法读取这个歌词文件')}
-    };
-    input.click();
+ function openWords(){
+   if(!device.music.nativeWords)return;
+   retryAfter=Date.now()+900;tries=0;
+   if(!device.music.wordsVisible)post('media:showWords');
+   clearTimeout(tick);tick=setTimeout(refresh,1000);
  }
+ document.addEventListener('click',e=>{
+   if(!expanded||e.target.closest('button,input,textarea,select,a,[role=button],[data-slot],[data-listen],#ds-pop,.ds-card'))return;
+   fold(false);
+ },true);
+ document.addEventListener('keydown',e=>{
+   if(!expanded||!e.target.closest('.lp-verses b[data-listen]')||!['Enter',' '].includes(e.key))return;
+   e.preventDefault();e.stopPropagation();openWords();
+ },true);
  function click(c,e){
-   const cmd=e.target.closest('[data-listen]')?.dataset.listen;
-   if(c.kind!=='music'||!cmd&&!e.target.closest('.lp-inner'))return false;
-   const p=panel(),m=device.music;
-   if(cmd==='words'||cmd==='native'){
-     if(m.nativeWords){retryAfter=Date.now()+1200;tries=0;post('media:words')}else if(m.status==='ready')fold(!expanded);else go(c);
-   }else if(cmd==='fold')fold(false);
-   else if(cmd==='track'){if(m.status==='ready'||expanded)fold(!expanded);else go(c)}
-   else if(cmd==='import'){choose(c,p);return true}
-   else if(cmd==='earlier'||cmd==='later')offset=Math.min(45,Math.max(-45,offset+(cmd==='earlier'?-0.5:0.5)));
-   else if(cmd==='clear')clear();
-   else if(cmd!=='duration'&&e.target.closest('[data-manual=yes]')){
-     const q=p.querySelector('.lp-verses');
-     if(q.querySelector('input'))return true;
-     q.innerHTML='<small>歌曲总时长</small><div><input type="text" maxlength="6" placeholder="例如 04:15" aria-label="歌曲总时长"><button data-listen="duration">确定</button></div><small>用于同步本地歌词</small>';
-     const inp=q.querySelector('input');inp.focus();inp.onkeydown=ev=>{if(ev.key==='Enter')q.querySelector('button').click()};return true;
-   }
-   if(cmd==='duration'){
-     const v=p.querySelector('.lp-verses input')?.value?.trim().match(/^(\d{1,3}):([0-5]\d)$/);
-     if(!v||!(+v[1]||+v[2])){message('时长请填 分:秒');return true}
-     lengthHint=Number(v[1])*60+Number(v[2]);currentLine=-2;
-     p.querySelector('.lp-verses').innerHTML='<small></small><b></b><small></small>';
-   }
+   if(c.kind!=='music')return false;
+   const cmd=e.target.closest('[data-listen]')?.dataset.listen,m=device.music;
+   if(cmd==='words'){
+     if(m.nativeWords){retryAfter=Date.now()+900;tries=0;post('media:words')}else if(m.status==='ready')fold(!expanded);else go(c);
+   }else if(cmd==='track'){if(m.status==='ready'||expanded)fold(!expanded);else go(c)}
+   else if(cmd==='showWords'){openWords();return true}
+   else if(expanded&&!e.target.closest('button,[data-act],input,a'))fold(false);
+   else return false;
    refresh();return true;
  }
  return {markup,wordsHtml,click,refresh,isOpen:()=>expanded,collapse:()=>{expanded=false;clearTimeout(tick)}};

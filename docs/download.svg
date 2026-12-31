@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="312" height="58" viewBox="0 0 312 58">
+  <rect width="312" height="58" rx="13" fill="#1758bf"/>
+  <path d="M31 17v16m-7-7 7 7 7-7m-17 8v5h20v-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="white" font-family="Segoe UI,Microsoft YaHei,sans-serif">
+    <text x="57" y="36" font-size="19" font-weight="600">下载安装包</text>
+    <path stroke="#8db8ff" d="M170 18v22"/>
+    <text x="187" y="35" font-size="16">Windows x64</text>
+  </g>
+</svg>

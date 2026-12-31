@@ -66,7 +66,7 @@ internal static class DeskApps {
 }
 
 partial class MainWindow {
- sealed class WidgetRequest {public string op{get;set;}public string id{get;set;}public string text{get;set;}public string option{get;set;}}
+ sealed class WidgetRequest {public double seconds{get;set;}public string op{get;set;}public string id{get;set;}public string text{get;set;}public string option{get;set;}}
  bool changingLevel;
  string repoFolder;
  bool pathDialog;
@@ -108,7 +108,8 @@ partial class MainWindow {
    bool ok=false;string label="";
    if(q.op=="weather"||q.op=="cities"){if(val.Length<=48)await SkyRequest(q.op,id,val);return;}
    if(q.op=="selectApp"){SelectApp();return;}
-   if(q.op=="lyrics"){await SyncWords(val,option,id);return;}
+   if(q.op=="island"){await ReadNotices(id,val,option=="preview");return;}
+   if(q.op=="lyrics"){await SyncWords(val,option,id,q.seconds);return;}
    switch(q.op){
     case "volume":
      int volume;

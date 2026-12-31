@@ -112,11 +112,11 @@ js=js.replace("folder:'素材库'","folder:'图片'");
  const extraMap='Object.assign(nicks,'+JSON.stringify(extensions)+');widgetMap.push(...'+JSON.stringify(Object.keys(extensions))+');';
  if(!js.includes('let pins=[12,29,20,'))throw Error('Pin loader changed');
  js=js.replace('let pins=[12,29,20,',extraMap+'\nlet pins=[12,29,20,');
- js+='\n;'+get('../summer/installer/listening.js');
+ js+='\n;'+get('../summer/installer/agenda.js')+'\n;'+get('../summer/installer/listening.js');
  js+='\n;'+get('../summer/installer/phone.js');
  js+='\n;'+get('../summer/installer/inline.js')+'\n;'+get('../summer/installer/adaptive.js');
  js+='\n;'+get('../summer/installer/studio.js')+'\n;'+get('../summer/installer/cards.js');
- css+='\n'+get('../summer/installer/cards.css')+'\n'+get('../summer/installer/listening.css')+'\n'+get('../summer/installer/phone.css')+'\n'+get('../summer/installer/adaptive.css')+'\n'+get('../summer/installer/studio.css')+'\n'+get('../summer/installer/inline.css')+'\n'+get('../summer/installer/player.css');
+ css+='\n'+get('../summer/installer/cards.css')+'\n'+get('../summer/installer/listening.css')+'\n'+get('../summer/installer/phone.css')+'\n'+get('../summer/installer/adaptive.css')+'\n'+get('../summer/installer/studio.css')+'\n'+get('../summer/installer/inline.css')+'\n'+get('../summer/installer/player.css')+'\n'+get('../summer/installer/agenda.css');
 }
 js+='\n;'+get('../summer/prism/start.js');
 js=js.replaceAll('山海','风铃岛').replaceAll('山形','风铃');

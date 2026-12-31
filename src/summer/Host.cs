@@ -85,6 +85,7 @@ class LocalApps {
 
   targets.Add("bin","shell:RecycleBinFolder");
   targets.Add("codex",@"shell:AppsFolder\OpenAI.Codex_2p2nqsd0c76g0!App");
+  if(!Entry.Test)AppWindows.Warm(targets.Values);
  }
  static readonly string[] allowed={".docx",".xlsx",".pptx",".txt",".pdf",".md"};
  static bool SafeDoc(string path) {
@@ -118,6 +119,7 @@ class LocalApps {
   bool explorer=target.StartsWith("shell:");
   if(!explorer&&target!="ms-settings:sound"&&target!="ms-settings:network-status"&&target!="ms-settings:powersleep"&&!File.Exists(target)&&!Directory.Exists(target))return false;
   if(Entry.Test){Entry.Trace("DRY OPEN "+id);return true;}
+  if(AppWindows.Activate(target))return true;
   ProcessStartInfo psi=explorer?new ProcessStartInfo(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows),"explorer.exe"),target):new ProcessStartInfo(target);
   psi.UseShellExecute=true;Process.Start(psi);return true;
  }
@@ -325,7 +327,7 @@ partial class MainWindow:Form {
     if(ok&&edgeSide!=0&&!edgePinned)Retract();
 
    }
-      if(m=="media:next"||m=="media:prev"||m=="media:play"||m=="media:words")await ChangePlayer(m.Substring(6));
+      if(m=="media:next"||m=="media:prev"||m=="media:play"||m=="media:words"||m=="media:showWords")await ChangePlayer(m.Substring(6));
 
   }catch(Exception ex){if(Entry.Test)Entry.Trace("MESSAGE ERROR "+ex.Message);Send(new{kind="fail",text="未能完成，请检查应用或文件是否仍在原位"});}
  }

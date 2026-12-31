@@ -4,7 +4,7 @@ function phoneCards({types,known,permitted,name,icon,find,nodes,layer,storageRea
  const defs=[
  ['tasks','待办清单','本地添加、勾选和复制任务','todo','办公',332,238,286,182],
  ['jot','灵感随记','本地草稿，可在 Obsidian 新建',35,'办公',330,202,288,158],
- ['month','飞书日历','选日期和时间，打开日程创建页',6,'办公',325,346,294,190],
+ ['month','日历与行程','按日期添加行程和待办，也可在飞书新建',6,'办公',325,346,294,190],
  ['search','浏览器搜索','切换搜索引擎，在浏览器中搜索',29,'日常',358,152,298,112,0,[29,'edge']],
  ['imagine','即梦灵感板','搭配画风、光线和比例，复制提示词',8,'创作',350,221,300,188],
  ['clips','剪映草稿','查看本地草稿，定位文件夹',9,'创作',342,226,292,162,256],
@@ -79,6 +79,7 @@ function phoneCards({types,known,permitted,name,icon,find,nodes,layer,storageRea
  const renderers={},handlers={},patchers={};
  const body=k=>nodes.get(k)?.querySelector('.ph-body');
  function draw(k){
+    if(k==='month'&&agenda.active())return;
     const c=find(k),el=body(k);if(!c||!el||!renderers[k])return;
     const old=el.querySelector('.ph-list')?.scrollTop||0;
     el.innerHTML=renderers[k](state(k),c);const list=el.querySelector('.ph-list');if(list)list.scrollTop=old;
@@ -94,13 +95,13 @@ function phoneCards({types,known,permitted,name,icon,find,nodes,layer,storageRea
  const summary=()=>'<b class="ph-readout"></b>';
  const compose=(ph,s)=>row(input('draft',ph,s.draft||'',70),btn('add',plus,'ph-primary ph-icon','添加'));
  function list(s,k){
-    return '<div class="ph-list">'+(s.items?.map((q,i)=>row(btn('check:'+i,q.done?'✓':'','ph-check'+(q.done?' done':''),q.done?'恢复':'完成'),btn('entry:'+i,escape(q.text),'ph-fill ph-line'+(q.done?' done':''),k==='tasks'?'复制内容':'复制片名并打开应用'),btn('drop:'+i,'×','ph-icon ph-delete','移除'))).join('')||hint(k==='tasks'?'写下一件今天想完成的事':'记下片名，点击片名复制并打开应用'))+'</div>';
+    return '<div class="ph-list">'+(s.items?.map((q,i)=>row(btn('check:'+i,q.done?'✓':'','ph-check'+(q.done?' done':''),q.done?'恢复':'完成'),btn('entry:'+i,escape((k==='tasks'&&q.date&&q.date!==agenda.key(new Date())?q.date.slice(5)+' · ':'')+q.text),'ph-fill ph-line'+(q.done?' done':''),k==='tasks'?'复制内容':'复制片名并打开应用'),btn('drop:'+i,'×','ph-icon ph-delete','移除'))).join('')||hint(k==='tasks'?'写下一件今天想完成的事':'记下片名，点击片名复制并打开应用'))+'</div>';
  }
  renderers.tasks=s=>{const n=s.items?.length||0,d=s.items?.filter(x=>x.done).length||0;return row('<b class="ph-fill">本地待办　'+d+' / '+n+'</b>',btn('copy','复制未完成'))+'<div class="ph-bar"><i style="width:'+(n?100*d/n:0)+'%"></i></div>'+list(s,'tasks')+compose('添加待办，回车确认',s)};
  renderers.films=(s,c)=>choose(c)+list(s,'films')+compose('添加想看的片名',s);
  handlers.tasks=handlers.films=(s,c,a,i)=>{
    const items=s.items||(s.items=[]),v=items[i];
-   if(a==='add'){if(!s.draft?.trim())return false;if(items.length>=50){message('已记 50 项，请先移除部分内容');return false}items.unshift({text:s.draft.trim(),done:false});s.draft=''}
+   if(a==='add'){if(!s.draft?.trim())return false;if(items.length>=50){message('已记 50 项，请先移除部分内容');return false}items.unshift({text:s.draft.trim(),done:false,...(c.kind==='tasks'?{date:agenda.key(new Date())}:{})});s.draft=''}
    if(a==='check'&&v)v.done=!v.done;
    if(a==='drop'&&v)items.splice(i,1);
    if(a==='entry'&&v){copy(v.text,c.kind==='films'?c.app:null);return false}
@@ -113,18 +114,23 @@ function phoneCards({types,known,permitted,name,icon,find,nodes,layer,storageRea
  renderers.imagine=s=>input('subject','想画什么？',s.subject,220)+row(select('genre',genres,s.genre||0),select('light',lights,s.light||0))+segments('aspect',aspects,s.aspect||0)+row(btn('random','换个组合'),primary('send','复制并打开即梦'));
  handlers.imagine=(s,c,a)=>{if(a==='random'){s.genre=((s.genre||0)+1+Math.floor(4*Math.random()))%5;s.light=((s.light||0)+2)%5;return}if(s.subject?.trim())copy([s.subject.trim(),genres[s.genre||0],lights[s.light||0],'画幅 '+aspects[s.aspect||0]].join('，'),c.app);else message('请先写下画面主体');return false};
 
+ const agenda=deskAgenda({layer,state,persist,draw,escape,glyph,message,body});
  const monthDate=s=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth()+(s.month||0),1)};
  renderers.month=(s,c)=>{
    const d=monthDate(s),now=new Date(),start=(d.getDay()+6)%7,year=d.getFullYear(),month=d.getMonth()+1,end=new Date(year,month,0).getDate(),day=Math.min(s.day||now.getDate(),end);
    const cells=Array.from({length:c.small?7:42},(_,j)=>{
      const k=j+1-start+(c.small?Math.floor((day+start-1)/7)*7:0);
-     return k<1||k>end?'<span></span>':btn('day:'+k,k,(day===k?'on ':'')+(!s.month&&k===now.getDate()?'today':''));
+     return k<1||k>end?'<span></span>':btn('day:'+k,k,(day===k?'on ':'')+(!s.month&&k===now.getDate()?'today ':'')+(agenda.marked(agenda.key(new Date(year,month-1,k)))?'has-plan':''));
    });
    return row(btn('month:-1',back,'ph-icon','上个月'),'<b class="ph-fill">'+year+'年 '+month+'月</b>',btn('today','今天'),btn('month:1',next,'ph-icon','下个月'))+
     '<div class="ph-calendar">'+[...'一二三四五六日'].map(t=>'<span>'+t+'</span>').join('')+cells.join('')+'</div>'+
-    row(input('hour','开始时间',s.hour||'10:00',5,'time'),primary('schedule','飞书新建日程'));
+    row(input('hour','开始时间',s.hour||'10:00',5,'time'),primary('plan','＋ 安排'),btn('schedule','飞书新建'));
  };
  handlers.month=(s,c,a,i)=>{if(a==='month'){s.month=clamp((s.month||0)+Number(i),-120,120);s.day=1}if(a==='today'){s.month=0;s.day=null}if(a==='day')s.day=+i;
+   if(a==='plan'||a==='day'){
+     const d=monthDate(s),last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+     d.setDate(Math.min(s.day||new Date().getDate(),last));agenda.open(agenda.key(d),s.hour);
+   }
    if(a==='schedule'){const d=monthDate(s),values=(s.hour||'10:00').split(':');d.setDate(s.day||new Date().getDate());d.setHours(+values[0],+values[1],0,0);send('calendar','',Math.floor(+d/1000));return false}};
  renderers.writer=s=>area('text','粘贴稿件，统计字数与口播时长',s.text,7800)+row(summary(),select('speed',speeds.map(n=>n+' 字/分'),s.speed??1))+row(btn('copy','复制统计'),primary('send','复制并打开 Word'));
  patchers.writer=(s,el)=>{const n=[...(s.text||'').replace(/\s+/g,'')].length;txt(el,'.ph-readout',n+' 字 · '+time(Math.ceil(n*60/speeds[s.speed??1])))};
@@ -279,6 +285,7 @@ function phoneCards({types,known,permitted,name,icon,find,nodes,layer,storageRea
    else if(handlers[k]?.(s,c,a,i)===false)return true;
    if(['tasks','films','jot','palette','zones','looks','marker','slides','photos','sizes','frames','calc','convert'].includes(k))persist(k);
    draw(k);
+   if(k==='tasks'){agenda.changed();draw('month')}
    if(a==='add')$(body(k),'draft')?.focus();
    return true;
  }
@@ -313,7 +320,7 @@ function phoneCards({types,known,permitted,name,icon,find,nodes,layer,storageRea
     if(e.key===albumKey){photos=null;draw('photos');return}
     for(const [k] of defs)if(e.key===keyOf(k)){
       const el=body(k);if(el?.contains(document.activeElement)&&document.activeElement.matches('input,textarea'))return;
-      cache.delete(k);draw(k);return;
+      cache.delete(k);draw(k);if(k==='tasks'){agenda.changed();draw('month')}return;
     }
  });
  function example(c,el){
@@ -347,6 +354,6 @@ function phoneCards({types,known,permitted,name,icon,find,nodes,layer,storageRea
    }finally{if(sample[k])data[k]=real}
    skin(c,el)
  }
- return {example,sync,feeds,click,receive,skin,skinMenu,sections,sceneChange};
+ return {agenda,example,sync,feeds,click,receive,skin,skinMenu,sections,sceneChange};
 }
 

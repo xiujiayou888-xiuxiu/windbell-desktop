@@ -6,6 +6,21 @@ Windows 上的交互桌面。用蜂窝、像素背包或风筝线切换应用组
 
 **Windows x64 · C# / WinForms / WebView2 · MIT**
 
+[![下载风铃岛桌面 Windows x64 安装包](docs/download.svg)](https://github.com/xiujiayou888-xiuxiu/windbell-desktop/releases/latest/download/Windbell-Desktop-Setup-x64.exe)
+
+[直接下载 Windows 安装包（.exe）](https://github.com/xiujiayou888-xiuxiu/windbell-desktop/releases/latest/download/Windbell-Desktop-Setup-x64.exe) · [版本说明和 SHA-256 校验值](https://github.com/xiujiayou888-xiuxiu/windbell-desktop/releases/latest)
+
+下载后双击安装，无需编译。支持 Windows 10（1809 及以上）和 Windows 11 x64。安装程序会检查 .NET Framework 4.8 和 WebView2。安装包尚未签名，Windows 可能会提示发布者未知。
+
+社区版提供 90 套布局和 33 类组件，默认使用山景背景和文字图标。下方实录中的个人壁纸包和第三方图标未随包分发。右键托盘里的风铃图标可恢复系统桌面。
+
+## 安装后先试这几项
+
+- **灵动岛**　点击桌面顶部的胶囊，打开「显示设置」。可选择 Windows 通知、微信、QQ、飞书、其他应用、正在播放和专注计时。通知和正文预览默认关闭。只显示启用后进入 Windows 通知中心的新通知，不读取聊天记录。清空灵动岛不会删除系统通知。
+- **日历与行程**　在桌面组件中添加「日历与行程」，点日期，选择「行程」或「待办」。点击已有事项可修改，待办完成后可勾选。本地记录与「待办清单」共享，飞书新建是独立入口。
+- **组件设置**　点六个小圆点打开设置，按住拖动可移动位置。点主题自动显示的小钟也可以调大小和背景透明度。
+- **音乐**　点歌名展开歌词，点空白收起。支持从本机可读的网易云缓存匹配歌词。播放器支持时，点击歌词可直接开启网易云桌面歌词。
+
 ## 桌面实录
 
 ### 主题切换 · 30 秒
@@ -41,7 +56,7 @@ https://github.com/user-attachments/assets/356aea07-ab98-4c04-8a65-2d3068141752
 
 </details>
 
-## 先看效果
+## 开发者预览（可选）
 
 需要 Node.js 20 或更新版本。项目只使用 Node 内置模块。克隆后在仓库根目录执行以下命令，在浏览器里打开生成的 `src/summer/installer/build/app.html` 即可试用主题。
 
@@ -51,9 +66,11 @@ cd windbell-desktop
 node src/summer/build.cjs
 ```
 
-浏览器预览不会启动本机软件。要将界面挂到 Windows 桌面、连接媒体会话或打开应用，请构建下方的原生版。
+浏览器预览不会启动本机软件。要将界面挂到 Windows 桌面、连接媒体会话或打开应用，请使用页首的 Windows 安装包。
 
-## 构建 Windows 应用
+## 构建 Windows 应用（可选）
+
+如需制作可分发的安装程序，请参阅[社区版打包说明](packaging/)。
 
 使用 Windows 10/11 x64、.NET Framework 4.8、带 Windows.winmd 的 Windows SDK、Node.js 和 [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。推荐用 Windows PowerShell 5.1 的 STA 模式。
 
@@ -88,6 +105,7 @@ powershell.exe -NoProfile -STA -File .\build.ps1
 python -m pip install playwright
 python -m playwright install chromium
 python tests/themes.py
+python tests/widgets.py
 ```
 
 原生版可在独立空目录启动程序并传入 `--check-ui`，检查托盘、抽屉和组件，应用启动使用模拟操作。测试目录会产生临时配置、日志与截图，请勿提交。针对特定视频素材的内部测试需要相应的本地资源。

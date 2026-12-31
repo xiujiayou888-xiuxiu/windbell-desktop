@@ -166,11 +166,15 @@
 .ds-card[data-kind=clock].ds-mini .ds-week{display:none}
 .ds-scale{display:flex;align-items:center;justify-content:space-between;padding:3px 8px;font-size:14px}
 #ds-pop .ds-scale button{padding:0 6px;height:29px;justify-content:center;font-size:14px}
-#desk-time{position:absolute;display:flex;gap:15px;align-items:center;box-sizing:border-box;width:238px;height:82px;padding:0 21px;border-radius:var(--silhouette);color:white;box-shadow:0 5px 22px #01092524;background:linear-gradient(119deg,color-mix(in srgb,var(--sky) 22%,#141d32),#111927dc);border:1px solid #ffffff50;pointer-events:none;font:550 39px/1 "Segoe UI Variable Display","Segoe UI",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-1px;white-space:nowrap}
+#desk-time{position:absolute;display:flex;gap:15px;align-items:center;box-sizing:border-box;width:238px;height:82px;padding:0 21px;border-radius:var(--silhouette);color:white;--clock-bg:linear-gradient(119deg,color-mix(in srgb,var(--sky) 22%,#141d32),#111927dc);border:1px solid transparent;pointer-events:auto;cursor:pointer;transform-origin:top left;isolation:isolate;font:550 39px/1 "Segoe UI Variable Display","Segoe UI",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-1px;white-space:nowrap}
 #desk-time small{border-left:1px solid #ffffff50;padding-left:12px;color:#fff;font:500 13px/1.55 "Microsoft YaHei UI";letter-spacing:0}
+#desk-time::before{content:"";position:absolute;inset:-1px;border-radius:inherit;z-index:-1;background:var(--clock-bg);opacity:var(--fill-opacity);box-shadow:0 5px 22px #01092524;border:1px solid #ffffff50}
+#desk-time.sh-ghost{text-shadow:0 1px 4px #15182a99}
+#desk-time>span{position:absolute;right:4px;top:calc(50% - 12px);display:flex;transform:rotate(90deg);opacity:0}
+#desk-time:is(:hover,:focus-visible)>span{opacity:.86}
 #desk-time[hidden]{display:none}
 #desk-time:is([data-cut=prism],[data-cut=bevel],[data-cut=pixel],[data-cut=radio]){font-family:Consolas,monospace;color:var(--sky)}
-#desk-time:is([data-cut=print],[data-cut=scroll],[data-cut=leaf]){font:italic 43px/1 Georgia;background:linear-gradient(127deg,#fffef9,#f7eddfef);color:#30221d}
+#desk-time:is([data-cut=print],[data-cut=scroll],[data-cut=leaf]){font:italic 43px/1 Georgia;--clock-bg:linear-gradient(127deg,#fffef9,#f7eddfef);color:#30221d}
 #desk-time:is([data-cut=print],[data-cut=scroll],[data-cut=leaf]) small{color:#453427;border-left-color:#36232044}
 
 .ds-card [data-act=resize]{position:absolute;right:6px;bottom:5px;z-index:9;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#111c34dc;color:white;cursor:nwse-resize;opacity:0;pointer-events:none}

@@ -19,6 +19,11 @@ internal static class LocalLyrics {
  [DllImport("winsqlite3.dll",CallingConvention=CallingConvention.Cdecl)]static extern int sqlite3_close(IntPtr db);
  static readonly string home=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"NetEase","CloudMusic");
  static string Tight(string s){return Regex.Replace((s??"").Normalize().ToLowerInvariant(),@"[^\p{L}\p{Nd}]","");}
+ internal static bool SameTrack(string a,string b,string title,string artist){
+   if(Tight(a).Length==0||Tight(a)!=Tight(title))return false;
+   var people=artist.Split('/','&','、',',','，').Select(Tight).Where(n=>n.Length>=2);
+   return Tight(b)==Tight(artist)||b.Split('/','&','、',',','，').Select(Tight).Intersect(people).Any();
+ }
  static bool Real(string f){return (File.GetAttributes(f)&FileAttributes.ReparsePoint)==0;}
  internal static string Picture(string title,string artist){
    string pic;Lookup(title,artist,out pic);return pic;
@@ -72,12 +77,17 @@ internal static class LocalLyrics {
       if(!raw.StartsWith("{")||!raw.Contains("\"lrc\"")||!raw.Contains("\"lyric\""))continue;
       var d=json.Deserialize<Data>(raw);if(d==null||d.lrc==null||String.IsNullOrWhiteSpace(d.lrc.lyric))continue;
       string lyrics=d.lrc.lyric;
+      var tag=Regex.Match(lyrics,@"(?im)^\[ti:([^\]]+)\]");
+      if(tag.Success&&Tight(tag.Groups[1].Value)!=Tight(title))continue;
       var times=stamp.Matches(lyrics).Cast<Match>().Select(m=>60*int.Parse(m.Groups[1].Value)+int.Parse(m.Groups[2].Value)).ToArray();
       if(times.Length<2||times.Last()>length+4||times.Last()<length*.50)continue;
       string symbols=Tight(lyrics);
       bool artistOK=people.Any(n=>symbols.Contains(n)),titleOK=track.Length>=2&&symbols.Contains(track);
       bool justWritten=started!=DateTime.MinValue&&file.LastWriteTimeUtc>=started.AddSeconds(-2)&&file.LastWriteTimeUtc<=started.AddSeconds(12);
-      int score=artistOK&&titleOK?6:justWritten&&(artistOK||titleOK)&&Math.Abs(length-times.Last())<34?4:0;
+      // Some cached tracks have artist credits and a final timestamp but no title.
+      // Require a unique close match. A tie between different texts remains unresolved.
+      bool nearEnd=times.Length>=10&&length>=60&&Math.Abs(length-times.Last())<=2;
+      int score=artistOK&&titleOK?6:artistOK&&nearEnd?5:justWritten&&(artistOK||titleOK)&&Math.Abs(length-times.Last())<34?4:0;
       if(score==0||score<high)continue;
       if(score==high&&lyrics!=best){best="";continue;}
       best=lyrics;high=score;
@@ -88,13 +98,13 @@ internal static class LocalLyrics {
 }
 partial class MainWindow {
  int lyricRequest;
- async Task SyncWords(string title,string artist,string token){
+ async Task SyncWords(string title,string artist,string token,double duration){
   if(!WantsMusic||title.Length>240||artist.Length>230||!System.Text.RegularExpressions.Regex.IsMatch(token,@"^\d{1,16}$"))return;
   int seq=++lyricRequest;
   var value=await Task.Run(()=>{
    var s=ReadCloud();
-   if(s==null||s.Title!=title||s.Artist!=artist)return null;
-   double seconds=LocalLyrics.Duration(title,artist);
+   if(s==null||!LocalLyrics.SameTrack(s.Title,s.Artist,title,artist))return null;
+   double seconds=duration>2&&duration<86400?duration:LocalLyrics.Duration(title,artist);
    var words=LocalLyrics.Select(title,artist,seconds,s.Started);
    return new {seconds,words};
   });
