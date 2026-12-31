@@ -8,9 +8,21 @@ Windows 上的交互桌面。用蜂窝、像素背包或风筝线切换应用组
 
 ## 桌面实录
 
-| [主题切换 · 30 秒](https://github.com/xiujiayou888-xiuxiu/windbell-desktop/raw/refs/heads/main/docs/showcase/themes.mp4) | [壁纸混搭 · 19 秒](https://github.com/xiujiayou888-xiuxiu/windbell-desktop/raw/refs/heads/main/docs/showcase/wallpapers.mp4) |
-| --- | --- |
-| 在桌面上切换海边列车、雪夜小屋和天灯等主题 | 保留应用布局，预览不同壁纸与组件的搭配 |
+### 主题切换 · 30 秒
+
+在桌面上切换海边列车、雪夜小屋和天灯等主题。
+
+https://github.com/user-attachments/assets/7fada2a0-e431-4910-b595-7e4d303cd08c
+
+### 壁纸混搭 · 19 秒
+
+保留应用布局，预览不同壁纸与组件的搭配。
+
+https://github.com/user-attachments/assets/356aea07-ab98-4c04-8a65-2d3068141752
+
+下载 2560 × 1600 原片　[主题切换](https://github.com/xiujiayou888-xiuxiu/windbell-desktop/raw/refs/heads/main/docs/showcase/themes.mp4) · [壁纸混搭](https://github.com/xiujiayou888-xiuxiu/windbell-desktop/raw/refs/heads/main/docs/showcase/wallpapers.mp4)
+
+## 桌面截图
 
 ![海边列车主题，沿线路切换应用分类，右侧显示天气和音乐](docs/showcase/coastal-train.png)
 
