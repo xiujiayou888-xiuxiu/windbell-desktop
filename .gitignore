@@ -7,6 +7,8 @@ qa/
 *.dll
 *.nupkg
 *.mp4
+!/docs/showcase/themes.mp4
+!/docs/showcase/wallpapers.mp4
 *.webp
 *.lnk
 *.pass

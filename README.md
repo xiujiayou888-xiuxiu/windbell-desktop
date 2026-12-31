@@ -6,11 +6,28 @@ Windows 上的交互桌面。用蜂窝、像素背包或风筝线切换应用组
 
 **Windows x64 · C# / WinForms / WebView2 · MIT**
 
+## 桌面实录
+
+| [主题切换 · 30 秒](https://github.com/xiujiayou888-xiuxiu/windbell-desktop/raw/refs/heads/main/docs/showcase/themes.mp4) | [壁纸混搭 · 19 秒](https://github.com/xiujiayou888-xiuxiu/windbell-desktop/raw/refs/heads/main/docs/showcase/wallpapers.mp4) |
+| --- | --- |
+| 在桌面上切换海边列车、雪夜小屋和天灯等主题 | 保留应用布局，预览不同壁纸与组件的搭配 |
+
+![海边列车主题，沿线路切换应用分类，右侧显示天气和音乐](docs/showcase/coastal-train.png)
+
+![冰晶主题，两排应用图标搭配时间、天气和音乐组件](docs/showcase/crystal.png)
+
+以上是使用自选壁纸和本机应用图标的 Windows 桌面实录。[查看两张原图和两段 MP4](docs/showcase/)。
+
+<details>
+<summary>查看开源版默认效果（自带山景和字母图标）</summary>
+
 ![冰晶布局与音乐卡片](docs/desktop.png)
 
 | 像素背包 | 风筝线 |
 | --- | --- |
 | ![像素背包](docs/pixel.png) | ![风筝线](docs/kite.png) |
+
+</details>
 
 ## 先看效果
 
@@ -38,7 +55,7 @@ powershell.exe -NoProfile -STA -File .\build.ps1
 ## 定制桌面
 
 - 右上角的风铃切换主题，文件夹管理应用分类，四格按钮管理组件。可从本机选择应用或快捷方式。预设应用名是示例，电脑上没有对应软件时可手动替换。
-- 开源版包含 90 套布局、33 类组件和 145 个壁纸位置。默认使用代码绘制的山景和光点，应用图标用字母或汉字标识。截图来自无个人配置的预览模式。原版壁纸、视频、第三方图标和个人应用清单不在仓库内。
+- 开源版包含 90 套布局、33 类组件和 145 个壁纸位置。默认使用代码绘制的山景和光点，应用图标用字母或汉字标识。桌面实录仅作展示，构建时不包含实录中的壁纸包、第三方应用图标或个人配置。
 - 在仓库根目录创建 `assets`，例如放入 `assets/116.webp` 和 `assets/116.mp4`，重新构建后即可在第 61 套布局查看。图片支持编号 1–145，视频支持 1、57、58、59、85、86–145，单个文件上限 160,000,000 字节。请使用自己有权使用的素材。修改素材后重新构建，复制程序时注意旧视频可能仍在本地输出目录中。
 - 天气可以用 Windows 定位或手动搜索。可选的本地城市索引为 UTF-8 文件 `assets/towns.tsv`，不带表头，每行按地点、省、市、纬度、经度排列，用制表符分隔。无匹配时在线检索。
 
