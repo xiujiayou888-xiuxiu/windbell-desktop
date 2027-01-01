@@ -2,19 +2,25 @@
 
 # 风铃岛桌面 · Windbell Desktop
 
-Windows 上的交互桌面。用蜂窝、像素背包或风筝线切换应用组，把天气、音乐、时钟和待办放在壁纸上。支持触边展开抽屉、调整组件尺寸和透明度，以及在不同布局间切换。
-
-**Windows x64 · C# / WinForms / WebView2 · 源码公开 · 个人免费 · 未经授权禁止商用**
-
-> 自 v1.6.2 起，软件和原创代码适用[非商业使用许可](LICENSE)。未经权利人书面授权，禁止转卖、换皮收费、收费代装、商业捆绑及其他商业使用。
+## 第一次使用？请下载 Windows 安装包
 
 [![下载风铃岛桌面 Windows x64 安装包](docs/download.svg)](https://github.com/xiujiayou888-xiuxiu/windbell-desktop/releases/latest/download/Windbell-Desktop-Setup-x64.exe)
 
-[直接下载 Windows 安装包（.exe）](https://github.com/xiujiayou888-xiuxiu/windbell-desktop/releases/latest/download/Windbell-Desktop-Setup-x64.exe) · [版本说明和 SHA-256 校验值](https://github.com/xiujiayou888-xiuxiu/windbell-desktop/releases/latest)
+**[下载 Windbell-Desktop-Setup-x64.exe](https://github.com/xiujiayou888-xiuxiu/windbell-desktop/releases/latest/download/Windbell-Desktop-Setup-x64.exe)** · 约 62.6 MiB · Windows 10（1809 及以上）/ Windows 11 x64 · [版本说明和校验值](https://github.com/xiujiayou888-xiuxiu/windbell-desktop/releases/latest)
 
-下载后双击安装，无需编译。支持 Windows 10（1809 及以上）和 Windows 11 x64。安装程序会检查 .NET Framework 4.8 和 WebView2。安装包尚未签名，Windows 可能会提示发布者未知。
+> [!IMPORTANT]
+> **安装软件请选择上面的 .exe 文件。** GitHub 的 `Code → Download ZIP` 和 `Source code` 提供开发源码，不含可直接安装的程序和配套动态壁纸原片。已经下载 ZIP？无需解压或编译，点上面的安装包即可。
 
-**90 套桌面布局 · 148 张壁纸 · 33 类组件**。1.6.2 安装包约 62.6 MiB，内置《夏海慢车》《一起看流星》《蚀海金泪》三张动态壁纸。右键托盘里的风铃图标可恢复系统桌面。
+1. **双击安装**。安装包内置《夏海慢车》《一起看流星》《蚀海金泪》3 张动态壁纸，安装后即可离线使用。
+2. **按 B 挑壁纸**。全部 148 张都能离线看预览，其余 145 张选中后点「下载」，再点「应用搭配」。
+
+安装程序会检查 .NET Framework 4.8 和 WebView2。安装包尚未签名，Windows 可能会提示发布者未知。要恢复系统桌面，右键托盘里的风铃图标即可。
+
+**90 套桌面布局 · 148 张壁纸 · 33 类组件**
+
+Windows 上的交互桌面。用蜂窝、像素背包或风筝线切换应用组，把天气、音乐、时钟和待办放在壁纸上。支持触边展开抽屉、调整组件尺寸和透明度，以及在不同布局间切换。
+
+**源码公开 · 个人非商业使用免费 · 未经授权禁止商用**。自 v1.6.2 起，软件和原创代码适用[非商业使用许可](LICENSE)。未经权利人书面授权，禁止转卖、换皮收费、收费代装、商业捆绑及其他商业使用。
 
 ## 新增三套 4K 动态壁纸
 

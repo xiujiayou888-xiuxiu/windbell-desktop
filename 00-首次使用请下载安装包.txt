@@ -1,0 +1,15 @@
+﻿风铃岛桌面 | 首次使用请下载 Windows 安装包
+
+你拿到的是开发用源码，不含可直接安装的程序和配套动态壁纸原片。
+想直接用桌面，请在浏览器中打开下面的地址，下载并双击 .exe 文件。
+
+https://github.com/xiujiayou888-xiuxiu/windbell-desktop/releases/latest/download/Windbell-Desktop-Setup-x64.exe
+
+如果直接下载没有开始，请打开发布页，选择 Windbell-Desktop-Setup-x64.exe。
+https://github.com/xiujiayou888-xiuxiu/windbell-desktop/releases/latest
+
+安装包内置 3 张动态壁纸和全部 148 张预览。打开软件，按 B 挑选其他壁纸，
+点「下载」，预览后再点「应用搭配」。不需要手动下载整个壁纸库。
+
+支持 Windows 10（1809 及以上）和 Windows 11 x64。
+个人非商业使用免费，未经授权禁止商用。详见 LICENSE。
