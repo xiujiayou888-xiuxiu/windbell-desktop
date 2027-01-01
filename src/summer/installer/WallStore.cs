@@ -18,8 +18,11 @@ internal sealed class WallEntry {
  public long bytes {get;set;}
  public bool baked {get;set;}
  public bool Movie {get{return name.EndsWith(".mp4",StringComparison.Ordinal);}}
+ public bool EntryForGalleryTest;
  public string Local {get{return Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Gallery",name);}}
- public string Cached {get{return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"WindbellDesktop","Wallpapers","v1",sha+Path.GetExtension(name));}}
+ public string Cached {get{
+  if(EntryForGalleryTest)return Path.Combine(Environment.CurrentDirectory,"testprofile","Gallery",name);
+  return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"WindbellDesktop","Wallpapers","v1",sha+Path.GetExtension(name));}}
  public const string BaseUrl="https://github.com/xiujiayou888-xiuxiu/windbell-desktop/releases/download/walls-v1/";
  public string State="cloud";
  public string PathOnDisk;
@@ -30,12 +33,14 @@ internal sealed class WallEntry {
     (uri.Host=="github.com"||uri.Host=="release-assets.githubusercontent.com"||uri.Host=="objects.githubusercontent.com"||uri.Host=="github-releases.githubusercontent.com");
  }
  public void Fetch(CancellationToken token,Action<int> report){
+  // Legacy Framework defaults can omit TLS 1.2 until another widget connects.
+  if(ServicePointManager.SecurityProtocol!=0)ServicePointManager.SecurityProtocol=SecurityProtocolType.Tls12;
   Uri uri=new Uri(BaseUrl+name);
   for(int hop=0;hop<5&&Allowed(uri);hop++){
    token.ThrowIfCancellationRequested();
    var req=(HttpWebRequest)WebRequest.Create(uri);
    req.AllowAutoRedirect=false;req.Timeout=30000;req.ReadWriteTimeout=30000;
-   req.UserAgent="WindbellDesktop/1.6";req.UseDefaultCredentials=false;
+   req.UserAgent="WindbellDesktop/1.6.1";req.UseDefaultCredentials=false;
    using(token.Register(req.Abort))
    using(var response=(HttpWebResponse)req.GetResponse()){
     int code=(int)response.StatusCode;
@@ -90,7 +95,8 @@ partial class MainWindow {
  void WallInit(){
   using(var reader=new StreamReader(Assembly.GetExecutingAssembly().GetManifestResourceStream("walls"))){
    foreach(var x in new JavaScriptSerializer().Deserialize<WallEntry[]>(reader.ReadToEnd())){
-    if(x.id<1||x.id>145||x.bytes<1||x.bytes>160000000||x.name!="wall-"+x.id.ToString("000",System.Globalization.CultureInfo.InvariantCulture)+(x.Movie?".mp4":".webp")||
+    x.EntryForGalleryTest=Entry.GalleryTest;
+    if(x.id<1||x.id>148||x.bytes<1||x.bytes>160000000||x.name!="wall-"+x.id.ToString("000",System.Globalization.CultureInfo.InvariantCulture)+(x.Movie?".mp4":".webp")||
        !System.Text.RegularExpressions.Regex.IsMatch(x.sha,@"^[0-9a-f]{64}$"))throw new InvalidDataException();
     string key=Home+(x.Movie?(x.id==1?"loop.mp4":"gallery/"+x.id+".mp4"):"still/"+x.id+".webp");
     string legacy;
@@ -132,7 +138,7 @@ partial class MainWindow {
  }
  async void WallRequest(string cmd){
   int id;WallEntry x;
-  if(cmd.Length>20||!Int32.TryParse(cmd.Substring(5),out id)||id < -145||id>145||!library.TryGetValue(Math.Abs(id),out x))return;
+  if(cmd.Length>20||!Int32.TryParse(cmd.Substring(5),out id)||id < -148||id>148||!library.TryGetValue(Math.Abs(id),out x))return;
   if(id<0){if(x.Job!=null)x.Job.Cancel();return;}
   if(x.Job!=null||x.State=="checking"||x.PathOnDisk!=null||x.State=="local")return;
   if(library.Values.Any(y=>y.Job!=null)){x.State="busy";Announce(x);return;}
@@ -147,7 +153,7 @@ partial class MainWindow {
   }catch(InvalidDataException){x.State="invalid";}
    catch(UnauthorizedAccessException){x.State="disk";}
    catch(IOException){x.State="disk";}
-   catch(Exception){x.State="failed";}
+   catch(Exception ex){if(Entry.GalleryTest)Entry.Trace("DOWNLOAD "+x.id+" "+ex.GetType().Name+" "+ex.Message);x.State="failed";}
   finally{
    if(job.IsCancellationRequested&&x.PathOnDisk==null)x.State="cloud";
    x.Job=null;job.Dispose();Announce(x);

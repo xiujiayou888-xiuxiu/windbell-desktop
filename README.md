@@ -12,7 +12,15 @@ Windows 上的交互桌面。用蜂窝、像素背包或风筝线切换应用组
 
 下载后双击安装，无需编译。支持 Windows 10（1809 及以上）和 Windows 11 x64。安装程序会检查 .NET Framework 4.8 和 WebView2。安装包尚未签名，Windows 可能会提示发布者未知。
 
-**90 套桌面布局 · 145 张壁纸 · 33 类组件**。1.6.0 安装包约 62.5 MiB，内置《夏海慢车》《一起看流星》《蚀海金泪》三张动态壁纸。右键托盘里的风铃图标可恢复系统桌面。
+**90 套桌面布局 · 148 张壁纸 · 33 类组件**。1.6.1 安装包约 62.6 MiB，内置《夏海慢车》《一起看流星》《蚀海金泪》三张动态壁纸。右键托盘里的风铃图标可恢复系统桌面。
+
+## 新增三套 4K 动态壁纸
+
+| [夜渡 · 灯雨金蝶](https://github.com/xiujiayou888-xiuxiu/windbell-desktop/releases/download/walls-v1/wall-146.mp4) | [狐火过桥 · 月下流焰](https://github.com/xiujiayou888-xiuxiu/windbell-desktop/releases/download/walls-v1/wall-147.mp4) | [银甲破晓 · 风起长廊](https://github.com/xiujiayou888-xiuxiu/windbell-desktop/releases/download/walls-v1/wall-148.mp4) |
+| --- | --- | --- |
+| ![雨夜金蝶](src/summer/wallpapers/146.webp) | ![月下狐火](src/summer/wallpapers/147.webp) | ![发带与银甲](src/summer/wallpapers/148.webp) |
+
+在软件里按 **B → 动态 → 人像**，前三张就是这次的新作。安装包内置 3 张原片和全部 148 张预览，其余 145 张按需下载。上方标题也可以直接下载 MP4。三条新片为 4K 输出、60 帧、10 秒循环。[查看原画、制作代码和渲染说明](wallpapers/aurora/)
 
 ## 离线挑选，按需下载
 
@@ -98,7 +106,7 @@ powershell.exe -NoProfile -STA -File .\build.ps1
 
 - 右上角的风铃切换主题，文件夹管理应用分类，四格按钮管理组件。可从本机选择应用或快捷方式。预设应用名是示例，电脑上没有对应软件时可手动替换。
 - 切换主题时可先使用随包预览，高清原图和无声视频按需下载。第三方应用图标与个人配置未打包。
-- 在仓库根目录创建 `assets`，例如放入 `assets/116.webp` 和 `assets/116.mp4`，重新构建后即可在第 61 套布局查看。图片支持编号 1–145，视频支持 1、57、58、59、85、86–145，单个文件上限 160,000,000 字节。请使用自己有权使用的素材。修改素材后重新构建，复制程序时注意旧视频可能仍在本地输出目录中。
+- 在仓库根目录创建 `assets`，例如放入 `assets/116.webp` 和 `assets/116.mp4`，重新构建后即可在第 61 套布局查看。图片支持编号 1–148，视频支持 1、57、58、59、85、86–145，单个文件上限 160,000,000 字节。请使用自己有权使用的素材。修改素材后重新构建，复制程序时注意旧视频可能仍在本地输出目录中。
 - 天气可以用 Windows 定位或手动搜索。可选的本地城市索引为 UTF-8 文件 `assets/towns.tsv`，不带表头，每行按地点、省、市、纬度、经度排列，用制表符分隔。无匹配时在线检索。
 
 ## 数据与依赖
@@ -121,6 +129,8 @@ python tests/themes.py
 python tests/widgets.py
 powershell.exe -NoProfile -File tests/wall-files.ps1
 ```
+
+用独立的空目录作为工作目录，运行打包后的程序并传入 `--check-gallery`，可联网测试三套新壁纸的下载、播放和应用，约需 83 MiB 流量。测试缓存位于工作目录下的 testprofile 中。
 
 原生版可在独立空目录启动程序并传入 `--check-ui`，检查托盘、抽屉和组件，应用启动使用模拟操作。测试目录会产生临时配置、日志与截图，请勿提交。针对特定视频素材的内部测试需要相应的本地资源。
 

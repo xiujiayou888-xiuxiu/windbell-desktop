@@ -17,7 +17,7 @@ using Windows.Media.Control;
 static class Entry {
 
  [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)]static extern IntPtr LoadLibraryEx(string path,IntPtr file,uint flags);
- public static bool Test,SeekTest;
+ public static bool Test,SeekTest,GalleryTest;
  public static string TracePath=Path.Combine(Environment.CurrentDirectory,"atlas-test.log");
  public static void Trace(string text){if(Test)File.AppendAllText(TracePath,text+Environment.NewLine);}
  [STAThread] static int Main(string[] args) {
@@ -27,7 +27,8 @@ static class Entry {
   DesktopApp.PlaneTest=args.Length==1&&args[0]=="--check-desktop";
   DesktopApp.VerifyInstall=args.Length==1&&args[0]=="--verify-live";
   SeekTest=args.Length==1&&args[0]=="--check-seek";
-  Test=Test||SeekTest||DesktopApp.UiOnly||DesktopApp.PlaneTest||DesktopApp.PaceTest;
+  GalleryTest=args.Length==1&&args[0]=="--check-gallery";
+  Test=Test||GalleryTest||SeekTest||DesktopApp.UiOnly||DesktopApp.PlaneTest||DesktopApp.PaceTest;
 
   try{
    if(Test)File.WriteAllText(TracePath,"");
@@ -487,7 +488,7 @@ partial class MainWindow:Form {
  }
  async Task CheckTides() {
   if(!Entry.Test)return;
-  await RequirePage("art.length===146&&liveChoices.length===100&&kineticNames.length===91&&tideIDs.length===60&&nativeMode","目录数量校验失败");
+  await RequirePage("art.length===149&&liveChoices.length===103&&kineticNames.length===91&&tideIDs.length===60&&nativeMode","目录数量校验失败");
   await core.ExecuteScriptAsync("closeLayers();motionActive=true");
   for(int n=31;n<=90;n++){
    int id=n+55;
@@ -535,6 +536,7 @@ partial class MainWindow:Form {
  }
  async Task Check(){
   try{
+   if(Entry.GalleryTest){await CheckGallery();Result=0;Entry.Trace("END");Close();return;}
    if(Entry.SeekTest){await CheckVideoStream();Result=0;Entry.Trace("END");Close();return;}
    if(DesktopApp.PaceTest){await PanelPace();Result=0;Entry.Trace("END");Close();return;}
    if(DesktopApp.PlaneTest){await CheckPlane();Result=0;Entry.Trace("END");Close();return;}

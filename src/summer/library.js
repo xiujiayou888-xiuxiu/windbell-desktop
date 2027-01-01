@@ -18,6 +18,7 @@ paperSource.push('紫月回眸','蜜桃晴空','蓝调彗星','柠檬海岸','�
  '翡翠风帆','极光黑沙','晴丘漫游','樱下富士','橘沙假日','天际泳池',
  '琉璃之环','黑金流沙','炽焰花瓣','薄荷阶梯','星尘之树','心动云端');
 paperSource.push(...studioWallpapers.map(w=>w.title),...tideCatalog.map(w=>w.title));
+paperSource.push('夜渡 · 灯雨金蝶','狐火过桥 · 月下流焰','银甲破晓 · 风起长廊');
 controls.push(...tideCatalog.map(w=>w.control));kineticNames.push(...tideCatalog.map(w=>w.name));
 const originalWall=i=>tideCatalog[i-31]?.id??i;
 const prefKey='shan-hai.time30.v1';

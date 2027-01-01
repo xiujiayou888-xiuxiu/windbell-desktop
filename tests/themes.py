@@ -22,7 +22,7 @@ with sync_playwright() as pl:
         if number in (8,45,61):
             page.wait_for_timeout(600)
             page.screenshot(path=root / "qa" / f"theme-{number}.png")
-    assert page.evaluate("art.length===146 && allThemes.length===90")
+    assert page.evaluate("art.length===149 && allThemes.length===90")
     print("90 themes mounted without page errors")
     browser.close()
 

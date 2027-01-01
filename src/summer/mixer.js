@@ -71,6 +71,7 @@ function mix(start=current){
    if(real)arrangeArtwork(actual,papers[page]);
  }
  function pictureInfo(n){
+  if(premiere.includes(n))return '动态初映　·　4K 60 帧　·　10 秒循环';
   if(tideMap[n])return tideMap[n].kind+'　·　'+tideMap[n].seconds+' 秒循环';
   if(n===57)return '原画动效　·　12 秒循环';
   if(n===85)return '独立插画　·　12 秒循环';
@@ -85,7 +86,7 @@ function mix(start=current){
    papers[page]=n;
    overlay();
    menu.style.setProperty('--dk',accents[page]);
-   menu.style.setProperty('--halo',tideMap[n]?.color||studioWallpapers[n-55]?.color||(n>30?halo[n-31]:accents[n]));
+   menu.style.setProperty('--halo',({146:'#eab989',147:'#d69beb',148:'#b7d6ff'})[n]||tideMap[n]?.color||studioWallpapers[n-55]?.color||(n>30?halo[n-31]:accents[n]));
    q('#wm-tag').textContent=(n===1?'本机原片':pictureInfo(n))+(isLive(n)&&n<55?'　·　动态':'')+(remembered[page]===n?'　·　已保存':'');
    q('#wallMotion').hidden=!isLive(n);
    q('#wallMotion b').textContent=motionActive?'暂停动效':'播放动效';

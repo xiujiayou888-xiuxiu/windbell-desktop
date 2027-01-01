@@ -6,8 +6,8 @@ $src=Join-Path $PSScriptRoot '..\src\summer'
 $work=Join-Path $PSScriptRoot ('..\qa\walls-'+[Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $work -Force|Out-Null
 $catalog=Get-Content -LiteralPath (Join-Path $src 'wallpapers\catalog.json') -Encoding utf8 -Raw |ConvertFrom-Json
-if($catalog.Count -ne 145 -or @($catalog|Where-Object baked).Count -ne 3){throw 'wrong collection'}
-foreach($id in 1..145){
+if($catalog.Count -ne 148 -or @($catalog|Where-Object baked).Count -ne 3){throw 'wrong collection'}
+foreach($id in 1..148){
  $x=$catalog[$id-1]
  if($x.id -ne $id -or $x.sha -notmatch '^[0-9a-f]{64}$' -or $x.name -notmatch '^wall-\d{3}\.(webp|mp4)$' -or !(Test-Path -LiteralPath (Join-Path $src "wallpapers\$id.webp"))){throw "bad entry $id"}
 }
@@ -32,7 +32,7 @@ public class Check {
   if(File.ReadAllText(target)!="abc"||Directory.GetFiles(args[0],"*.part").Length!=0)throw new Exception("old file damaged");
   Console.WriteLine("PASS truncated, checksum, oversize, cancellation, cache, redirect host");
   if(args.Length>1){
-   ServicePointManager.SecurityProtocol=SecurityProtocolType.Tls12;
+
    entry.name=args[1];entry.bytes=long.Parse(args[2]);entry.sha=args[3];entry.TestTarget=Path.Combine(args[0],entry.name);
    entry.Fetch(CancellationToken.None,noop);
    if(!entry.Valid(entry.TestTarget))throw new Exception("cache not readable");
@@ -44,6 +44,11 @@ public class Check {
 [IO.File]::WriteAllText("$work\test.cs",$cs)
 & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /nowarn:0649 /codepage:65001 "/out:$work\test.exe" "$work\test.cs"
 if($LASTEXITCODE){throw 'compile failed'}
-if($Online){$entry=$catalog[53]; & "$work\test.exe" $work $entry.name $entry.bytes $entry.sha}
+if($Online){
+ foreach($entry in $catalog[53,145,146,147]){
+  & "$work\test.exe" $work $entry.name $entry.bytes $entry.sha
+  if($LASTEXITCODE){throw "wall download failed: $($entry.name)"}
+ }
+}
 else{& "$work\test.exe" $work}
 if($LASTEXITCODE){throw 'wall test failed'}

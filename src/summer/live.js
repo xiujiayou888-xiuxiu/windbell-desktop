@@ -1,6 +1,7 @@
+const premiere=[146,147,148];
 const tideIDs=tideCatalog.map(t=>t.id), tideMap=Object.fromEntries(tideCatalog.map(t=>[t.id,t]));
-const closePortraits=[57,1,58,59,31,55,56,85,...tideCatalog.filter(t=>t.kind==='人物').map(t=>t.id)];
-const liveChoices=[...tideIDs.slice(30),...tideIDs.slice(0,30),...closePortraits.filter(n=>!tideMap[n]),60,61,62,63,64,65,66,28,32,33,34,35,36,...Array.from({length:18},(_,i)=>37+i),7];
+const closePortraits=[...premiere,57,1,58,59,31,55,56,85,...tideCatalog.filter(t=>t.kind==='人物').map(t=>t.id)];
+const liveChoices=[...premiere,...tideIDs.slice(30),...tideIDs.slice(0,30),...closePortraits.filter(n=>!tideMap[n]&&!premiere.includes(n)),60,61,62,63,64,65,66,28,32,33,34,35,36,...Array.from({length:18},(_,i)=>37+i),7];
 const isLive=n=>liveChoices.includes(n);
 const deskPower={mode:'smart',covered:false,battery:false,idle:false};
 function frameBudget(id){
@@ -10,7 +11,7 @@ function frameBudget(id){
  return deskPower.idle?48:base;
 }
 let deskMovie=null,previewMovie=null,motionActive=true,previewAbort=null;
-const darkWallpaper=n=>tideMap[n]?.tone==='dark'||studioWallpapers[n-55]?.tone.includes('dark')||[1,3,5,8,9,10,11,13,15,20,21,22,23,27,31,33,44,48,50,53].includes(n);
+const darkWallpaper=n=>n===146||n===147||tideMap[n]?.tone==='dark'||studioWallpapers[n-55]?.tone.includes('dark')||[1,3,5,8,9,10,11,13,15,20,21,22,23,27,31,33,44,48,50,53].includes(n);
 // A/B playback of an unmodified local recording. Two standard media elements
 // take turns so a seek never exposes a black frame or a partially loaded image.
 const localPlaybackRanges={1:[184/60,422/60]};
@@ -301,7 +302,7 @@ function motionTrack(host,id,small){
 }
 function arrangeArtwork(root,n){
  root.classList.toggle('night-letter',darkWallpaper(n));
- root.classList.toggle('bright-art',tideMap[n]?.tone==='light'||!!studioWallpapers[n-55]?.tone.includes('light'));
+ root.classList.toggle('bright-art',n===148||tideMap[n]?.tone==='light'||!!studioWallpapers[n-55]?.tone.includes('light'));
  root.classList.toggle('right-air',n===58);
  root.classList.toggle('fish-air',n===60);
  root.classList.toggle('fawn-air',n===66);
@@ -318,13 +319,13 @@ function wallpaperLayer(root,n){
    const backing=document.createElement('div');
    backing.className='wall-base';backing.setAttribute('aria-hidden','true');root.append(backing);
  }
- if(isLive(n)&&wallPlayable(n))deskMovie=motionTrack(root,n,false);
+ if(isLive(n)&&wallPlayable(n)&&(!premiere.includes(n)||nativeMode))deskMovie=motionTrack(root,n,false);
 }
 function releasePreview(){
  previewMovie?.dispose();previewMovie=null;
 }
 function previewLive(holder,n){
- if(!isLive(n)||!wallPlayable(n)){releasePreview();return}
+ if(!isLive(n)||!wallPlayable(n)||(premiere.includes(n)&&!nativeMode)){releasePreview();return}
  if(previewMovie?.id===n){
    if(previewMovie.node.parentNode!==holder)holder.append(previewMovie.node);
    previewMovie.sync();return;

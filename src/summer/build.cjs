@@ -38,7 +38,7 @@ const labels={1:'爱奇艺',2:'AI',3:'电脑管家',4:'抖音',5:'豆包',6:'飞
 const links=Object.entries(labels).map(([id,name])=>({id:Number(id),name:name+'.lnk'}));
 fs.writeFileSync(p.join(out,'links.json'),JSON.stringify(links));
 for(const [key,name] of Object.entries({...labels,bin:'回',files:'文',pc:'PC',folder:'图'}))lib[key]=badge(name,key);
-for(let i=1;i<=145;i++){
+for(let i=1;i<=library.length;i++){
  const image=p.join(assets,i+'.webp'),video=p.join(assets,i+'.mp4');
  if(fs.existsSync(image))customIds.push(i);
  art[i]=fs.existsSync(image)?'data:image/webp;base64,'+fs.readFileSync(image).toString('base64'):landscape(i);

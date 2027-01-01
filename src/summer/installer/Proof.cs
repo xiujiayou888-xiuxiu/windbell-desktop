@@ -23,6 +23,27 @@ partial class MainWindow {
   await RequirePage("(()=>{let b=wg.getBoundingClientRect();return Math.abs(b.width-innerWidth)<5&&Math.abs(b.height-innerHeight)<5&&Array.from(wg.querySelectorAll('button')).filter(el=>el.offsetWidth>0).every(el=>{let s=el.getBoundingClientRect();return s.left>=-1&&s.top>=-1&&s.right<=innerWidth+1&&s.bottom<=innerHeight+1&&el.contains(document.elementFromPoint(s.x+s.width/2,s.y+s.height/2))})})()","抽屉可点击区域越界 "+side);
   await Picture("frame-"+side);
  }
+ // Run in an empty working directory. Only this opt-in check downloads originals.
+ async Task CheckGallery(){
+  await RequirePage("wallStore.size===148&&wallStore.get(86).state==='built'&&!locked","壁纸清单未就绪",15000);
+  await core.ExecuteScriptAsync("closeLayers();motionActive=true;remembered[61]=86;changeTheme(61);used()");
+  await RequirePage("current===61&&!locked&&deskMovie?.position>.1","内置原片播放",15000);
+  foreach(int id in new[]{146,147,148}){
+   var x=library[id];
+   await core.ExecuteScriptAsync("mix();box('[data-pack=\"3\"]').click();box('[data-paper=\""+id+"\"]').click();used()");
+   await RequirePage("box('.dk-bg').naturalWidth>0&&box('#wm-name').textContent===paperSource["+id+"]&&wallStore.get("+id+").state!=='checking'","预览 "+id,12000);
+   if(x.State=="cloud"){
+    await RequirePage("!previewMovie&&box('#tryNow').textContent.startsWith('下载')","不自动下载 "+id);
+    await core.ExecuteScriptAsync("box('#tryNow').click()");
+    await RequirePage("['saved','failed','disk','invalid'].includes(wallStore.get("+id+").state)","等待下载 "+id,100000);
+   }
+   Verify(x.State=="saved"&&x.Valid(x.Cached),"原片 "+id+" "+x.State);
+   await RequirePage("previewMovie?.id==="+id+"&&previewMovie.node.videoWidth===3840&&previewMovie.position>.05","动态预览 "+id,15000);
+   await core.ExecuteScriptAsync("box('#tryNow').click();used()");
+   await RequirePage("picture==="+id+"&&deskMovie?.running&&deskMovie.node.videoWidth===3840&&deskMovie.node.videoHeight===2160&&deskMovie.position>.15&&remembered[current]===picture","应用动态壁纸 "+id,15000);
+   Entry.Trace("GALLERY "+id+" 4K OK");
+  }
+ }
  async Task CheckInstalledShell(){
   if(!Entry.Test)return;
   Verify(films.Count==65&&films.Values.All(path=>Path.GetFullPath(path).StartsWith(AppDomain.CurrentDomain.BaseDirectory,StringComparison.OrdinalIgnoreCase)),"65 media slots");
