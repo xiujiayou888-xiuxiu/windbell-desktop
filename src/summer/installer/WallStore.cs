@@ -40,7 +40,7 @@ internal sealed class WallEntry {
    token.ThrowIfCancellationRequested();
    var req=(HttpWebRequest)WebRequest.Create(uri);
    req.AllowAutoRedirect=false;req.Timeout=30000;req.ReadWriteTimeout=30000;
-   req.UserAgent="WindbellDesktop/1.6.1";req.UseDefaultCredentials=false;
+   req.UserAgent="WindbellDesktop/1.6.2";req.UseDefaultCredentials=false;
    using(token.Register(req.Abort))
    using(var response=(HttpWebResponse)req.GetResponse()){
     int code=(int)response.StatusCode;

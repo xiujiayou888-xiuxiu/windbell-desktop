@@ -109,6 +109,7 @@ partial class MainWindow {
   AddMenu("此电脑",()=>apps.Launch("pc"));
   AddMenu("回收站",()=>apps.Launch("bin"));
   AddMenu("使用说明",()=>OpenMain("help"));
+  AddMenu("使用许可",()=>MessageBox.Show("个人非商业使用免费。未经权利人书面授权，禁止商用、转卖、收费代装和商业捆绑。\n\n完整条款见安装目录中的 LICENSE.txt。","风铃岛桌面 · 非商业使用许可",MessageBoxButtons.OK,MessageBoxIcon.Information));
   trayList.Items.Add(new ToolStripSeparator());
   AddMenu("退出风铃岛桌面",()=>{wantExit=true;Close();});
   tray=new NotifyIcon(){Text="风铃岛桌面 · 时光版",Icon=Icon,ContextMenuStrip=trayList};

@@ -29,4 +29,4 @@ py -3 -m venv .venv
 - `render.py` 处理运动轨迹、几何、光效参数和视频编码。
 - `light.frag` 与 `particle.frag` 负责原画光照及动态元素着色。
 
-成片如重新编码，文件校验值可能变化。应用使用仓库中的 [下载清单](../../src/summer/wallpapers/catalog.json) 校验发布文件。制作代码采用 [MIT 许可](../../LICENSE)，原画、预览图和视频按仓库说明供个人桌面使用。
+成片如重新编码，文件校验值可能变化。应用使用仓库中的 [下载清单](../../src/summer/wallpapers/catalog.json) 校验发布文件。本版本制作代码按[非商业使用许可](../../LICENSE)提供。原画、预览图和视频仅供个人非商业使用，未经书面授权禁止商用。

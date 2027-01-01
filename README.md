@@ -4,7 +4,9 @@
 
 Windows 上的交互桌面。用蜂窝、像素背包或风筝线切换应用组，把天气、音乐、时钟和待办放在壁纸上。支持触边展开抽屉、调整组件尺寸和透明度，以及在不同布局间切换。
 
-**Windows x64 · C# / WinForms / WebView2 · MIT**
+**Windows x64 · C# / WinForms / WebView2 · 源码公开 · 个人免费 · 未经授权禁止商用**
+
+> 自 v1.6.2 起，软件和原创代码适用[非商业使用许可](LICENSE)。未经权利人书面授权，禁止转卖、换皮收费、收费代装、商业捆绑及其他商业使用。
 
 [![下载风铃岛桌面 Windows x64 安装包](docs/download.svg)](https://github.com/xiujiayou888-xiuxiu/windbell-desktop/releases/latest/download/Windbell-Desktop-Setup-x64.exe)
 
@@ -12,7 +14,7 @@ Windows 上的交互桌面。用蜂窝、像素背包或风筝线切换应用组
 
 下载后双击安装，无需编译。支持 Windows 10（1809 及以上）和 Windows 11 x64。安装程序会检查 .NET Framework 4.8 和 WebView2。安装包尚未签名，Windows 可能会提示发布者未知。
 
-**90 套桌面布局 · 148 张壁纸 · 33 类组件**。1.6.1 安装包约 62.6 MiB，内置《夏海慢车》《一起看流星》《蚀海金泪》三张动态壁纸。右键托盘里的风铃图标可恢复系统桌面。
+**90 套桌面布局 · 148 张壁纸 · 33 类组件**。1.6.2 安装包约 62.6 MiB，内置《夏海慢车》《一起看流星》《蚀海金泪》三张动态壁纸。右键托盘里的风铃图标可恢复系统桌面。
 
 ## 新增三套 4K 动态壁纸
 
@@ -136,5 +138,7 @@ powershell.exe -NoProfile -File tests/wall-files.ps1
 
 ## 许可
 
-本仓库原创代码按 [MIT](LICENSE) 发布。壁纸、预览图及演示素材不在代码许可范围内，供个人桌面使用。WebView2 SDK 适用微软随包提供的许可和声明。外部服务、第三方商标和自行添加的素材遵循各自的条款。
+当前版本采用[风铃岛桌面非商业使用许可](LICENSE)。允许非商业学习、修改和按许可免费分享。自带壁纸与演示素材仅供个人非商业使用。权利人保留自行商用和另行授权的权利。
+
+v1.6.1 及更早版本中已按 [MIT](https://github.com/xiujiayou888-xiuxiu/windbell-desktop/blob/v1.6.1/LICENSE) 发布的代码仍适用原授权。原有壁纸和演示素材的个人使用范围不变。WebView2 SDK 适用微软随包提供的许可和声明。外部服务、第三方商标和自行添加的素材遵循各自的条款。
 

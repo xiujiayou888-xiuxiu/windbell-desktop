@@ -1,22 +1,33 @@
-MIT License
+﻿风铃岛桌面非商业使用许可 1.0
+Windbell Desktop Non-Commercial License 1.0
 
-Copyright (c) 2026 xiujiayou888-xiuxiu and Windbell Desktop contributors
+版权所有 © 2026–2027 xiujiayou888-xiuxiu。保留未明确授予的权利。
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+个人非商业使用免费。未经权利人事先书面授权，禁止他人商用。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+一、适用内容
+本许可适用于自风铃岛桌面 v1.6.2 起明确附带本许可发布的程序、安装包、原创源码、主题、组件、文档和壁纸制作代码，仅涉及发布者有权授权的部分。壁纸等素材另按第四条使用。
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+二、允许的非商业使用
+你可以免费安装并用于非商业目的，可以为非商业学习、研究或个人定制而查看、复制和修改源码。你可以免费分享原版安装包或非商业用途的代码及修改版，须保留本许可、版权声明和第三方声明，标明修改内容，不得冒充官方版本。不得向接收者授予超出本许可范围的权利。
 
+三、禁止未经授权的商业使用
+除另有适用许可或法律另有规定外，未经相应权利人事先书面授权，不得以直接或间接获取商业利益为目的使用、修改、复制、提供或分发本许可覆盖的内容。包括但不限于：
+
+• 售卖、出租、付费下载、会员解锁、收费代装或有偿提供修改版。
+• 改名、换标、换皮后销售，或将其捆绑在收费软件、硬件及服务中。
+• 用于商业项目、企业经营、广告变现、付费服务或商业交付，即使最终用户免费获取。
+• 提取代码、主题、组件或制作工具用于商业产品或服务。
+
+本限制针对获得本许可的使用者。权利人仍可自行商业使用其拥有权利的内容，也可另行授权他人商用。商业授权请联系项目维护者 xiujiayou888-xiuxiu，并取得书面许可。
+
+四、壁纸、预览图、原画和演示素材
+这些素材仅供个人非商业桌面使用及本地学习、渲染和预览。可按第二条随未修改的官方安装包完整免费分享，也可分享官方链接。未经权利人另行许可，不得提取后重新分发、打包售卖、上传收费平台或用于商业宣传。第三方素材仅在其权利人许可范围内使用。
+
+五、历史版本和第三方权利
+此前已经按 MIT 或其他许可取得的内容仍适用相应许可。本许可不撤回或限制这些既有授权。第三方软件、素材和商标的权利归相应权利人，遵循各自许可。本许可不限制法律直接赋予使用者的权利。
+
+六、违约和免责声明
+违反本许可时，本许可授予的权利终止，应停止未经许可的使用。软件和素材按现状提供。在适用法律允许的范围内，权利人不提供明示或暗示的担保，也不对因使用或无法使用本软件和素材造成的损失负责。
+
+项目主页 https://github.com/xiujiayou888-xiuxiu/windbell-desktop
